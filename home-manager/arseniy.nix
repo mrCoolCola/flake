@@ -5,7 +5,7 @@ in
 {
   home = {
     username = "arseniy";
-    homeDirectory = "/home/arseniy";
+    homeDirectory = lib.mkDefault "/home/arseniy/";
   };
 
   /* The home.stateVersion option does not have a default and must be set */

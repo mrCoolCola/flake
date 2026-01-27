@@ -10,7 +10,6 @@
      ./hardware-configuration.nix
      ./syncthing.nix
      ./flatpak.nix
-     ./custom-services.nix
      ./vscodium.nix
      ../common
    ];

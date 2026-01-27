@@ -40,7 +40,7 @@ in
   # TODO: Set your username
   home = {
     username = "mrcoolcola";
-    #homeDirectory = "/home/mrcoolcola/";
+    homeDirectory = "/home/mrcoolcola/";
   };
 
   # Add stuff for your user as you see fit:
