@@ -124,6 +124,16 @@ in
     home.file.".config/rofi".source = "/home/${username}/nixos-config/dots/rofi";
     home.file.".ssh".source = "/home/${username}/nixos-config/dots/ssh";
 
+    dconf = {
+      enable = true;
+      settings = {
+        "org/cinnamon/desktop/applications/terminal" = {
+          exec = "kitty";
+          # exec-arg = ""; # argument
+        };
+      };
+    };
+
     programs.librewolf = {
       enable = true;
       languagePacks = [ "ru" "en-US" ];

@@ -5,18 +5,18 @@
 { config, pkgs, inputs, ...  }:
 
 {
-  imports =
-    [      
-      #./hardware-configuration.nix
-      #./boot-cfg.nix
-      #./syncthing.nix
-      #./home-manager.nix
-      #./flatpak.nix
-      #./custom-services.nix
-      #./bebronix-branding.nix
-      #./invisible-networking.nix
-      #./vscodium.nix
-    ];
+  #imports =
+  #  [      
+  #    #./hardware-configuration.nix
+  #    #./boot-cfg.nix
+  #    #./syncthing.nix
+  #    #./home-manager.nix
+  #    #./flatpak.nix
+  #    #./custom-services.nix
+  #    #./bebronix-branding.nix
+  #    #./invisible-networking.nix
+  #    #./vscodium.nix
+  #  ];
 
   programs.nix-ld = {
     enable = true;
@@ -36,7 +36,6 @@
       xorg.libXdamage
       xorg.libxshmfence
       xorg.libXxf86vm
-      libsForQt5.full
       
       ## Put here any library that is required when running a package
       ## ...
@@ -47,26 +46,26 @@
     ];
   };
 
-  nix.settings = {
-    trusted-substituters = [
-      "https://cache.soopy.moe"
-      "https://hyprland.cachix.org"
-      "https://nix-gaming.cachix.org"
-      "https://unmojang.cachix.org"
-    ];
-    substituters = [
-      "https://cache.soopy.moe"
-      "https://hyprland.cachix.org"
-      "https://nix-gaming.cachix.org"
-      "https://unmojang.cachix.org"
-    ];
-    trusted-public-keys = [
-      "hydra.soopy.moe:IZ/bZ1XO3IfGtq66g+C85fxU/61tgXLaJ2MlcGGXU8Q="
-      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
-      "unmojang.cachix.org-1:OfHnbBNduZ6Smx9oNbLFbYyvOWSoxb2uPcnXPj4EDQY="  
-    ];
-  };
+  #nix.settings = {
+  #  trusted-substituters = [
+  #    "https://cache.soopy.moe"
+  #    "https://hyprland.cachix.org"
+  #    "https://nix-gaming.cachix.org"
+  #    "https://unmojang.cachix.org"
+  #  ];
+  #  substituters = [
+  #    "https://cache.soopy.moe"
+  #    "https://hyprland.cachix.org"
+  #    "https://nix-gaming.cachix.org"
+  #    "https://unmojang.cachix.org"
+  #  ];
+  #  trusted-public-keys = [
+  #    "hydra.soopy.moe:IZ/bZ1XO3IfGtq66g+C85fxU/61tgXLaJ2MlcGGXU8Q="
+  #    "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+  #    "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
+  #    "unmojang.cachix.org-1:OfHnbBNduZ6Smx9oNbLFbYyvOWSoxb2uPcnXPj4EDQY="  
+  #  ];
+  #};
 
   networking.extraHosts =
     ''
@@ -85,7 +84,7 @@
    allowedTCPPorts = [ 25565 ];
   };
 
-  networking.networkmanager.insertNameservers = [ "8.8.8.8" "8.8.4.4" ];
+  networking.networkmanager.insertNameservers = ["127.0.0.1" "8.8.8.8" "8.8.4.4" ];
 
   # Set your time zone.
   time.timeZone = "Europe/Moscow";
@@ -126,7 +125,7 @@
   users.users.arseniy = {
     isNormalUser = true;
     description = "Arseniy";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" "adbusers" "i2c" "dialout"];
+    extraGroups = [ "networkmanager" "wheel" "vboxusers" "adbusers" "i2c" "dialout" "rtkit"];
     packages = with pkgs; [];
   };
 
@@ -159,12 +158,15 @@
     xterm
   ];
 
+  nixpkgs.config.permittedInsecurePackages = [
+    "electron-36.9.5"
+  ];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
-     inputs.nixos-pince.packages.${pkgs.system}.default
+     #inputs.nixos-pince.packages.${pkgs.system}.default
+     wget
      prismlauncher
      #logmein-hamachi
      #haguichi
@@ -173,7 +175,7 @@
      libwebp
      git
      wireplumber
-     pantum-driver
+     #pantum-driver
      libreoffice-qt6-fresh
      cheese
      ocamlPackages.gstreamer
@@ -190,7 +192,7 @@
      qimgv
      steam-run
      rofimoji
-     libsForQt5.breeze-qt5
+     #libsForQt5.breeze-qt5
      nwg-look
      gscreenshot
      picom     
@@ -266,7 +268,7 @@
      zerotierone
      syncthing
      teamspeak6-client
-     jdk24    
+     jdk25    
      #dante
      #lmstudio
      #vscodium
@@ -293,7 +295,11 @@
      kdePackages.filelight
      arandr
      dxvk
+     #virt-manager
+     #qemu
+     dconf
  ];
+
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   programs.adb.enable = true;
@@ -310,10 +316,12 @@
 
   security.polkit.enable = true;
   security.soteria.enable = true;
-
+  security.rtkit.enable = true;
+  #virtualisation.waydroid.enable = true;
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;
-  virtualisation.waydroid.enable = true;
+  virtualisation.virtualbox.guest.enable = true;
+  virtualisation.virtualbox.guest.dragAndDrop = true;
 
   systemd.services.NetworkManager-wait-online.enable = false;
   hardware.bluetooth.enable = true;
@@ -326,11 +334,11 @@
 
 
   services = {
-    logmein-hamachi.enable = true;
+    # logmein-hamachi.enable = true;
 
     printing = {
-     enable = true;
-     drivers = [ pkgs.pantum-driver ];
+      enable = true;
+      drivers = [ pkgs.pantum-driver ];
     };
 
     #logind.extraConfig = ''
@@ -392,6 +400,7 @@
 
     pipewire = {
       enable = true;
+      alsa.enable = true;
       # Disable X11 bell module, which plays a sound on urgency hint
       # (my prompt includes an urgency hint, so I want no sounds).
       extraConfig = {
@@ -510,5 +519,5 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you re
+  system.stateVersion = "25.11"; # Did you re
 }

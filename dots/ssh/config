@@ -1,1 +1,12 @@
-SendEnv TERM
+Host host
+    HostName 205:cee4:b872:1881:adc1:b984:8402:a9f4
+    Port 5231
+    User root
+Host veterok
+    HostName 10.144.14.88
+    Port 22
+    User aleksandr
+Host anron
+    HostName 10.144.57.221
+    Port 22
+    User anron
