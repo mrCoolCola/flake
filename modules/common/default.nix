@@ -1,8 +1,7 @@
 { inputs, lib, config, pkgs, ... }: {
-  imports = [
-    
+  imports = [  
     ./invisible-networking.nix
     ./firefox.nix
+    ./printing.nix
   ];
-
 }    

@@ -344,11 +344,6 @@
   services = {
     # logmein-hamachi.enable = true;
 
-    printing = {
-      enable = true;
-      drivers = [ pkgs.pantum-driver ];
-    };
-
     #logind.extraConfig = ''
     #  # hibernate when power button is short-pressed
     #  HandlePowerKey=hibernate
