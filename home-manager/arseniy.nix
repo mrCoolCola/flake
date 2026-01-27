@@ -109,7 +109,7 @@ in
 
   home.file.".config/dunst/dunstrc".source = "/home/${username}/nixos-config/home-manager/arseniy/dunstrc";
   home.file.".config/fastfetch".source = "/home/${username}/nixos-config/home-manager/arseniy/fastfetch";
-  home.file.".config/polybar/config.ini".source = "/home/${username}/nixos-config/home-manager/arseniy/arseniy/polybar-cfg.ini";
+  home.file.".config/polybar/config.ini".source = "/home/${username}/nixos-config/home-manager/arseniy/polybar-cfg.ini";
   home.file.".config/wireplumber".source = "/home/${username}/nixos-config/home-manager/arseniy/wireplumber";
   home.file.".config/rofi".source = "/home/${username}/nixos-config/home-manager/arseniy/rofi";
   home.file.".ssh".source = "/home/${username}/nixos-config/home-manager/ssh";
