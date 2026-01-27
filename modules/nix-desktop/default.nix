@@ -5,18 +5,17 @@
 { config, pkgs, inputs, ...  }:
 
 {
-  #imports =
-  #  [      
-  #    #./hardware-configuration.nix
-  #    #./boot-cfg.nix
-  #    #./syncthing.nix
-  #    #./home-manager.nix
-  #    #./flatpak.nix
-  #    #./custom-services.nix
-  #    #./bebronix-branding.nix
-  #    #./invisible-networking.nix
-  #    #./vscodium.nix
-  #  ];
+  imports =
+   [      
+     ./hardware-configuration.nix
+     ./boot-cfg.nix
+     ./syncthing.nix
+     ./flatpak.nix
+     ./custom-services.nix
+    #  ./bebronix-branding.nix
+     ./vscodium.nix
+     ../common
+   ];
 
   programs.nix-ld = {
     enable = true;
@@ -373,13 +372,6 @@
       accelSpeed = "-0.5";
       scrollMethod = "twofinger";
       tapping = true;
-    };
-
-    zerotierone = {
-      enable = true;
-      joinNetworks = [
-        "c7c8172af1d8956c"
-      ];
     };
     
     gnome.gnome-keyring.enable = true;

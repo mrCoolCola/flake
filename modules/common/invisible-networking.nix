@@ -1,6 +1,32 @@
 { config, pkgs, ... }:
 
 {
+  services.zerotierone = {
+    enable = true;
+    joinNetworks = [
+      "c7c8172af1d8956c"
+    ];
+  };
+
+
+  services.i2pd = {
+    enable = true;
+    yggdrasil.enable = true;
+    address = "127.0.0.1"; # you may want to set this to 0.0.0.0 if you are planning to use an ssh tunnel
+    proto = {
+      http.enable = true;
+      socksProxy.enable = true;
+      httpProxy.enable = true;
+      sam.enable = true;
+      i2pControl = {
+        enable = true;
+        address = "127.0.0.1";  # Оставляем только localhost для безопасности
+        port = 7650;  # Стандартный порт i2pcontrol
+        # Пароль будет автоматически сгенерирован или использует дефолтный
+      };
+    };
+  };
+
   services.yggdrasil = {
     enable = true;
     # Базовая конфигурация, аналогичная сгенерированной на Arch
@@ -11,7 +37,7 @@
         # Указываем адрес вашего сервера на Arch Linux в локальной сети!
         # Формат: "tcp://IP_СЕРВЕРА_ARCH:порт"
         "tls://192.168.0.25:5555"
-        "tcp://192.168.0.25:5555"
+        "tcp://192.168.0.25:5556"
         "tcp://yggno.de:18226"
         "tls://yggno.de:18227"
         "tcp://188.225.9.167:18226"

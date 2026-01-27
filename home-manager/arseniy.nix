@@ -21,14 +21,6 @@ in
     home.stateVersion = "25.05";
     home.enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
-
-    programs.git = {
-      enable = true;
-      settings.user = {
-        name  = "Supply12";
-        email = "arseniyshtaub@gmail.com";
-      };
-    };
     home.sessionVariables = {
        #HTTP_PROXY="socks5://192.168.0.20:1080";
        #HTTPS_PROXY="socks5://192.168.0.20:1080";
@@ -117,12 +109,12 @@ in
       };
     };
 
-    home.file.".config/dunst/dunstrc".source = "/home/${username}/nixos-config/dots/dunstrc";
-    home.file.".config/fastfetch".source = "/home/${username}/nixos-config/dots/fastfetch";
-    home.file.".config/polybar/config.ini".source = "/home/${username}/nixos-config/dots/polybar-cfg.ini";
-    home.file.".config/wireplumber".source = "/home/${username}/nixos-config/dots/wireplumber";
-    home.file.".config/rofi".source = "/home/${username}/nixos-config/dots/rofi";
-    home.file.".ssh".source = "/home/${username}/nixos-config/dots/ssh";
+    home.file.".config/dunst/dunstrc".source = "./dunstrc";
+    home.file.".config/fastfetch".source = "./fastfetch";
+    home.file.".config/polybar/config.ini".source = "./polybar-cfg.ini";
+    home.file.".config/wireplumber".source = "./wireplumber";
+    home.file.".config/rofi".source = "./rofi";
+    home.file.".ssh".source = "./ssh";
 
     dconf = {
       enable = true;
