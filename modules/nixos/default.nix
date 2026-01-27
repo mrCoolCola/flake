@@ -11,6 +11,7 @@
      ./syncthing.nix
      ./flatpak.nix
      ./vscodium.nix
+     ./printing.nix
      ../common
      inputs.home-manager.nixosModules.home-manager
    ];
