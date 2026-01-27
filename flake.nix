@@ -1,28 +1,25 @@
 {
+  description = "NixOS";
   inputs = {
-    # The channel of nixpkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
-    # Добавляем nixos-pince
-    #nixos-pince.url = "github:BreakingBread0/nixos-pince";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11"; # or stable, if that's your bag
+    home-manager.url = "github:nix-community/home-manager"; # or pin to a release if you like
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }: {
-    nixosConfigurations.nix-desktop = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      # Передаём все inputs в модули через specialArgs
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./modules/configuration.nix
-        ./modules/hardware-configuration.nix
-        ./modules/boot-cfg.nix
-        ./modules/syncthing.nix
-        ./modules/home-manager.nix
-        ./modules/flatpak.nix
-        ./modules/custom-services.nix
-        #./modules/bebronix-branding.nix
-        ./modules/invisible-networking.nix
-        ./modules/vscodium.nix
-      ];
+  outputs = { self, nixpkgs, home-manager, ...}@inputs: let
+    inherit (self) outputs;
+  in {
+    nixosConfigurations = {
+      nix-desktop = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [./modules/nix-desktop];
+      };
+      nixos= nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [./modules/nixos];
+      };
     };
+
+    # as noted further up, I prefer merging the home-manager module directly into the host configuration
   };
 }
