@@ -98,8 +98,8 @@ in
   '';
   home.file.".local/share/applications/Dorion.desktop".force = true;
   home.file.".local/share/PrismLauncher/accounts.json".force = true;
-  # home.file.".config/vesktop".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/vesktop";
-  # home.file.".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/alacritty";
+  # home.file.".config/vesktop".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/mrcoolcola/vesktop";
+  # home.file.".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/mrcoolcola/alacritty";
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
