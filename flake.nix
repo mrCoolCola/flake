@@ -14,7 +14,7 @@
         specialArgs = {inherit inputs outputs;};
         modules = [./modules/nix-desktop];
       };
-      nixos= nixpkgs.lib.nixosSystem {
+      nixos = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs outputs;};
         modules = [./modules/nixos];
       };

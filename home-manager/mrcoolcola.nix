@@ -49,8 +49,15 @@ in
 
   # Enable home-manager and git
   programs.home-manager.enable = true;
-  programs.git.enable = true;
   programs.zsh.enable = true;
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name  = "Supply12";
+      email = "arseniyshtaub@gmail.com";
+    };
+  };
 
   home.packages = [
     pkgs.nerd-fonts."_3270"
