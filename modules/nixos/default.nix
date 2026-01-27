@@ -190,6 +190,7 @@
        beetle-psx-hw
      ]))
      dunst
+     halloy
   ];
 
   environment.xfce.excludePackages = with pkgs; [
