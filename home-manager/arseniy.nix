@@ -113,6 +113,7 @@ in
   home.file.".config/wireplumber".source = "/home/${username}/nixos-config/home-manager/arseniy/wireplumber";
   home.file.".config/rofi".source = "/home/${username}/nixos-config/home-manager/arseniy/rofi";
   home.file.".ssh".source = "/home/${username}/nixos-config/home-manager/ssh";
+  home.file.".config/halloy/config.toml".source = "/home/${username}/nixos-config/home-manager/halloy.toml";
 
   dconf = {
     enable = true;

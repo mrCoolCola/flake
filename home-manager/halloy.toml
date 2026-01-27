@@ -1,0 +1,9 @@
+# Guide -  https://halloy.chat/configuration.html
+
+[servers.ilita]
+server = "324:71e:281a:9ed3::41"
+use_tls = false # default value
+port = 6667 # default value when use_tls = true
+nickname = "mrCoolCola"
+nick_password = "20122102as"
+channels = ["#ru", "#en", "#torrents", "#i2pd_ru", "#games", "#minecraft", "#shitposter", "#polit", "#linux", "#madprogrammers"]

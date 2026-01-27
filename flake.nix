@@ -23,7 +23,5 @@
         modules = [./modules/nixos];
       };
     };
-
-    # as noted further up, I prefer merging the home-manager module directly into the host configuration
   };
 }

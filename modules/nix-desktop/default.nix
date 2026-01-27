@@ -306,6 +306,7 @@
      #qemu
      dconf
      inputs.prismlauncher.packages.${pkgs.system}.prismlauncher
+     halloy
  ];
 
 
