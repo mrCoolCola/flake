@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ inputs, lib, config, pkgs, ... }:
 
 {
   imports =
@@ -12,7 +12,17 @@
      ./flatpak.nix
      ./vscodium.nix
      ../common
+     inputs.home-manager.nixosModules.home-manager
    ];
+
+  home-manager = {
+    backupFileExtension = "back";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.mrcoolcola = import ../../home-manager/mrcoolcola.nix;
+  };
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

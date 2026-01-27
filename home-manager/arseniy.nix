@@ -5,9 +5,8 @@ in
 {
   home = {
     username = "arseniy";
-    homeDirectory = lib.mkDefault "/home/arseniy/";
+    homeDirectory = lib.mkDefault "/home/arseniy";
   };
-
   /* The home.stateVersion option does not have a default and must be set */
   home.stateVersion = "25.11";
   home.enableNixpkgsReleaseCheck = false;

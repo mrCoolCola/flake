@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ...  }:
+{ inputs, lib, config, pkgs, ...  }:
 
 {
   imports =
@@ -15,7 +15,16 @@
     #  ./bebronix-branding.nix
      ./vscodium.nix
      ../common
+     inputs.home-manager.nixosModules.home-manager
    ];
+
+  home-manager = {
+    backupFileExtension = "back";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.arseniy = import ../../home-manager/arseniy.nix;
+  };
 
   programs.nix-ld = {
     enable = true;
