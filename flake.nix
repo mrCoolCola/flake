@@ -4,6 +4,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11"; # or stable, if that's your bag
     home-manager.url = "github:nix-community/home-manager"; # or pin to a release if you like
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    prismlauncher = {
+      url = "github:diegiwg/prismlauncher-cracked";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ...}@inputs: let

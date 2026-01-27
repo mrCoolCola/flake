@@ -175,7 +175,6 @@
   environment.systemPackages = with pkgs; [
      #inputs.nixos-pince.packages.${pkgs.system}.default
      wget
-     prismlauncher
      #logmein-hamachi
      #haguichi
      betterlockscreen
@@ -306,6 +305,7 @@
      #virt-manager
      #qemu
      dconf
+     inputs.prismlauncher.packages.${pkgs.system}.prismlauncher
  ];
 
 
