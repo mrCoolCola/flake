@@ -16,6 +16,7 @@
     proto = {
       http.enable = true;
       socksProxy.enable = true;
+      socksProxy.port = 9055;
       httpProxy.enable = true;
       sam.enable = true;
       i2pControl = {

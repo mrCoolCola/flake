@@ -181,6 +181,7 @@
           "widget.use-xdg-desktop-portal.file-picker" = { Value = 1; Status = "locked"; };
           "browser.sessionstore.max_resumed_crashes" = { Value = 0; Status = "locked"; };
           "browser.urlbar.decodeURLsOnCopy" = lock-true;
+          "network.http.http3.enabled" = lock-true;
         };
       };
     };
