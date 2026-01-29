@@ -3,6 +3,6 @@
     ./invisible-networking.nix
     ./firefox.nix
     ./printing.nix
-    ./variables.nix
+    # ./variables.nix
   ];
 }    
