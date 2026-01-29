@@ -38,8 +38,13 @@ in
       };
     };
     home-manager.enable = true;
-    zsh.enable = true;
-    zsh.sessionVariables = variables;
+    zsh = {
+      enable = true;
+      sessionVariables = variables;
+      shellAliases = {
+        nrs = "sudo nixos-rebuild switch --flake $HOME/nixos-config --impure";
+      };
+    };
     bash.sessionVariables = variables;
   };
   
@@ -104,5 +109,3 @@ in
     };
   };
 }
-
-
