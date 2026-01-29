@@ -42,6 +42,7 @@ in
     zsh.sessionVariables = variables;
     bash.sessionVariables = variables;
   };
+  
   home.file = {
     ".config/dunst/dunstrc".source = "/home/${username}/nixos-config/home-manager/arseniy/dunstrc";
     ".config/fastfetch".source = "/home/${username}/nixos-config/home-manager/arseniy/fastfetch";
@@ -50,6 +51,10 @@ in
     ".config/rofi".source = "/home/${username}/nixos-config/home-manager/arseniy/rofi";
     ".ssh".source = "/home/${username}/nixos-config/home-manager/ssh";
     ".config/halloy/config.toml".source = "/home/${username}/nixos-config/home-manager/halloy.toml";
+
+    ".profile".text = ''
+      export PATH="$HOME/Scripts:$PATH"
+    '';
 
     ".tmux.conf".text = ''
       set -g pane-active-border-style fg='#1B81E5'
