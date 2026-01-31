@@ -91,7 +91,7 @@
    allowedTCPPorts = [ 25565 ];
   };
 
-  networking.networkmanager.insertNameservers = ["127.0.0.1" "8.8.8.8" "8.8.4.4" ];
+  # networking.networkmanager.insertNameservers = [ "65.87.7.164" ];
 
   # Set your time zone.
   time.timeZone = "Europe/Moscow";

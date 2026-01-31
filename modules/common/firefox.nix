@@ -182,6 +182,11 @@
           "browser.sessionstore.max_resumed_crashes" = { Value = 0; Status = "locked"; };
           "browser.urlbar.decodeURLsOnCopy" = lock-true;
           "network.http.http3.enabled" = lock-true;
+          "network.http.fast-fallback-to-IPv4" = lock-false;
+          "browser.fixup.fallback-to-https" = lock-false;
+          "browser.fixup.alternate.enabled" = lock-false;
+          "browser.fixup.domainsuffixwhitelist.ygg" = lock-true; 
+          "browser.fixup.domainsuffixwhitelist.mesh" = lock-true;
         };
       };
     };
