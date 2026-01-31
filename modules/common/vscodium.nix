@@ -13,10 +13,10 @@
         ritwickdey.liveserver
         leonardssh.vscord
         esbenp.prettier-vscode
-        ms-vsliveshare.vsliveshare
+        # ms-vsliveshare.vsliveshare
         rust-lang.rust-analyzer
-        serayuzgur.crates
         tamasfe.even-better-toml
+        # vscode-extensions.pkief.material-icon-theme
       ] ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
         {
           name = "remote-ssh-edit";
@@ -30,12 +30,12 @@
           version = "1.5.1";
           sha256 = "sha256-AGGioXcK/fjPaFaWk2jqLxovUNR59gwpotcSpGNbj1c=";
         }
-        {
-          name = "nightfox";
-          publisher = "keifererikson";
-          version = "0.0.14";
-          sha256 = "";
-        }
+        # {
+        #   name = "fill-labs";
+        #   publisher = "dependi";
+        #   version = "0.7.21";
+        #   sha256 = "";
+        # }
       ];
     })
   ];
