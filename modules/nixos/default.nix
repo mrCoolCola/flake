@@ -10,7 +10,6 @@
      ./hardware-configuration.nix
      ./syncthing.nix
      ./flatpak.nix
-     ./vscodium.nix
      ../common
      inputs.home-manager.nixosModules.home-manager
    ];

@@ -13,7 +13,6 @@
      ./flatpak.nix
      ./custom-services.nix
     #  ./bebronix-branding.nix
-     ./vscodium.nix
      ../common
      inputs.home-manager.nixosModules.home-manager
    ];
