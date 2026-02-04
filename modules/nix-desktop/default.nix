@@ -88,7 +88,8 @@
 
   networking.firewall = {
    enable = false;
-   allowedTCPPorts = [ 25565 ];
+   allowedTCPPorts = [ 9987 10011 30033 ]; # 30033 — порт файлов
+   allowedUDPPorts = [ 9987 ];
   };
 
   # networking.networkmanager.insertNameservers = [ "65.87.7.164" ];
@@ -173,6 +174,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
      #inputs.nixos-pince.packages.${pkgs.system}.default
+     thunderbird
      wget
      #logmein-hamachi
      #haguichi
@@ -183,7 +185,7 @@
      wireplumber
      #pantum-driver
      libreoffice-qt6-fresh
-     cheese
+    #  cheese
      ocamlPackages.gstreamer
      v4l-utils
      distrobox

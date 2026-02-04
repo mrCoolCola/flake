@@ -50,7 +50,7 @@ in
   
   home.file = {
     ".config/dunst/dunstrc".source = "/home/${username}/nixos-config/home-manager/arseniy/dunstrc";
-    ".config/fastfetch".source = "/home/${username}/nixos-config/home-manager/arseniy/fastfetch";
+    ".config/fastfetch".source = "/home/${username}/nixos-config/home-manager/fastfetch";
     ".config/polybar/config.ini".source = "/home/${username}/nixos-config/home-manager/arseniy/polybar-cfg.ini";
     ".config/wireplumber".source = "/home/${username}/nixos-config/home-manager/arseniy/wireplumber";
     ".config/rofi".source = "/home/${username}/nixos-config/home-manager/arseniy/rofi";

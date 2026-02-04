@@ -182,11 +182,26 @@
           "browser.sessionstore.max_resumed_crashes" = { Value = 0; Status = "locked"; };
           "browser.urlbar.decodeURLsOnCopy" = lock-true;
           "network.http.http3.enabled" = lock-true;
+          # YGGdrasil
           "network.http.fast-fallback-to-IPv4" = lock-false;
           "browser.fixup.fallback-to-https" = lock-false;
           "browser.fixup.alternate.enabled" = lock-false;
           "browser.fixup.domainsuffixwhitelist.ygg" = lock-true; 
           "browser.fixup.domainsuffixwhitelist.mesh" = lock-true;
+          # FUCK AI
+          "browser.ml.enable" = lock-false;
+          "browser.ml.chat.enabled" = lock-false;
+          "browser.ml.chat.sidebar" = lock-false;
+          "browser.ml.chat.shortcuts" = lock-false;
+          "browser.ml.chat.page" = lock-false;
+          "browser.ml.chat.page.footerBadge" = lock-false;
+          "browser.ml.chat.page.menuBadge" = lock-false;
+          "browser.ml.chat.menu" = lock-false;
+          "browser.ml.linkPreview.enabled" = lock-false;
+          "extensions.ml.enabled" = lock-false;
+          "browser.ml.pageAssist.enabled" = lock-false;
+          "browser.tabs.groups.smart.enabled" = lock-false;
+          "browser.tabs.groups.smart.userEnable" = lock-false;
         };
       };
     };
