@@ -7,8 +7,8 @@ in
 {
   imports =
     [ (let rev = "main"; in import (builtins.fetchTarball {
-        url = "https://gitlab.com/VandalByte/darkmatter-grub-theme/-/archive/${rev}/darkmatter-grub-theme-${rev}.tar.gz";
-        sha256 = "1i6dwmddjh0cbrp6zgafdrji202alkz52rjisx0hs1bgjbrbwxdj";
+        url = "https://github.com/harishnkr/bsol/releases/download/v1.0/bsol.tar.gz";
+        # sha256 = "1i6dwmddjh0cbrp6zgafdrji202alkz52rjisx0hs1bgjbrbwxdj";
         }))
     ];
 
