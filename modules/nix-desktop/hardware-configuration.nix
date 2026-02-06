@@ -33,7 +33,7 @@
       options = [ "x-systemd.automount" "x-systemd.mount-timeout=5s" ];
     };
 
-  boot.resumeDevice = "/dev/disk/by-uuid/b65da3e6-58f3-494f-b9f9-abc319f66281";
+  boot.resumeDevice = "/dev/disk/by-uuid/cbdd2f3a-2974-47ad-9a93-efa4771f32bd";
 
   swapDevices = [ 
    { device = "/dev/disk/by-uuid/cbdd2f3a-2974-47ad-9a93-efa4771f32bd"; }
