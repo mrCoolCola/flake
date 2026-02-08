@@ -140,6 +140,10 @@
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
      inputs.prismlauncher.packages.${pkgs.system}.prismlauncher
+     kdePackages.kontact
+     kdePackages.korganizer
+     deno
+     yt-dlp
      playerctl
      rustdesk
      antimicrox
