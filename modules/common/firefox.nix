@@ -50,6 +50,12 @@
             installation_mode = "force_installed";
             default_area = "hidden";
           };
+          # Tampermonkey
+          # "firefox@tampermonkey.net" = {
+          #   install_url = "https://addons.mozilla.org/firefox/downloads/latest/tampermonkey/latest.xpi";
+          #   installation_mode = "force_installed";
+          #   default_area = "navbar";
+          # };
           # LibRedirect:
           "7esoorv3@alefvanoon.anonaddy.me" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/libredirect/latest.xpi";
