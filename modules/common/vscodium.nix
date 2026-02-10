@@ -3,12 +3,9 @@
 {
   environment.systemPackages = with pkgs; [
     (vscode-with-extensions.override {
-      vscode = vscodium;
       vscodeExtensions = with vscode-extensions; [
         bbenoist.nix
         ms-python.python
-        ms-azuretools.vscode-docker
-        ms-vscode-remote.remote-ssh
         tal7aouy.icons
         ritwickdey.liveserver
         leonardssh.vscord
@@ -30,12 +27,12 @@
           version = "1.5.1";
           sha256 = "sha256-AGGioXcK/fjPaFaWk2jqLxovUNR59gwpotcSpGNbj1c=";
         }
-        # {
-        #   name = "fill-labs";
-        #   publisher = "dependi";
-        #   version = "0.7.21";
-        #   sha256 = "";
-        # }
+        {
+          name = "fill-labs";
+          publisher = "dependi";
+          version = "0.7.21";
+          sha256 = "";
+        }
       ];
     })
   ];
