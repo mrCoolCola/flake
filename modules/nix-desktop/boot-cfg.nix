@@ -80,8 +80,11 @@ in
       "kvm.enable_virt_at_load=0"
     ];
 
-    kernelModules = [ "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "vboxdrv" "vboxnetflt" "vboxnetadp" "vboxpci" "binder" ]; # For droidcam
+    kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "vboxdrv" "vboxnetflt" "vboxnetadp" "vboxpci" "binder" ]; # For droidcam
     extraModulePackages = [ pkgs.linuxPackages.v4l2loopback ];
+    extraModprobeConfig = ''
+      options v4l2loopback video_nr=2 format=YU12,YU12 max_buffers=2 exclusive_caps=1,1 card_label=Phone debug=1
+    '';            
 
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
