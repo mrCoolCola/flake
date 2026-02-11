@@ -100,7 +100,7 @@ in
   home.file.".local/share/PrismLauncher/accounts.json".force = true;
   home.file.".config/halloy/config.toml".source = "/home/${username}/nix_flake/home-manager/halloy.toml";
   # home.file.".config/vesktop".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/mrcoolcola/vesktop";
-  # home.file.".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "/home/mrcoolcola/nix_flake/home-manager/mrcoolcola/alacritty";
+  home.file.".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "/home/${username}/nix_flake/home-manager/mrcoolcola/alacritty";
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
