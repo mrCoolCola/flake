@@ -41,16 +41,22 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/d6d062c3-8280-44f6-875f-fc01ac3d1baa";
-      fsType = "ext4";
+  fileSystems = {
+    "/" = {
+        device = "/dev/disk/by-uuid/d6d062c3-8280-44f6-875f-fc01ac3d1baa";
+        fsType = "ext4";
     };
-
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/88D6-AB5E";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
+    "/boot" = {
+        device = "/dev/disk/by-uuid/88D6-AB5E";
+        fsType = "vfat";
+        options = [ "fmask=0077" "dmask=0077" ];
     };
+    "/media/pomoika" = {
+        device = "/dev/disk/by-uuid/887a865e-d547-47a5-884f-5236119fc1f4";
+        fsType = "btrfs";
+        options = [ "relatime" "nofail" ];
+    };
+  };
 
   swapDevices =
     [ { device = "/dev/disk/by-uuid/02ef8b54-9af0-4eaf-befd-a981b40d949a"; }

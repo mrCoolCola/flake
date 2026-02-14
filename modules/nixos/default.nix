@@ -163,8 +163,8 @@
      rar
      unrar
      xfce.xfce4-whiskermenu-plugin
-     xfce.xfce4-sensors-plugin
      xfce.xfce4-xkb-plugin
+     xfce.xfce4-weather-plugin
      lm_sensors
      hddtemp
      fastfetch
