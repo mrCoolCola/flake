@@ -201,7 +201,7 @@
     gvfs
     bluez
     efibootmgr
-    #obsidian
+    obsidian
     eza
     vlc
     gparted
