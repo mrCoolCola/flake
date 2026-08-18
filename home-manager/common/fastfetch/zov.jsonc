@@ -1,0 +1,147 @@
+{
+    "logo": {
+        "type": "auto",
+        "source": "./zov.txt",
+        "color": {
+            "1": "white",
+            "2": "red"
+        },
+        // "height": 5,
+        // "width": 5,
+        "padding": {
+            "top": 1,
+            "left": 1
+        }
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "\u001b[37m\u001B[1m┌───────────────────── Hardware ─────────────────────┐"
+        },
+        {
+            "type": "command",
+            "key": "│  System",
+            "keyColor": "white",
+            "text": "echo $USER@$HOSTNAME"
+        },
+        {
+            "type": "cpu",
+            "key": "│ ├ CPU",
+            "keyColor": "white"
+        },
+        {
+            "type": "gpu",
+            "key": "│ ├󰢮 GPU",
+            "keyColor": "white"
+        },
+        {
+            "type": "memory",
+            "key": "│ ├󰘚 RAM",
+            "keyColor": "white"
+        },
+
+        {
+            "type": "disk",
+            "key": "│ ├󰋊 root",
+            "keyColor": "white",
+            "folders": ["/"]
+        },
+
+        {
+            "type": "disk",
+            "key": "│ ├󰋊 Games",
+            "keyColor": "white",
+            "folders": ["/data"]
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[37m\u001B[1m└────────────────────────────────────────────────────┘"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "\u001b[34m\u001B[1m┌───────────────────── Software ─────────────────────┐"
+        },
+        {
+            "type": "os",
+            "key": "│  OS",
+            "keyColor": "blue"
+        },
+        {
+            "type": "kernel",
+            "key": "│ ├ Kernel",
+            "keyColor": "blue"
+        },
+        {
+            "type": "bios",
+            "key": "│ ├ BIOS",
+            "keyColor": "blue"
+        },
+        {
+            "type": "packages",
+            "key": "│ ├ Pkgs",
+            "keyColor": "blue"
+        },
+        {
+            "type": "shell",
+            "key": "└ └ Shell",
+            "keyColor": "blue"
+        },
+        "break",
+        {
+            "type": "de",
+            "key": "┌  DE",
+            "keyColor": "blue"
+        },
+        {
+            "type": "lm",
+            "key": "│ ├ Login",
+            "keyColor": "blue"
+        },
+        {
+            "type": "wm",
+            "key": "│ ├ Window",
+            "keyColor": "blue"
+        },
+
+        {
+            "type": "terminal",
+            "key": "│ └ Terminal",
+            "keyColor": "blue"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[34m\u001B[1m└──────────────── Desktop Enviroment ────────────────┘"
+        },
+        "break",
+        {
+            "type": "custom",
+            "format": "\u001b[31m\u001B[1m┌───────────────── Age / Uptime / DT ────────────────┐"
+        },
+        {
+            "type": "command",
+            "key": "│ 󱕅  OS Age ",
+            "keyColor": "red",
+            "text": "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+        },
+        {
+            "type": "uptime",
+            "key": "│   Uptime ",
+            "keyColor": "red"
+        },
+        {
+            "type": "datetime",
+            "key": "│   Datetime ",
+            "keyColor": "red"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[31m\u001B[1m└────────────────────────────────────────────────────┘"
+        }
+        // {
+            // "type": "colors",
+            // "paddingLeft": 19,
+            // "symbol": "circle"
+        // }
+    ]
+}

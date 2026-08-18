@@ -1,0 +1,32 @@
+{...}: {
+  sops = {
+    defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
+    # Don't mix sshKeyPaths and keyFile
+    age.sshKeyPaths = [];
+    age.keyFile = "/media/pomoika/keys.txt";
+
+    secrets = {
+      "password_hash" = {
+        sopsFile = ../../secrets/password-hash.yaml; # <-- Points to your password hash file
+        owner = "root";
+        group = "root";
+        mode = "0400";
+        neededForUsers = true;
+      };
+      "zerotier-public" = {
+        sopsFile = ../../secrets/nixos/zerotier-public.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0644";
+        neededForUsers = true;
+      };
+      "zerotier-secret" = {
+        sopsFile = ../../secrets/nixos/zerotier-secret.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0600";
+        neededForUsers = true;
+      };
+    };
+  };
+}

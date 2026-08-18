@@ -1,0 +1,87 @@
+-- vim: ts=4 sw=4 noet ai cindent syntax=lua
+conky.config = {
+    alignment = 'top_right',
+    background = true,
+    border_width = 0,
+    cpu_avg_samples = 2,
+	default_color = '#C0C0C0',
+    default_outline_color = '#C0C0C0',
+    default_shade_color = '#C0C0C0',
+    draw_borders = true,
+    draw_graph_borders = true,
+    draw_outline = false,
+    draw_shades = false,
+    use_xft = true,
+    font = 'fixed:size=10:bold',
+    gap_x = 15,
+    gap_y = 5,
+    minimum_height = 5,
+	minimum_width = 5,
+    net_avg_samples = 2,
+    no_buffers = true,
+    out_to_console = false,
+    out_to_stderr = false,
+    extra_newline = false,
+    own_window = true,
+    own_window_argb_visual = true,
+    own_window_argb_value = 0,
+	own_window_hints = 'undecorated,skip_taskbar,below,skip_pager,sticky',
+    stippled_borders = 0,
+	temperature_unit = 'fahrenheit';
+    update_interval = 1,
+    uppercase = false,
+    use_spacer = 'none',
+    show_graph_scale = false,
+    show_graph_range = false,
+	double_buffer = true,
+	own_window_type = 'normal',
+	own_window_class = 'conky',
+	own_window_title = 'conky',
+	maximum_width = 200,
+}
+conky.text = [[
+ 
+${color #C0C0C0}OS: ${color #FFFFFF}${exec    grep -E '^NAME=' /etc/os-release | cut -d'=' -f2 | tr -d '"' }
+${color #C0C0C0}Kernel: ${color #FFFFFF}$kernel
+${color #C0C0C0}System: ${color #FFFFFF}${exec cat /sys/devices/virtual/dmi/id/product_name}
+${color #C0C0C0}Uptime: ${color #FFFFFF}$uptime
+
+${color #C0C0C0}COMMAND           ${color #C0C0C0}MEM%  CPU%
+${color #FFFFFF}${top name 1}${top mem 1}${top cpu 1}
+${color #FFFFFF}${top name 2}${top mem 2}${top cpu 2}
+${color #FFFFFF}${top name 3}${top mem 3}${top cpu 3}
+
+${color #C0C0C0}Processes: ${color #FFFFFF}$processes${color #C0C0C0}${alignr}Running: ${color #FFFFFF}$running_processes
+
+${color #C0C0C0}CPU0: ${color #FFFFFF}${cpu cpu0}% $alignr ${exec awk '/cpu MHz/{i++}i==1{printf "%.f",$4; exit}' /proc/cpuinfo}MHz    ${hwmon 0 temp 2}°F
+${cpubar cpu0 12, 200}
+${color #C0C0C0}${cpugraph cpu0 12, 200}
+${color #C0C0C0}CPU1: ${color #FFFFFF}${cpu cpu1}% $alignr ${exec awk '/cpu MHz/{i++}i==1{printf "%.f",$4; exit}' /proc/cpuinfo}MHz    ${hwmon 0 temp 3}°F
+${cpubar cpu1 12, 200}
+${color #C0C0C0}${cpugraph cpu1 12, 200}
+
+${color #C0C0C0}MEM%: ${color #FFFFFF}$memperc%${alignr}$mem / $memmax
+${membar 12, 200}
+${color #C0C0C0}${memgraph 12, 200}
+${color #C0C0C0}SWAP: ${color #FFFFFF}$swapperc%${alignr}$swap / $swapmax
+${color #FFFFFF}${swapbar 12, 200}
+${color #C0C0C0}${diskiograph sda4 12, 200}
+
+${color #C0C0C0}${diskiograph sda2 12, 200}
+${color #C0C0C0}EXT4: ${color #FFFFFF}${fs_used_perc /}%  ${fs_used /} /${alignr}${fs_size /}
+${fs_bar 12, 200 /}
+${color #C0C0C0}${diskiograph sda3 12, 200}
+
+${color #C0C0C0}WLAN: ${color #FFFFFF}${wireless_link_qual_perc wlp3s0}% ${alignr}${color #C0C0C0}${color #FFFFFF}${upspeed  wlp3s0} / ${downspeed wlp3s0}
+${color #FFFFFF}${wireless_link_bar 12, 200 wlan0}
+${color #C0C0C0}${upspeedgraph wlp3s0 12, 97} ${alignr}${downspeedgraph wlp3s0 12,96}
+
+${color #C0C0C0}WLAN: ${color #FFFFFF}${addr wlp3s0}${font}
+${color #C0C0C0}ESSID: ${color #FFFFFF}${wireless_essid wlp3s0}${font}
+${color #C0C0C0}ROUTE: ${color #FFFFFF}${exec ip route | sed -n "1 p" | cut -c1-45}${font}
+${color #C0C0C0}DNS: ${color #FFFFFF}${exec cat /etc/resolv.conf | cut -c12-}${font}
+${color #C0C0C0}WAN: ${color #FFFFFF}${exec curl -s https://ifconfig.me}${font}
+
+${color #C0C0C0}Outgoing: ${color #FFFFFF}${tcp_portmon 32767 
+65535 count}${alignr}${color #C0C0C0}Incoming: ${color #FFFFFF}${tcp_portmon 1 32768 count}
+]]

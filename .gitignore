@@ -1,0 +1,7 @@
+home-manager/DeltaChat/SingletonSocket
+home-manager/DeltaChat/SingletonCookie
+home-manager/DeltaChat/SingletonLock
+home-manager/halloy/password
+flake.lock
+result
+nixos.qcow2

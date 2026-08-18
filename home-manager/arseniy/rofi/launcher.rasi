@@ -1,0 +1,9 @@
+configuration{
+ font: "Gohu Font 11 Nerd Font 23";
+ fixed-num-lines: true;
+ show-icons: true;
+ icon-theme: "Papirus";
+ display-drun: "Apps";
+}
+
+@theme "simple"

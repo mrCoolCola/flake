@@ -1,0 +1,8 @@
+@theme "simple"
+window {
+  anchor: east south;
+  location: east south;
+  y-offset: -15px;
+  x-offset: -15px;
+  width: 400px;
+}

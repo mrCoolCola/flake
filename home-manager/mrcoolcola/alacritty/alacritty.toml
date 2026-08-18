@@ -1,0 +1,9 @@
+[general]
+import = [
+"~/.config/alacritty/kanagawa-wave.toml",
+]
+[window]
+opacity = 0.8
+[font]
+normal = { family = "3270 Nerd Font", style = "Regular" }
+size = 12.5
