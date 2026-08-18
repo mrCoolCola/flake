@@ -36,6 +36,7 @@
           device = "/dev/disk/by-uuid/944345a3-f570-4b9a-9106-983992111bd1";
           allowDiscards = true;
           keyFileSize = 4096;
+          keyFileTimeout = 5;
           # fallbackToPassword = true; is implied by systemd stage 1
           # pinning to /dev/disk/by-id/usbkey works
           keyFile = "/dev/disk/by-id/usb-Kingston_DataTraveler_G3_00142238268CC0A0651D0AF5-0:0";
