@@ -2,6 +2,8 @@
   home.packages = [
     pkgs.xfce4-whiskermenu-plugin
     pkgs.xfce4-weather-plugin
+    pkgs.xfce4-xkb-plugin
+    ###
     pkgs.papirus-icon-theme
     pkgs.vimix-cursors
   ];
