@@ -42,10 +42,10 @@
     platformTheme.name = "qtct"; # automatically decides qt version
     qt5ctSettings = {
       Appearance = {
-        color_scheme_path = "${pkgs.libsForQt5.qt5ct}/share/qt5ct/colors/darker.conf;
+        color_scheme_path = "${pkgs.libsForQt5.qt5ct}/share/qt5ct/colors/darker.conf";
         icon_theme = "Papirus-Dark";
         standard_dialogs = "xdgdesktopportal";
-        style = "fusion";
+        style = "Fusion";
       };
     };
     qt6ctSettings = {
@@ -53,7 +53,7 @@
         color_scheme_path = "${pkgs.qt6Packages.qt6ct}/share/qt5ct/colors/darker.conf;
         icon_theme = "Papirus-Dark";
         standard_dialogs = "xdgdesktopportal";
-        style = "fusion";
+        style = "Fusion";
       };
     };
   };
