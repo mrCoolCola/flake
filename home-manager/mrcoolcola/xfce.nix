@@ -50,7 +50,7 @@
     };
     qt6ctSettings = {
       Appearance = {
-        color_scheme_path = "${pkgs.qt6Packages.qt6ct}/share/qt5ct/colors/darker.conf;
+        color_scheme_path = "${pkgs.qt6Packages.qt6ct}/share/qt5ct/colors/darker.conf";
         icon_theme = "Papirus-Dark";
         standard_dialogs = "xdgdesktopportal";
         style = "Fusion";
