@@ -6,6 +6,9 @@
     ###
     pkgs.papirus-icon-theme
     pkgs.vimix-cursors
+    ###
+    pkgs.libsForQt5.qt5ct
+    pkgs.qt6Packages.qt6ct
   ];
   xfconf = {
     enable = true;
@@ -19,6 +22,37 @@
         "Gtk/CursorThemeName" = "Vimix-cursors";
       };
       xfwm."theme" = "Nashville96-Kanagawa";
+    };
+  };
+  gtk = {
+    enable = true;
+    gtk3.extraConfig = {
+      Settings = ''
+        gtk-application-prefer-dark-theme=1
+      '';
+    };
+    gtk4.extraConfig = {
+      Settings = ''
+        gtk-application-prefer-dark-theme=1
+      '';
+    };
+  };
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct"; # automatically decides qt version
+    qt5ctSettings = {
+      Appearance = {
+        icon_theme = "Papirus-Dark";
+        standard_dialogs = "xdgdesktopportal";
+        style = "fusion";
+      };
+    };
+    qt6ctSettings = {
+      Appearance = {
+        icon_theme = "Papirus-Dark";
+        standard_dialogs = "xdgdesktopportal";
+        style = "fusion";
+      };
     };
   };
 }

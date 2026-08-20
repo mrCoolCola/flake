@@ -8,7 +8,7 @@
     ./nvim.nix
     ./avahi.nix
     ./xdg-portals.nix
-    # ./nix.nix
+    ./nix.nix
     ./pihole.nix
     ./syncthing.nix
     ./thumbnailers.nix
