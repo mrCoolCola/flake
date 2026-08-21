@@ -26,6 +26,7 @@ in
   home.packages = [ 
     pkgs.unzip
     pkgs.lsof
+    pkgs.qalculate-qt
   ];
   
   programs = {
