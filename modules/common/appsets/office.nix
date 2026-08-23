@@ -1,7 +1,5 @@
-{ config, pkgs, ... }:
-
-{
-    environment.systemPackages = with pkgs; [
-        libreoffice-qt-fresh
-    ];
+{ config, pkgs, ... }:{
+  environment.systemPackages = with pkgs; [
+    libreoffice-qt
+  ];
 }
