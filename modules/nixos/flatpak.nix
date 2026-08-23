@@ -16,9 +16,6 @@ in {
       # 2. Ensure the Flathub repo is added
       ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists flathub \
         https://flathub.org/repo/flathub.flatpakrepo
-      # 2.1. Add custom repo
-      ${pkgs.flatpak}/bin/flatpak remote-add --if-not-exists hero-persson \
-        https://hero-persson.github.io/unmojang-flatpak/index.flatpakrepo
 
       # 3. Get currently installed Flatpaks
       installedFlatpaks=$(${pkgs.flatpak}/bin/flatpak list --app --columns=application)

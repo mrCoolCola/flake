@@ -4,23 +4,22 @@
 
 { inputs, lib, config, pkgs, ...  }:
 {
-  imports =
-   [      
-     ./hardware-configuration.nix
-     ./boot-cfg.nix
-     ./flatpak.nix
-     ./custom-services.nix
-    #  ./bebronix-branding.nix
-     ../common
-     ./virtualisation.nix
-    #  ./obs.nix
-     ./webcam.nix
-     ./samba.nix
-     ./sops.nix
-     ./zerotier.nix
-     ./sddm.nix
-     inputs.home-manager.nixosModules.home-manager
-   ];
+  imports = [
+    ../common
+    ./hardware-configuration.nix
+    ./boot-cfg.nix
+    ./flatpak.nix
+    ./custom-services.nix
+    ./virtualisation.nix
+    ./webcam.nix
+    ./samba.nix
+    ./sops.nix
+    ./zerotier.nix
+    ./sddm.nix
+    inputs.home-manager.nixosModules.home-manager
+  ];
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home-manager = {
     backupFileExtension = "back";
@@ -330,7 +329,7 @@
   security.soteria.enable = true;
   security.rtkit.enable = false;
 
-  systemd.services.NetworkManager-wait-online.enable = false;
+  systemd.services.NetworkManager-wait-online.enable = true;
 
   systemd.services = {
     # Ускоряем запуск служб

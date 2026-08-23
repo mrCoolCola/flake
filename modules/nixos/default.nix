@@ -5,8 +5,7 @@
 { inputs, lib, config, pkgs, ... }:
 
 {
-  imports =
-   [      
+  imports = [      
     inputs.home-manager.nixosModules.home-manager
     ./hardware-configuration.nix
     ./flatpak.nix
@@ -14,7 +13,9 @@
     ./zerotier.nix
     ./avatar.nix
     ../common
-   ];
+  ];
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home-manager = {
     backupFileExtension = "back";
