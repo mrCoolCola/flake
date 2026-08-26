@@ -31,54 +31,8 @@ in
   
   programs = {
     home-manager.enable = true;
-    git = {
-      enable = true;
-      settings.user = {
-        name  = "Supply12";
-        email = "arseniyshtaub@gmail.com";
-      };
-    };
   };
   home.file = {
-    ".local/share/PrismLauncher/accounts.json".text = ''
-      {
-          "accounts": [
-              {
-                  "entitlement": {
-                      "canPlayMinecraft": true,
-                      "ownsMinecraft": true
-                  },
-                  "msa-client-id": "",
-                  "type": "MSA"
-              },
-              {
-                  "active": true,
-                  "profile": {
-                      "capes": [
-                      ],
-                      "id": "3483d03d8f883f1480e9dbeb44f1702d",
-                      "name": "mrCoolCola",
-                      "skin": {
-                          "id": "",
-                          "url": "",
-                          "variant": ""
-                      }
-                  },
-                  "type": "Offline",
-                  "ygg": {
-                      "extra": {
-                          "clientToken": "a8ec59999e3945f39aa0e906d756e794",
-                          "userName": "mrCoolCola"
-                      },
-                      "iat": 1767344549,
-                      "token": "0"
-                  }
-              }
-          ],
-          "formatVersion": 3
-      }
-    '';
-    ".local/share/PrismLauncher/accounts.json".force = true;
     ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/mrcoolcola/alacritty";
     ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/common/stickers";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";

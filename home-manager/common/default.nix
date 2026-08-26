@@ -14,6 +14,7 @@
     ./xdg.nix
     ./redshift.nix
     ./qtox.nix
+    ./git.nix
     # ./yadisk.nix
   ];
 }    
