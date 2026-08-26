@@ -19,6 +19,7 @@
         group = "root";
         mode = "0644";
         neededForUsers = true;
+        restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "zerotier-secret" = {
         sopsFile = ../../secrets/nixos/zerotier-secret.yaml;
@@ -26,6 +27,7 @@
         group = "root";
         mode = "0600";
         neededForUsers = true;
+        restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
     };
   };
