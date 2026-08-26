@@ -27,13 +27,6 @@
         mode = "0600";
         neededForUsers = true;
       };
-      "zt_authtoken" = {
-        sopsFile = ../../secrets/nix-desktop/zt_authtoken.yaml;
-        owner = "root";
-        group = "root";
-        mode = "0600";
-        neededForUsers = true;    
-      };
       "yadisk-passwd" = {
         sopsFile = ../../secrets/yadisk-passwd.yaml;
         owner = "root";
