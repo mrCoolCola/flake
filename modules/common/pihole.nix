@@ -1,5 +1,5 @@
 {lib, ...}: {
-  networking.nameservers = [ "127.0.0.1" ];
+  networking.nameservers = [ "9.9.9.9" ];
   services = {
     # I'm not actually using the dnsmasq service. Pi-hole provides
     # it's own dnsmasq. I'm using Nix' ability to manage the
