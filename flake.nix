@@ -64,14 +64,6 @@
                   plugins = with pkgs.pidginPackages; [ purple-discord ];
                 };
               };
-              qt5 = {
-                enable = true;
-                platformTheme = "qt5ct"; 
-              };
-              qt6 = {
-                enable = true;
-                platformTheme = "qt6ct"; 
-              };  
             };
           };
         };
