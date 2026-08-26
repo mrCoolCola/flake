@@ -12,7 +12,7 @@ use_tls = false # default value
 port = 6667 # default value when use_tls = true
 nickname = "mrCoolCola"
 nick_password_file = "~/.config/halloy/password"
-channels = ["#ru", "#en", "#torrents", "#i2pd_ru", "#games", "#minecraft", "#shitposter", "#polit", "#madprogrammers", "#linux"]
+channels = ["#ru", "#en", "#torrent", "#i2pd_ru", "#games", "#minecraft", "#shitposter", "#polit", "#madprogrammers", "#linux"]
 
 [servers.libera]
 server = "irc.libera.chat"
