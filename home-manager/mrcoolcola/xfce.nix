@@ -51,7 +51,7 @@
     };
     qt6ctSettings = {
       Appearance = {
-        color_scheme_path = "${pkgs.qt6Packages.qt6ct}/share/qt6сt/colors/darker.conf";
+        color_scheme_path = "${pkgs.qt6Packages.qt6ct}/share/qt6ct/colors/darker.conf";
         custom_palette = true; # Required by ^^^
         icon_theme = "Papirus-Dark";
         standard_dialogs = "xdgdesktopportal";
