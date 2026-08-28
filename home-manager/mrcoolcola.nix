@@ -27,6 +27,7 @@ in
     pkgs.unzip
     pkgs.lsof
     pkgs.qalculate-qt
+    pkgs.kdePackages.qrca
   ];
   
   programs = {
