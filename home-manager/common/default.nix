@@ -15,6 +15,7 @@
     ./redshift.nix
     ./qtox.nix
     ./git.nix
+    ./thunderbird.nix
     # ./yadisk.nix
   ];
 }    

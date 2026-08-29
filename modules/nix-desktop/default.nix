@@ -128,7 +128,6 @@
     unzip
     davfs2
     deltachat-desktop
-    thunderbird
     wget
     #logmein-hamachi
     #haguichi
