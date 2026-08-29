@@ -29,11 +29,15 @@
     gtk3.extraConfig = {
       Settings = ''
         gtk-application-prefer-dark-theme=1
+        gtk-theme-name=Nashville96-Kanagawa
+        gtk-icon-theme-name=Papirus-Dark
       '';
     };
     gtk4.extraConfig = {
       Settings = ''
         gtk-application-prefer-dark-theme=1
+        gtk-theme-name=Nashville96-Kanagawa
+        gtk-icon-theme-name=Papirus-Dark
       '';
     };
   };
