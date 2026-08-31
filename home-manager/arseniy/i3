@@ -34,7 +34,6 @@ exec --no-startup-id picom
 exec --no-startup-id dunst
 exec --no-startup-id nitrogen --restore
 exec --no-startup-id polybar
-exec --no-startup-id setxkbmap -layout us,ru -option 'grp:alt_shift_toggle'
 exec --no-startup-id bash $HOME/AntiTor/AntiTor.sh &
 exec --no-startup-id env http_proxy=socks5://127.0.0.1:9050 https_proxy=socks5://127.0.0.1:9050 vesktop --proxy-server="socks5://127.0.0.1:9050" --start-minimized
 exec --no-startup-id AyuGram -startintray 

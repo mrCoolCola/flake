@@ -330,13 +330,6 @@
 
   systemd.services.NetworkManager-wait-online.enable = true;
 
-  systemd.services = {
-    # Ускоряем запуск служб
-    "getty@tty1".enable = false;
-    "autovt@tty1".enable = false;
-  };
-
-
   services = {
     # logmein-hamachi.enable = true;
 
@@ -357,34 +350,6 @@
       };
     };
     gvfs.enable = true;
-    xserver = {
-      excludePackages = with pkgs; [
-        xterm
-      ];
-      videoDrivers = [ "nvidia" ];
-      enable = true;
-      exportConfiguration = true;
-      windowManager.i3 = {
-        enable = true;
-        extraPackages = with pkgs; [
-          dmenu #application launcher most people use
-          i3status # gives you the default i3 status bar
-          i3blocks #if you are planning on using i3blocks over i3status
-        ];
-      };
-    };
-
-    libinput.enable = true;
-    libinput.mouse.accelProfile = "adaptive";
-    libinput.mouse.accelSpeed = "-0.5";
-    libinput.mouse.scrollMethod = "twofinger";
-
-    libinput.touchpad = {
-      accelProfile = "adaptive";
-      accelSpeed = "-0.5";
-      scrollMethod = "twofinger";
-      tapping = true;
-    };
     
     gnome.gnome-keyring.enable = false;
     flatpak.enable = true;
@@ -404,23 +369,6 @@
         };
       };
     };
-  };
-
-  # Enable OpenGL
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-  };
-
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
-    open = false;
-    # Enable the Nvidia settings menu,
-    # accessible via `nvidia-settings`.
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
   };
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
