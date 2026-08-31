@@ -2,8 +2,8 @@
 
 {
   services.dbus.enable = true;
-  xdg.portal.config.common.default = "kde";
   xdg.portal = {
+    config.common.default = "kde";
     enable = true;
     xdgOpenUsePortal = true;
     extraPortals = with pkgs; [
