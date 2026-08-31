@@ -1,4 +1,4 @@
-{pkgs, ...}:{
+{pkgs, config, ...}:{
   services.xserver = {
     excludePackages = with pkgs; [
       xterm
@@ -16,7 +16,7 @@
     xkbOptions = "grp:alt_shift_toggle";
   };
 
-  libinput = { 
+  services.libinput = { 
     enable = true;
     mouse.accelProfile = "adaptive";
     mouse.accelSpeed = "-0.5";
