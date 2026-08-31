@@ -12,6 +12,7 @@
     ./pihole.nix
     ./syncthing.nix
     ./thumbnailers.nix
+    ./appimage.nix
     ./appsets/office.nix
     ./appsets/fsociety.nix
   ];
