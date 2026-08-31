@@ -338,8 +338,6 @@
           "browser.ml.pageAssist.enabled" = lock-false;
           "browser.tabs.groups.smart.enabled" = lock-false;
           "browser.tabs.groups.smart.userEnable" = lock-false;
-          # Custom syncserver
-          #"identity.sync.tokenserver.uri" = { Value = "http://192.168.0.25:8000/1.0/sync/1.5"; Status = "locked"; };
           # Fullscreen qol tweaks
           "full-screen-api.warning.delay" = { Value = 1; Status = "locked"; };
           "full-screen-api.transition-duration.enter" = { Value = "0 0"; Status = "locked"; };
@@ -352,12 +350,6 @@
           # Disable firefox password saving
           "signon.formlessCapture.enabled" = lock-false;
           "signon.privateBrowsingCapture.enabled" = lock-false;
-          # Anti fingerprinting
-          "webgl.disabled" = lock-true;
-          "privacy.resistFingerprinting" = lock-false; # that shit disables dark theme
-          # Force dark theme
-          # "browser.theme.content-theme" = { Value = "0"; Status = "locked"; }; 
-          # "layout.css.prefers-color-scheme.content-override" = { Value = "0"; Status = "locked"; };
         };
       };
     };
