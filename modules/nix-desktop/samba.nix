@@ -16,7 +16,7 @@
         # "server min protocol" = "NT1";
         # "lanman auth" = "yes";
         # "ntlm auth" = "yes";
-        "hosts allow" = "192.168.0.0/16 127.0.0.1 localhost ::1";
+        "hosts allow" = "192.168.0.0/16 127.0.0.1 192.168.122.0/24 localhost ::1";
         "hosts deny" = "0.0.0.0/0";
         "acl allow execute always" = "True";
       };
@@ -29,7 +29,6 @@
         "directory mask" = "0777";
         "valid users" = "arseniy";
         "force user" = "arseniy";
-        #"force group" = "groupname";
       };
       "Downloads" = {
         "path" = "/home/arseniy/Downloads";
