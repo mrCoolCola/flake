@@ -252,6 +252,7 @@
               Name = "2ip";
               URLTemplate = "https://2ip.ru/whois/?ip={searchTerms}";
               Method= "GET";
+              Alias = "@2ip";
               IconURL = "https://2ip.ru/favicon.ico";
             }
             {
