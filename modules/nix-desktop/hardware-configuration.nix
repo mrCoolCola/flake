@@ -11,7 +11,7 @@
       options = [ "noatime" ];
     };
     "/boot" = {
-      device = "/dev/disk/by-uuid/7B17-5BB5";
+      device = "/dev/disk/by-uuid/E966-A98D";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
@@ -21,9 +21,9 @@
       options = [ "x-systemd.automount" "x-systemd.mount-timeout=5s" "noatime" "compress=zstd:1" "x-gvfs-show"];
     };
     "/home" = {
-      device = "/dev/disk/by-uuid/cc1f1660-e31a-4227-8caf-fd648feb8e02";
+      device = "/dev/disk/by-label/NixOS-Home";
       fsType = "ext4";
-      options = [ "x-systemd.automount" "x-systemd.mount-timeout=5s" "noatime" ];
+      options = [ "noatime" ];
     };
   };
 
@@ -40,6 +40,12 @@
           # fallbackToPassword = true; is implied by systemd stage 1
           # pinning to /dev/disk/by-id/usbkey works
           keyFile = "/dev/disk/by-id/usb-Kingston_DataTraveler_G3_00142238268CC0A0651D0AF5-0:0";
+        };
+        crypthome = {
+          device = "/dev/disk/by-uuid/bd8f252e-30a0-41e7-b41c-ab083e8bd166";
+          allowDiscards = true;
+          #keyFileSize = 4096;
+          #keyFileTimeout = 5;
         };
       };
     };

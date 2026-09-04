@@ -1,16 +1,13 @@
-{ config, pkgs, ... }:
-
-  let
-    lock-false = {
-      Value = false;
-      Status = "locked";
-    };
-    lock-true = {
-      Value = true;
-      Status = "locked";
-    };
-  in
-{
+{ config, pkgs, ... }: let
+  lock-false = {
+    Value = false;
+    Status = "locked";
+  };
+  lock-true = {
+    Value = true;
+    Status = "locked";
+  };
+in {
   programs = {
     firefox = {
       #package = pkgs.firefox-esr;
@@ -207,6 +204,14 @@
               IconURL = "https://search.nixos.org/favicon.ico";
               Alias = "@nix";
               Description = "Search nixpkgs repo";
+            }
+            {
+              Name = "AUR";
+              URLTemplate = "https://aur.archlinux.org/packages?K={searchTerms}";
+              Method = "GET";
+              IconURL = "https://aur.archlinux.org/favicon.ico";
+              Alias = "@aur";
+              Description = "Search archlinux user repo";
             }
             {
               Name = "LibreTranslate";

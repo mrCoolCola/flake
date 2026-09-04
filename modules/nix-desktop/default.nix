@@ -10,11 +10,11 @@
     ./boot-cfg.nix
     ./flatpak.nix
     ./custom-services.nix
-    ./virtualisation.nix
+    #./virtualisation.nix
     ./webcam.nix
     ./samba.nix
     ./sops.nix
-    ./zerotier.nix
+    #./zerotier.nix
     ./xorg.nix
     ./sddm.nix
     inputs.home-manager.nixosModules.home-manager

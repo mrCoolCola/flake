@@ -33,7 +33,6 @@ in {
           "phone" = { id = "56VQBKP-OCK3LFE-MIA2JHG-HBSDK7I-NOF3PGM-2I55MUT-BLR5AR2-NZC7PQ4"; };
           "host" = { id = "UXF2QEU-OQP2MGV-IWQUIK5-7SG2QC7-KZW4IBW-7NS44KE-CBM4LRE-CHIY4AZ"; };
           "warcat67" = { id = "SZHPYGT-5POK6GM-ZTQV6MM-4ZZ4YFM-2M2PSLK-XZEV65F-FHAJBS4-7AULYQF"; };
-          "dark" = { id = "AD4N6VQ-ZKZX5O3-TRQQP5U-NN6QCDA-QKQUBQO-JXWJZVM-LL6TNXX-JP2DVQT"; };
         };
         folders = baseFolders;
       }
@@ -50,7 +49,7 @@ in {
           };
           obshak = {
             path = "~/Documents/obshak";
-            devices = [ "phone" "host" "warcat67" "dark" "laptop" ];
+            devices = [ "phone" "host" "warcat67" "laptop" ];
           };
           tox = {
             path = "~/.config/tox";
@@ -71,7 +70,7 @@ in {
           };
           obshak = {
             path = "~/Documents/obshak";
-            devices = [ "phone" "host" "warcat67" "dark" "komput" ];
+            devices = [ "phone" "host" "warcat67" "komput" ];
           };
           tox = {
             path = "~/.config/tox";
