@@ -44,8 +44,9 @@
         crypthome = {
           device = "/dev/disk/by-uuid/bd8f252e-30a0-41e7-b41c-ab083e8bd166";
           allowDiscards = true;
-          #keyFileSize = 4096;
-          #keyFileTimeout = 5;
+          keyFileSize = 4096;
+          keyFileTimeout = 5;
+          keyFile = "/dev/disk/by-id/usb-Kingston_DataTraveler_G3_00142238268CC0A0651D0AF5-0:0";
         };
       };
     };
