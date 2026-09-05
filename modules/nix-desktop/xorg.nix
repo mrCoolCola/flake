@@ -12,8 +12,10 @@
         dmenu #application launcher most people use
       ];
     };
-    xkb.layout = "us,ru";
-    xkbOptions = "grp:alt_shift_toggle";
+    xkb = {
+      layout = "us,ru";
+      options = "grp:alt_shift_toggle";
+    };
   };
 
   services.libinput = { 
