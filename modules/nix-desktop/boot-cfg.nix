@@ -39,7 +39,7 @@
     };
 
     plymouth = {
-      enable = true;
+      enable = false;
       theme = "tech_a";
       themePackages = with pkgs; [
         # By default we would install all themes
