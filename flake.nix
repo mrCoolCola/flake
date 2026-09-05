@@ -14,10 +14,10 @@
       url = "github:FreesmTeam/FreesmLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    NixVirt = {
-      url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # NixVirt = {
+    #   url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     aerothemeplasma-nix = { url = "github:nyakase/aerothemeplasma-nix"; };
   };
@@ -43,7 +43,7 @@
     freesmlauncher, 
     sops-nix,
     aerothemeplasma-nix,
-    NixVirt,
+    # NixVirt,
     ...
   }@inputs: let
     inherit (self) outputs;

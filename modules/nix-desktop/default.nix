@@ -10,11 +10,11 @@
     ./boot-cfg.nix
     ./flatpak.nix
     ./custom-services.nix
-    #./virtualisation.nix
+    ./virtualisation.nix
     ./webcam.nix
     ./samba.nix
     ./sops.nix
-    #./zerotier.nix
+    ./zerotier.nix
     ./xorg.nix
     ./sddm.nix
     inputs.home-manager.nixosModules.home-manager
@@ -102,11 +102,6 @@
     # Разрешаем доступ к устройству всем пользователям и создаём ссылку ttyACM0
     SUBSYSTEM=="usb", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="0753", MODE="0660", GROUP="dialout", SYMLINK+="ttyACM0"
   '';
-
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-  };
 
   # List packages installed in system profile. To search, run:
   # $ nix ``search wget
@@ -240,7 +235,6 @@
     kdePackages.filelight
     arandr
     dxvk
-    #virt-manager
     #qemu
     dconf
     # inputs.alfis.packages.${pkgs.stdenv.hostPlatform.system}.alfis

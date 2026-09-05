@@ -12,6 +12,7 @@ in
   imports = [
     ./common
     ./arseniy/picom.nix
+    ./arseniy/nemo.nix
     ./arseniy/theming.nix
   ];
 
