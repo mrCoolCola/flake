@@ -1,6 +1,7 @@
 {pkgs, ...}:{
   home.packages = [
     pkgs.papirus-icon-theme
+    pkgs.kdePackages.breeze-gtk
     ###
     pkgs.libsForQt5.qt5ct
     pkgs.qt6Packages.qt6ct
