@@ -20,6 +20,7 @@ in {
         gfxmodeBios = "1920x1080";
         gfxpayloadEfi = "1920x1080";
         gfxpayloadBios = "1920x1080";
+        memtest86 = true;
         useOSProber = false;
         theme = oldbios-grub-theme + "/OldBIOS";
         extraEntries = ''
@@ -44,14 +45,11 @@ in {
       ];
     };
 
-    # Enable "Silent boot"
-    consoleLogLevel = 3;
-
     initrd = {
       compressor = "zstd";
       compressorArgs = [ "-5" ];
       systemd.enable = true;
-      verbose = false;
+      verbose = true;
     };
 
     kernelParams = [
