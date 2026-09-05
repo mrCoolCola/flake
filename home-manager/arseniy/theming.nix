@@ -12,7 +12,7 @@
     theme = {
       name = "Breeze-Dark";
       package = pkgs.kdePackages.breeze-gtk;
-    }
+    };
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
