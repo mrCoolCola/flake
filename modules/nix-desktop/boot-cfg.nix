@@ -1,11 +1,11 @@
-{ config, pkgs, lib, ... }:{
-  imports =
-    [ (let rev = "main"; in import (builtins.fetchTarball {
-        url = "https://gitlab.com/VandalByte/darkmatter-grub-theme/-/archive/${rev}/darkmatter-grub-theme-${rev}.tar.gz";
-        sha256 = "1i6dwmddjh0cbrp6zgafdrji202alkz52rjisx0hs1bgjbrbwxdj";
-        }))
-    ];
-
+{ config, pkgs, lib, ... }: let 
+  oldbios-grub-theme = pkgs.fetchFromGitHub {
+    owner = "Blaysht";
+    repo = "grub_bios_theme";
+    rev = "035554c30df6a10158a5a71acfbc4975045fc7ac";
+    sha256 = "sha256-kYcEMCV9ipwPGgfAwOtFgYO4eHZxkUS97tOr0ft4rUE=";
+  };
+in {
   boot = {
     loader = {
       timeout = 5;
@@ -21,12 +21,7 @@
         gfxpayloadEfi = "1920x1080";
         gfxpayloadBios = "1920x1080";
         useOSProber = false;
-        darkmatter-theme = {
-          enable = true;
-          style = "nixos";
-          icon = "color";
-          resolution = "1080p";
-        };
+        theme = oldbios-grub-theme + "/OldBIOS";
         extraEntries = ''
           menuentry "Windows 7" --class windows --class os {
             insmod part_msdos
