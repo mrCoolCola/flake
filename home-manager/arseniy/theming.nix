@@ -7,6 +7,18 @@
     pkgs.qt6Packages.qt6ct
   ];
 
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Breeze-Dark";
+      package = pkgs.kdePackages.breeze-gtk;
+    }
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
+
   qt = {
     enable = true;
     platformTheme.name = "qtct"; # automatically decides qt version
