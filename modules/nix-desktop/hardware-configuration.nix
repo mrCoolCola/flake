@@ -116,7 +116,7 @@
         matchConfig.Name = "dlink";
         networkConfig.DHCP = "yes";
         routes = [
-          { Gateway = "_dhcp"; Metric = 20; }   # резервный
+          { Gateway = "_dhcp"; Metric = 20; }
         ];
       };
     };

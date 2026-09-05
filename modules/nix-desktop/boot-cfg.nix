@@ -41,11 +41,6 @@
             search --set=root --fs-uuid CF4E-60B8
             chainloader /EFI/BOOT/BOOTX64.EFI
           }
-          menuentry "Manjaro" --class manjaro --class gnu --class gnu-linux --class os {
-            insmod fat 
-            search --set=root --fs-uuid 7B17-5BB5
-            chainloader /EFI/Manjaro/grubx64.efi
-          }
         '';
       };
     };
