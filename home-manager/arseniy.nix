@@ -62,7 +62,7 @@ in
     ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/eject.desktop";
     # ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/stickers";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/conky.conf";
-    ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf"
+    ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
     ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
     
