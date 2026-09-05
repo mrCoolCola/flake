@@ -6,16 +6,9 @@
         }))
     ];
 
-  #imports = [ lanzaboote.nixosModules.lanzaboote ];
-
-  #boot.lanzaboote = {
-  #  enable = true;
-  #  pkiBundle = "/var/lib/sbctl";
-  #  configurationLimit = 3;
-  #};
-
   boot = {
     loader = {
+      timeout = 5;
       efi = {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot"; # ← use the same mount point here.
@@ -66,11 +59,6 @@
       verbose = false;
     };
 
-    #binfmt.emulatedSystems = [
-    #  "aarch64-linux"
-    #  "riscv64-linux"
-    #];
-
     kernelParams = [
       "quiet"
       "splash"
@@ -84,17 +72,11 @@
       "kvm.enable_virt_at_load=0"
     ];
 
-    # kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
     kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "ntsync" "uinput" ];
     extraModulePackages = [ pkgs.linuxPackages.v4l2loopback ];
 
     extraModprobeConfig = ''
       options v4l2loopback video_nr=2 format=YU12,YU12 max_buffers=2 exclusive_caps=1,1 card_label=Phone width=1920 max_width=1920 height=1080 max_height=1080 debug=1
-    '';            
-
-    # Hide the OS choice for bootloaders.
-    # It's still possible to open the bootloader list by pressing any key
-    # It will just not appear on screen unless a key is pressed
-    loader.timeout = 5;
+    '';
   };
 }
