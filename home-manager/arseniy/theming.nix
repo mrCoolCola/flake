@@ -9,6 +9,8 @@
 
   gtk = {
     enable = true;
+    gtk2.theme = config.gtk.theme;
+    gtk3.theme = config.gtk.theme;
     gtk4.theme = config.gtk.theme;
     theme = {
       name = "Breeze-Dark";
