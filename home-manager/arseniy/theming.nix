@@ -9,10 +9,15 @@
 
   gtk = {
     enable = true;
-    gtk2.theme = config.gtk.theme;
-    gtk3.theme = config.gtk.theme;
-    gtk4.theme = config.gtk.theme;
-    theme = {
+    gtk2.theme = theme = {
+      name = "Breeze-Dark";
+      package = pkgs.kdePackages.breeze-gtk;
+    };
+    gtk3.theme = theme = {
+      name = "Breeze-Dark";
+      package = pkgs.kdePackages.breeze-gtk;
+    };
+    gtk4.theme = theme = {
       name = "Breeze-Dark";
       package = pkgs.kdePackages.breeze-gtk;
     };
