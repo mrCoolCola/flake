@@ -11,7 +11,7 @@
 
 # Current Theme
 dir="$HOME/.config/rofi/powermenu/"
-theme='style-1'
+theme='simple'
 
 # CMDs
 uptime="`uptime -p | sed -e 's/up //g'`"
@@ -44,7 +44,7 @@ confirm_cmd() {
 		-dmenu \
 		-p 'Confirmation' \
 		-mesg 'Are you Sure?' \
-		-theme ${dir}/${theme}.rasi
+		-theme simple
 }
 
 # Ask for confirmation
