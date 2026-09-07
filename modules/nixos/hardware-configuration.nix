@@ -59,6 +59,7 @@
     "/media/pomoika" = {
       device = "/dev/disk/by-uuid/887a865e-d547-47a5-884f-5236119fc1f4";
       fsType = "btrfs";
+      neededForBoot = true; # sops decryption keys
       options = [ "relatime" "nofail" ];
     };
   };

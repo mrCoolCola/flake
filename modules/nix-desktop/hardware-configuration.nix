@@ -18,6 +18,7 @@
     "/data" = {
       device = "/dev/disk/by-uuid/2051d3c9-bd33-475a-9cf3-d2ec316e5ae9";
       fsType = "btrfs";
+      neededForBoot = true; # sops keys are stored there
       options = [ "x-systemd.automount" "x-systemd.mount-timeout=5s" "noatime" "compress=zstd:1" "x-gvfs-show"];
     };
     "/home" = {
@@ -28,6 +29,7 @@
   };
 
   boot = {
+    tmp.cleanOnBoot = true;
     initrd = {
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
       kernelModules = [ "cryptd" "usb_storage" ];

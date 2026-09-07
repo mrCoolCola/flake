@@ -26,7 +26,7 @@
         owner = "root";
         group = "root";
         mode = "0600";
-        neededForUsers = true;
+        neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "yadisk-passwd" = {
@@ -34,7 +34,7 @@
         owner = "root";
         group = "root";
         mode = "0400";
-        neededForUsers = true;
+        neededForUsers = false;
       };
     };
   };
