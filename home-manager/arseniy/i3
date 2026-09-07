@@ -15,6 +15,8 @@ bindsym $mod+t exec --no-startup-id nemo
 bindsym Print exec --no-startup-id xfce4-screenshooter -r -c --class=screenshot --name=screenshot --save /dev/stdout | xclip -i -selection clipboard -t image/png
 # fullscreen screenshot
 bindsym Shift+Print exec --no-startup-id xfce4-screenshooter -f -c --class=screenshot --name=screenshot --save /dev/stdout | xclip -i -selection clipboard -t image/png && dunstify --icon=display "xfce4-screenshooter" "Done! Output is in clipboard."  
+# kill a window
+bindsym $mod+F4 exec --no-startup-id kill -9 $(xprop _NET_WM_PID | sed 's/_NET_WM_PID(CARDINAL) = //')
 bindsym $mod+g exec --no-startup-id $HOME/.config/rofi/powermenu.sh
 bindsym $mod+period exec --no-startup-id rofimoji.sh
 bindsym $mod+u exec --no-startup-id $HOME/Scripts/rofi-game-launcher/rofi-game-launcher.sh
@@ -216,5 +218,3 @@ mode "resize" {
 }
 
 bindsym $mod+r mode "resize"
-
-# Start i3bar to display a workspace bar (plus the 
