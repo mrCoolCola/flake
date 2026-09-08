@@ -113,9 +113,6 @@
     kdePackages.plasma-integration
     libusb-compat-0_1 
     xfce4-taskmanager
-    arduino-core
-    arduino-ide
-    micronucleus
     pince
     blobdrop
     udiskie
@@ -125,13 +122,9 @@
     davfs2
     deltachat-desktop
     wget
-    #logmein-hamachi
-    #haguichi
     libwebp
     git
     wireplumber
-    #pantum-driver
-    libreoffice-qt6-fresh
     cheese
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-ugly
@@ -140,7 +133,6 @@
     gst_all_1.gst-libav
     v4l-utils
     distrobox
-    signal-desktop
     trash-cli
     xdotool
     xclip
@@ -151,7 +143,6 @@
     qimgv
     steam-run
     rofimoji
-    #libsForQt5.breeze-qt5
     nwg-look
     xfce4-screenshooter
     picom     
@@ -159,8 +150,6 @@
     nemo
     rofi
     polybar
-    #sbctl
-    #pegasus-frontend
     droidcam
     conky
     kitty
@@ -216,9 +205,7 @@
     kdePackages.kate
     btop
     ddcutil
-    #xclicker
     p7zip
-    power-profiles-daemon
     lm_sensors
     qalculate-qt
     kdePackages.qt6ct
@@ -231,13 +218,10 @@
     xf86-video-ati
     glava
     libsForQt5.qt5ct
-    #arduino-ide
     kdePackages.filelight
     arandr
     dxvk
-    #qemu
     dconf
-    # inputs.alfis.packages.${pkgs.stdenv.hostPlatform.system}.alfis
     halloy
     v4l-utils
     android-tools
@@ -326,13 +310,6 @@
   systemd.services.NetworkManager-wait-online.enable = true;
 
   services = {
-    # logmein-hamachi.enable = true;
-
-    #logind.extraConfig = ''
-    #  # hibernate when power button is short-pressed
-    #  HandlePowerKey=hibernate
-    #'';
-    homed.enable = false;
     openssh = {
       enable = true;
       ports = [ 5432 ];
@@ -349,7 +326,6 @@
     gnome.gnome-keyring.enable = false;
     flatpak.enable = true;
     fwupd.enable = true;
-    power-profiles-daemon.enable = false;
 
     pipewire = {
       enable = true;
