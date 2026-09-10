@@ -8,5 +8,7 @@
     file:///data/Obsidian Obsidian
     file:///home/arseniy/Documents/misc misc
     file:///home/arseniy/nix_flake nix_flake
+
+    sftp://host/ Host
   '';
 }
