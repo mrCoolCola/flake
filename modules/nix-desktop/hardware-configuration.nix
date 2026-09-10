@@ -53,7 +53,7 @@
       };
     };
     extraModulePackages = [ ];
-    resumeDevice = "/dev/disk/by-label/NixOS-Swap";
+    resumeDevice = "/dev/dm-2";
   };
 
   swapDevices = [
