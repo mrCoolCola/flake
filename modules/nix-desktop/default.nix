@@ -30,13 +30,6 @@
     users.arseniy = import ../../home-manager/arseniy.nix;
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
   };
-  
-  networking.extraHosts =
-    ''
-      127.0.0.1 cloud.rovio.com
-      0.0.0.0 log-upload-os.hoyoverse.com
-      0.0.0.0 overseauspider.yuanshen.com
-    '';
 
   networking.hostName = "nix-desktop"; # Define your hostname.
 
@@ -45,17 +38,15 @@
 
   networking.firewall = {
    enable = false;
-   allowedTCPPorts = [ 9987 10011 30033 ]; # 30033 — порт файлов
-   allowedUDPPorts = [ 9987 ];
   };
 
   # Set your time zone.
   time.timeZone = "Europe/Moscow";
 
-  console.earlySetup = true;
   systemd.services.systemd-vconsole-setup.unitConfig.After = "local-fs.target";
 
   console = {
+    earlySetup = true;
     font = "ter-v14n"; # Example: Terminus font, 24pt, normal
     packages = with pkgs; [ terminus_font ];
   };
@@ -84,24 +75,13 @@
     hashedPasswordFile = config.sops.secrets.password_hash.path;
     openssh.authorizedKeys.keys = [
       "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDCxigwIKLXRppmpxVM3+wOKHZzwyvpZWFspiSEwM7KwvHNcDMDcFi8l00IKrDVSo85QAQIhPKGhaI73tmEhrXuRwzPuptPUBTFUW0IwI/dy5VDx6+iA0c4L2EE8qg0VyCTrO8r80H7jUbDtcWvEF+z5e1NkGpJGVyiBhdSzxZI01oWAVDm28cu2jwNhyuQ+viVER/jLpVqY0bQTGgNbAnJnowBwOfaxilugeMSRgigLKsl6b0G6WuhgIS2UrFhMbpnIRBmY/5W0gA3HY9eOzimPOL1ljMltB0N+GCp4vQ4NYVO8hEKwLPgDjVyKp0r1azD40w10BWl7HEPzqihXRkO6ZQHW9gnooUHwuU89fhyK6SwvWrk3H+Lbp9Tshwddjhjb5nCnri2DCcfdAwhAacFlV+fx+2LNTfxl12FWV7/CV2LsfkLCRj/1QYOWAFU4IuXaXWH/PeeV7p4BJPsHfxt/uz35GbNyfkgG4F57PV1BSeZIx1Fy+CsImfNINhj4Ja+2yB9IpQUs0RIDbFlhf3U2EIJaj2s2VhjlSq+a180tKAEQh8DffzGPAWoHREBzX1Xxwlm13RRTqIzefm2/rEnasydODM7bo2r1AHCf9rwQylGv6vT4BM+CCqkyQz3oDaZBcCe5D6o2AWRqfU4K2KQ3TeUIBn4+j1XAOpaDhkomQ== arseniyshtaub@gmail.com" # content of authorized_keys file
-      # note: ssh-copy-id will add user@your-machine after the public key
-      # but we can remove the "@your-machine" part
     ];
     shell = pkgs.zsh;
   };
 
   environment.variables = {
     FREETYPE_PROPERTIES = "cff:no-stem-darkening=0 autofitter:no-stem-darkening=0";
-    QT_QPA_PLATFORMTHEME = "qt6ct";
   };
-
-  services.udev.extraRules = ''
-    KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
-    # UDEV Rules for Micronucleus boards including the Digispark.
-    ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="0753", ENV{ID_MM_DEVICE_IGNORE}="1"
-    # Разрешаем доступ к устройству всем пользователям и создаём ссылку ttyACM0
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="0753", MODE="0660", GROUP="dialout", SYMLINK+="ttyACM0"
-  '';
 
   # List packages installed in system profile. To search, run:
   # $ nix ``search wget
@@ -209,7 +189,6 @@
     lm_sensors
     qalculate-qt
     kdePackages.qt6ct
-    kdePackages.kdeconnect-kde
     xorgserver
     xinit
     xf86-input-evdev
@@ -231,9 +210,7 @@
     sops
     age
     qt5.qtgraphicaleffects
- ];
-  #programs.adb.enable = true;
-
+  ];
   programs = {
     gamemode = {
       enable = true;
@@ -303,9 +280,11 @@
       ];
     };
   };
-  security.polkit.enable = true;
-  security.soteria.enable = true;
-  security.rtkit.enable = false;
+  security = { 
+    polkit.enable = true;
+    soteria.enable = true;
+    rtkit.enable = false;
+  };
 
   systemd.services.NetworkManager-wait-online.enable = true;
 
@@ -330,8 +309,6 @@
     pipewire = {
       enable = true;
       alsa.enable = true;
-      # Disable X11 bell module, which plays a sound on urgency hint
-      # (my prompt includes an urgency hint, so I want no sounds).
       extraConfig = {
         pipewire."99-silent-bell.conf" = {
           "context.properties" = {
