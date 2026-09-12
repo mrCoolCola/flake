@@ -222,18 +222,18 @@ in {
               Description = "Selfhosted translator";
             }
             {
-              Name = "RuTracker@YGG";
-              URLTemplate = "http://rutracker.ygg/forum/tracker.php?nm={searchTerms}";
+              Name = "RuTracker";
+              URLTemplate = "http://rutracker.org/forum/tracker.php?nm={searchTerms}";
               Method = "GET";
-              IconURL = "http://rutracker.ygg/forum/favicon.ico";
+              IconURL = "http://rutracker.org/forum/favicon.ico";
               Alias = "@rut";
               Description = "Search rutracker";
             }
             {
-              Name = "RuTor@YGG";
-              URLTemplate = "http://rutor.ygg/search/{searchTerms}";
+              Name = "RuTor";
+              URLTemplate = "http://rutor.info/search/{searchTerms}";
               Method = "GET";
-              IconURL = "http://rutor.ygg/favicon.ico";
+              IconURL = "http://rutor.info/favicon.ico";
               Alias = "@rutor";
               Description = "Search rutor";
             }

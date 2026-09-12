@@ -18,7 +18,7 @@
         owner = "root";
         group = "root";
         mode = "0644";
-        neededForUsers = true;
+        neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "zerotier-secret" = {
@@ -26,7 +26,7 @@
         owner = "root";
         group = "root";
         mode = "0600";
-        neededForUsers = true;
+        neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
     };

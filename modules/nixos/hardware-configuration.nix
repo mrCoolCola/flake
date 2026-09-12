@@ -24,7 +24,13 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
+    initrd = {
+      verbose = false;
+      availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
+      kernelModules = [ "i915" ];
+    };
+    kernelModules = [ "kvm-intel" ];
+    extraModulePackages = [ ];
     kernelParams = [
       "quiet"
       "splash"
@@ -35,12 +41,9 @@
     # Hide the OS choice for bootloaders.
     # It's still possible to open the bootloader list by pressing any key
     # It will just not appear on screen unless a key is pressed
-    loader.timeout = 0;
+    loader.timeout = 5;
+    resumeDevice = "/dev/disk/by-uuid/9af41642-1e49-45df-9d51-16f666ce464a";
   };
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
-  boot.initrd.kernelModules = [ "i915" ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
 
   fileSystems = {
     "/" = {
@@ -59,6 +62,7 @@
     "/media/pomoika" = {
       device = "/dev/disk/by-uuid/887a865e-d547-47a5-884f-5236119fc1f4";
       fsType = "btrfs";
+      neededForBoot = true; # sops decryption keys
       options = [ "relatime" "nofail" ];
     };
   };
@@ -68,8 +72,11 @@
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-  hardware.bluetooth.enable = true;
+  hardware = {
+    cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    bluetooth.enable = true;
+  };
+  powerManagement.enable = true;
 
   services.thermald.enable = true;
 

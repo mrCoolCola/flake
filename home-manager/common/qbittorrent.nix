@@ -46,6 +46,11 @@
     General\Locale=ru
     General\CloseToTray=false
     Advanced\TrayIconStyle=MonoDark
+    WebUI\Address=127.0.0.1
+    WebUI\Enabled=true
+    WebUI\LocalHostAuth=false
+    WebUI\Password_PBKDF2="@ByteArray(JXhK9WPaZ5FBUA/RxiJV9A==:76aM9LxRudxhMHSfqUVBSu65cARwxCKfqCf9H+eS3zFvN>
+    WebUI\Port=1467
     [TorrentProperties]
     SplitterSizes="278,655"
     Visible=true

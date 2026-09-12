@@ -18,6 +18,7 @@
     "/data" = {
       device = "/dev/disk/by-uuid/2051d3c9-bd33-475a-9cf3-d2ec316e5ae9";
       fsType = "btrfs";
+      neededForBoot = true; # sops keys are stored there
       options = [ "x-systemd.automount" "x-systemd.mount-timeout=5s" "noatime" "compress=zstd:1" "x-gvfs-show"];
     };
     "/home" = {
@@ -28,6 +29,7 @@
   };
 
   boot = {
+    tmp.cleanOnBoot = true;
     initrd = {
       availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
       kernelModules = [ "cryptd" "usb_storage" ];
@@ -51,17 +53,13 @@
       };
     };
     extraModulePackages = [ ];
-    resumeDevice = "/dev/disk/by-label/NixOS-Swap";
+    resumeDevice = "/dev/dm-2";
   };
 
   swapDevices = [
    { device = "/dev/disk/by-label/NixOS-Swap"; }
   ];
 
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
   networking.useDHCP = lib.mkDefault true;
   # networking.interfaces.enp6s0.useDHCP = lib.mkDefault true;
   # networking.interfaces.wlp5s0.useDHCP = lib.mkDefault true;
@@ -116,7 +114,7 @@
         matchConfig.Name = "dlink";
         networkConfig.DHCP = "yes";
         routes = [
-          { Gateway = "_dhcp"; Metric = 20; }   # резервный
+          { Gateway = "_dhcp"; Metric = 20; }
         ];
       };
     };

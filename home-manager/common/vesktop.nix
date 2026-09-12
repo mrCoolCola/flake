@@ -9,7 +9,7 @@ in
     enable = true;
     settings = {
       checkUpdates = false;
-      arRpc = true;
+      arRPC = true;
       discordBranch = "stable";
     };
     # plugins = {

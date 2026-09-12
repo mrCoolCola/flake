@@ -7,12 +7,39 @@
     pkgs.qt6Packages.qt6ct
   ];
 
+home.pointerCursor =
+  let
+    getFrom = url: hash: name: {
+      gtk.enable = true;
+      x11.enable = true;
+      name = name;
+      size = 48;
+      package = pkgs.runCommand "moveUp" { } ''
+        mkdir -p $out/share/icons
+        ln -s ${
+          pkgs.fetchzip {
+            url = url;
+            hash = hash;
+          }
+        } $out/share/icons/${name}
+      '';
+    };
+  in
+  getFrom "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.0/Fuchsia-Pop.tar.gz"
+    "sha256-BvVE9qupMjw7JRqFUj1J0a4ys6kc9fOLBPx2bGaapTk="
+    "Fuchsia-Pop";
+
   gtk = {
     enable = true;
-    gtk2.theme = config.gtk.theme;
-    gtk3.theme = config.gtk.theme;
-    gtk4.theme = config.gtk.theme;
-    theme = {
+    gtk2.theme = {
+      name = "Breeze-Dark";
+      package = pkgs.kdePackages.breeze-gtk;
+    };
+    gtk3.theme = {
+      name = "Breeze-Dark";
+      package = pkgs.kdePackages.breeze-gtk;
+    };
+    gtk4.theme = {
       name = "Breeze-Dark";
       package = pkgs.kdePackages.breeze-gtk;
     };

@@ -14,10 +14,10 @@
       url = "github:FreesmTeam/FreesmLauncher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    NixVirt = {
-      url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # NixVirt = {
+    #   url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     aerothemeplasma-nix = { url = "github:nyakase/aerothemeplasma-nix"; };
   };
@@ -43,7 +43,7 @@
     freesmlauncher, 
     sops-nix,
     aerothemeplasma-nix,
-    NixVirt,
+    # NixVirt,
     ...
   }@inputs: let
     inherit (self) outputs;
@@ -61,12 +61,6 @@
               permittedInsecurePackages = [
                 "electron-36.9.5"
               ];
-              packageOverrides = pkgs: with pkgs; {
-                pidgin-with-plugins = pkgs.pidgin.override {
-                  ## See available plugins: https://search.nixos.org/packages?type=packages&query=pidginPackages
-                  plugins = with pkgs.pidginPackages; [ purple-discord ];
-                };
-              };
             };
           };
         };

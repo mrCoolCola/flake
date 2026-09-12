@@ -1,6 +1,5 @@
 { inputs, lib, config, pkgs, ... }: {
   imports = [  
-    ./invisible-networking.nix
     ./firefox.nix
     ./printing.nix
     ./openssh.nix
@@ -12,6 +11,7 @@
     ./pihole.nix
     ./syncthing.nix
     ./thumbnailers.nix
+    ./networking
     ./appimage.nix
     ./appsets/office.nix
     ./appsets/fsociety.nix

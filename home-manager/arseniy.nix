@@ -12,20 +12,42 @@ in
   imports = [
     ./common
     ./arseniy/picom.nix
+    ./arseniy/nemo.nix
     ./arseniy/theming.nix
+    inputs.sops-nix.homeManagerModules.sops
   ];
+
+  sops = {
+    age.keyFile = "/home/${username}/.config/sops/age/keys.txt"; # must have no password!
+    defaultSopsFile = ../.sops.yaml;
+    secrets = {
+      "yadisk-passwd" = {
+        sopsFile = ../secrets/yadisk-passwd.yaml;
+        mode = "0400";
+      };
+    };
+  };
 
   home = {
     username = "${username}";
     homeDirectory = lib.mkDefault "${homeDirectory}";
+    /* The home.stateVersion option does not have a default and must be set */
+    stateVersion = "25.11";
+    enableNixpkgsReleaseCheck = false;
+    /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
+    sessionVariables = variables;
+    packages = [pkgs.yandex-disk];
   };
-  /* The home.stateVersion option does not have a default and must be set */
-  home.stateVersion = "25.11";
-  home.enableNixpkgsReleaseCheck = false;
-  /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
 
   xdg = {
-    configFile."mimeapps.list".force = true;
+    configFile = {
+      "mimeapps.list".force = true;
+      # "yandex-disk/config.cfg".text = ''
+      #   auth="${config.sops.secrets.yadisk-passwd.path}"
+      #   dir="/home/arseniy/Yandex.Disk"
+      #   proxy="no"
+      # '';
+    };
     mimeApps = {
       enable = true;
       defaultApplications = {
@@ -45,7 +67,6 @@ in
     };
   };
 
-  home.sessionVariables = variables;
   programs = {
     home-manager.enable = true;
   };
@@ -60,7 +81,8 @@ in
     ".config/i3/config".source = "${flake_path}/home-manager/arseniy/i3";
     ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/eject.desktop";
     # ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/stickers";
-    ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky.conf";
+    ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/conky.conf";
+    ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
     ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
     
