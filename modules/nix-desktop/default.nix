@@ -154,7 +154,6 @@
     killall
     networkmanagerapplet
     bat
-    eza
     mangohud
     pavucontrol
     kdePackages.ark
@@ -165,7 +164,6 @@
     bluez
     efibootmgr
     obsidian
-    eza
     vlc
     gparted
     soteria

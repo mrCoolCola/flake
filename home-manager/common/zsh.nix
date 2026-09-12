@@ -6,6 +6,7 @@ let
   };
 in
 {
+    home.packages = with pkgs; [eza];
     programs = {
         zsh = {
             enable = true;
@@ -35,6 +36,7 @@ in
                 nrs = "sudo nixos-rebuild switch --flake $HOME/nix_flake --impure";
                 nrb = "sudo nixos-rebuild boot --flake $HOME/nix_flake --impure";
                 ls = "eza --color=always --icons=always";
+                tree = "eza --tree";
                 gitree = "git log --oneline --graph --decorate --all";
             };
         };
