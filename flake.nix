@@ -61,12 +61,6 @@
               permittedInsecurePackages = [
                 "electron-36.9.5"
               ];
-              packageOverrides = pkgs: with pkgs; {
-                pidgin-with-plugins = pkgs.pidgin.override {
-                  ## See available plugins: https://search.nixos.org/packages?type=packages&query=pidginPackages
-                  plugins = with pkgs.pidginPackages; [ purple-discord ];
-                };
-              };
             };
           };
         };
