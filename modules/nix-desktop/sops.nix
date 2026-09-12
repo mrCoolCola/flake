@@ -29,13 +29,6 @@
         neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
-      "yadisk-passwd" = {
-        sopsFile = ../../secrets/yadisk-passwd.yaml;
-        owner = "root";
-        group = "root";
-        mode = "0400";
-        neededForUsers = false;
-      };
     };
   };
 }
