@@ -85,6 +85,7 @@ in
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
     ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
+    ".config/qimgv/qimgv.conf".source config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/qimgv.conf";
     
     ".profile".text = ''
       export PATH="$HOME/Scripts:$PATH"
