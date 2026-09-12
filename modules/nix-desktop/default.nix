@@ -14,7 +14,6 @@
     ./webcam.nix
     ./samba.nix
     ./sops.nix
-    ./zerotier.nix
     ./xorg.nix
     ./sddm.nix
     inputs.home-manager.nixosModules.home-manager

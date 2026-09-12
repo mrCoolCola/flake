@@ -10,7 +10,6 @@
     ./hardware-configuration.nix
     ./flatpak.nix
     ./sops.nix
-    ./zerotier.nix
     ./avatar.nix
     ../common
   ];
