@@ -36,7 +36,7 @@ in
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;
-    packages = [pkgs.yandex-disk];
+    packages = [pkgs.yandex-disk pkgs.teamspeak6-client];
   };
 
   xdg = {
