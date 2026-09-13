@@ -29,6 +29,13 @@
         neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
+      "smbpasswd" = {
+        sopsFile = ../../secrets/nix-desktop/smbpasswd.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0400";
+        neededForUsers = false;
+      };
     };
   };
 }

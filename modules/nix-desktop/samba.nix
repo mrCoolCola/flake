@@ -78,7 +78,7 @@
       text = builtins.trace "setting smbpasswd from nix-sops..." "";
     };
     init_smbpasswd.text = ''
-      /run/current-system/sw/bin/printf "$(/run/current-system/sw/bin/cat ${config.sops.secrets.password_hash.path})\n$(/run/current-system/sw/bin/cat ${config.sops.secrets.password_hash.path})\n" | /run/current-system/sw/bin/smbpasswd -sa arseniy
+      /run/current-system/sw/bin/printf "$(/run/current-system/sw/bin/cat ${config.sops.secrets.smbpasswd.path})\n$(/run/current-system/sw/bin/cat ${config.sops.secrets.smbpasswd.path})\n" | /run/current-system/sw/bin/smbpasswd -sa arseniy
     '';
   };
 }
