@@ -32,7 +32,7 @@ in
     username = "${username}";
     homeDirectory = lib.mkDefault "${homeDirectory}";
     /* The home.stateVersion option does not have a default and must be set */
-    stateVersion = "25.11";
+    stateVersion = "26.05";
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;

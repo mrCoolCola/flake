@@ -16,6 +16,7 @@
     ./qtox.nix
     ./git.nix
     ./thunderbird.nix
+    ./firefox.nix
     # ./yadisk.nix
   ];
 }    

@@ -1,6 +1,6 @@
 { inputs, lib, config, pkgs, ... }: {
   imports = [  
-    ./firefox.nix
+    # ./firefox.nix
     ./printing.nix
     ./openssh.nix
     ./fonts.nix
