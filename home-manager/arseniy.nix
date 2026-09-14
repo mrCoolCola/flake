@@ -78,7 +78,7 @@ in
     ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/polybar-cfg.ini";
     ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/wireplumber";
     ".config/rofi".source = "${flake_path}/home-manager/arseniy/rofi";
-    ".config/i3/config".source = "${flake_path}/home-manager/arseniy/i3";
+    ".config/i3".source = "${flake_path}/home-manager/arseniy/i3";
     ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/eject.desktop";
     # ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/stickers";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/conky.conf";
