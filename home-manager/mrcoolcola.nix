@@ -17,28 +17,44 @@ in
     ./mrcoolcola/xfce.nix
   ];
 
+  sops = {
+    age.keyFile = "/home/${username}/.config/sops/age/keys.txt"; # must have no password!
+    defaultSopsFile = ../.sops.yaml;
+    secrets = {
+      "yadisk-passwd" = {
+        sopsFile = ../secrets/yadisk-passwd.yaml;
+        mode = "0400";
+      };
+      "irc_passwd" = {
+        sopsFile = ../secrets/irc_passwd.yaml;
+        mode "0400";
+      };
+    };
+  };
+
   # TODO: Set your username
   home = {
     username = "mrcoolcola";
     homeDirectory = lib.mkDefault "/home/mrcoolcola";
+    enableNixpkgsReleaseCheck = false;
+    packages = [ 
+      pkgs.unzip
+      pkgs.lsof
+      pkgs.qalculate-qt
+      pkgs.kdePackages.qrca
+    ];
+    file = {
+      ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/mrcoolcola/alacritty";
+      ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/common/stickers";
+      ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
+      ".config/syncthingtray.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/mrcoolcola/syncthingtray.ini";
+      ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
+      ".config/halloy/password".source = ${config.sops.secrets.irc_passwd.path};
+    };
   };
-  home.enableNixpkgsReleaseCheck = false;
-  home.packages = [ 
-    pkgs.unzip
-    pkgs.lsof
-    pkgs.qalculate-qt
-    pkgs.kdePackages.qrca
-  ];
   
   programs = {
     home-manager.enable = true;
-  };
-  home.file = {
-    ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/mrcoolcola/alacritty";
-    ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/common/stickers";
-    ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
-    ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
-    ".config/syncthingtray.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/mrcoolcola/syncthingtray.ini";
   };
 
   # Nicely reload system units when changing configs

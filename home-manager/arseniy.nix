@@ -25,6 +25,10 @@ in
         sopsFile = ../secrets/yadisk-passwd.yaml;
         mode = "0400";
       };
+      "irc_passwd" = {
+        sopsFile = ../secrets/irc_passwd.yaml;
+        mode = "0400";
+      };
     };
   };
 
@@ -84,9 +88,9 @@ in
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/conky.conf";
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
-    ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
     ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/qimgv.conf";
-    
+    ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
+
     ".profile".text = ''
       export PATH="$HOME/Scripts:$PATH"
     '';

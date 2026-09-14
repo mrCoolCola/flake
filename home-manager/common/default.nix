@@ -17,6 +17,5 @@
     ./git.nix
     ./thunderbird.nix
     ./firefox.nix
-    # ./yadisk.nix
   ];
 }    
