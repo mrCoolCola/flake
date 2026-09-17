@@ -1,48 +1,6 @@
-{ config, lib, pkgs, ... }:
-let
-  ##########################################################################
-  # Web shortcuts
-  #
-  # Bigscreen has no shortcut UI of its own — it builds its app grid by
-  # scanning the standard XDG directories for .desktop files and reading the
-  # name and Exec line out of each one. So a "web app" here is just a desktop
-  # entry that launches Chrome pointed at one URL with no browser chrome.
-  #
-  # Exec is run through a generated shell script rather than written inline,
-  # because .desktop Exec quoting rules and shell quoting rules disagree about
-  # spaces, quotes and semicolons — which the YouTube user-agent string below
-  # would otherwise trip over.
-  ##########################################################################
-
-  mkWebApp =
-    { id
-    , name
-    , url
-    , icon ? "applications-multimedia"
-    , scale ? "1.5" # 10-foot viewing: the desktop web is unreadable at 1:1
-    , extraFlags ? [ ]
-    }:
-    let
-      launcher = pkgs.writeShellScript "webapp-${id}" ''
-        exec ${pkgs.google-chrome}/bin/google-chrome-stable \
-          --app=${lib.escapeShellArg url} \
-          --start-fullscreen \
-          --ozone-platform-hint=auto \
-          --force-device-scale-factor=${scale} \
-          --class=webapp-${id} \
-          ${lib.escapeShellArgs extraFlags} "$@"
-      '';
-    in
-    pkgs.makeDesktopItem {
-      name = "webapp-${id}";
-      desktopName = name;
-      exec = "${launcher}";
-      inherit icon;
-      categories = [ "AudioVideo" "Video" ];
-      startupWMClass = "webapp-${id}";
-    };
-
-  webApps = map mkWebApp [
+{ config, lib, pkgs, ... }: let
+  webappmodule = import ../common/functions/mkwebapp.nix { inherit pkgs lib; };
+  webApps = map webappmodule.mkWebApp [
     { id = "kinopoisk"; name = "КиноПоиск"; url = "https://hd.kinopoisk.ru"; }
     { id = "vkvideo"; name = "ВК Видео"; url = "https://vkvideo.ru"; }
     {
@@ -52,16 +10,13 @@ let
       scale = "1.0"; # the TV UI is already sized for a couch
       extraFlags = [
         # roskomnadzor
-        "--proxy-server="socks5://127.0.0.1:9050""
+        "--proxy-server='socks5://127.0.0.1:9050'"
         # be a Tizen TV or you get bounced to the desktop site.
         "--user-agent=Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/6.0 TV Safari/537.36"
-        
       ];
     }
   ];
-in
-
-{
+in {
   imports = [
     ../common/networking/tor.nix
     ../common/avahi.nix
@@ -77,35 +32,22 @@ in
   # on the real thing.
   ##########################################################################
 
-  boot.loader.systemd-boot.enable = true;
-
-  # Do NOT write boot entries into NVRAM — you're not booted on the target
-  # board. bootctl falls back to EFI/BOOT/BOOTX64.EFI, which any firmware
-  # will pick up as a removable-media boot entry.
-  boot.loader.efi.canTouchEfiVariables = false;
-
-  boot.initrd.availableKernelModules = [
-    # Bare metal: SATA / NVMe / USB / SD.
-    "ahci" "nvme" "sd_mod" "sr_mod"
-    "xhci_pci" "ehci_pci" "usbhid" "usb_storage"
-    "sdhci_pci" "rtsx_pci_sdmmc"
-
-    # Virtio, for the VM dry-run. Without these the initrd cannot see the
-    # disk at all and drops to emergency mode with "Timed out waiting for
-    # device /dev/disk/by-partlabel/disk-main-root".
-    #
-    # Note that Proxmox's default "VirtIO SCSI" controller presents its disk
-    # as /dev/sda, not /dev/vda — so the name gives no hint that a virtio
-    # driver is what's required. The installer ISO ships a generic kernel
-    # with every module, which is why partitioning and installing work fine
-    # right up until you boot the system you just built.
-    #
-    # Harmless on the real board: nothing binds and they're never loaded.
-    "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
-  ];
-
-  boot.kernelPackages = pkgs.linuxPackages_latest;
-
+  boot = { 
+    loader.systemd-boot.enable = true;
+    # Do NOT write boot entries into NVRAM — you're not booted on the target
+    # board. bootctl falls back to EFI/BOOT/BOOTX64.EFI, which any firmware
+    # will pick up as a removable-media boot entry.
+    loader.efi.canTouchEfiVariables = false;
+    initrd.availableKernelModules = [
+      # Bare metal: SATA / NVMe / USB / SD.
+      "ahci" "nvme" "sd_mod" "sr_mod"
+      "xhci_pci" "ehci_pci" "usbhid" "usb_storage"
+      "sdhci_pci" "rtsx_pci_sdmmc"
+      # Harmless on the real board: nothing binds and they're never loaded.
+      "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
+    ];
+    kernelPackages = pkgs.linuxPackages_latest;
+  };
   ##########################################################################
   # It's a motherboard, not a laptop
   #
