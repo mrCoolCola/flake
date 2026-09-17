@@ -1,0 +1,27 @@
+{...}: {
+  sops = {
+    defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
+    # Don't mix sshKeyPaths and keyFile
+    age.sshKeyPaths = [];
+    # age.keyFile = "/data/Backups/keys.txt";
+
+    secrets = {
+      "zerotier-public" = {
+        sopsFile = ../../secrets/host/zerotier-public.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0644";
+        neededForUsers = true;
+        restartUnits = [ "ztidentity.service" "zerotierone.service" ];
+      };
+      "zerotier-secret" = {
+        sopsFile = ../../secrets/host/zerotier-secret.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0600";
+        neededForUsers = false;
+        restartUnits = [ "ztidentity.service" "zerotierone.service" ];
+      };
+    };
+  };
+}
