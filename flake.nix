@@ -79,18 +79,6 @@
           sops-nix.nixosModules.sops  
         ];
       };
-      aero-vm = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs outputs;
-          pkgs = import inputs.nixpkgs { 
-            system = "x86_64-linux";
-          }; 
-        };
-        modules = [
-          ./modules/aero-vm
-          aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
-        ];
-      };
       host = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs;
@@ -101,6 +89,12 @@
         modules = [
           ./modules/host
           sops-nix.nixosModules.sops
+        ];
+      };
+      htpc = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./modules/htpc
         ];
       };
     };
