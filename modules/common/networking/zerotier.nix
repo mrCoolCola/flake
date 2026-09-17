@@ -8,8 +8,8 @@
       "c7c8172af1d8956c"
     ];
   };
-  systemd = {
-    services.ztidentity = {
+  systemd.services = {
+    ztidentity = {
       description = "Identity installer for Zerotier One";
       wantedBy = [ "multi-user.target" "zerotierone.service"];
       before = [ "zerotierone.service" ];
@@ -25,7 +25,7 @@
         in "${script}";
       };
     };
-    services."zerotierone" = {
+    "zerotierone" = {
       wants = [ "ztidentity.service" ];
       after = [ "ztidentity.service" ];
     };

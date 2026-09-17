@@ -19,7 +19,10 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
     # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    aerothemeplasma-nix = { url = "github:nyakase/aerothemeplasma-nix"; };
+    aerothemeplasma-nix = { 
+      url = "github:nyakase/aerothemeplasma-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   nixConfig = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -86,6 +89,18 @@
         modules = [
           ./modules/aero-vm
           aerothemeplasma-nix.nixosModules.aerothemeplasma-nix
+        ];
+      };
+      host = nixpkgs.lib.nixosSystem {
+        specialArgs = {
+          inherit inputs outputs;
+          pkgs = import inputs.nixpkgs { 
+            system = "x86_64-linux";
+          }; 
+        };
+        modules = [
+          ./modules/host
+          sops-nix.nixosModules.sops
         ];
       };
     };
