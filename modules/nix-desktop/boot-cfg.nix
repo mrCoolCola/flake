@@ -64,7 +64,7 @@ in {
       "kvm.enable_virt_at_load=0"
     ];
 
-    kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "ntsync" "uinput" ];
+    kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "ntsync" "uinput" "kvm_amd" ];
     extraModulePackages = [ pkgs.linuxPackages.v4l2loopback ];
 
     extraModprobeConfig = ''
