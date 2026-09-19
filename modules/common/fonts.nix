@@ -15,6 +15,7 @@
     liberation_ttf
     departure-mono
     nerd-fonts."_3270"
+    monocraft
   ];
 }
 
