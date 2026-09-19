@@ -17,5 +17,6 @@
     ./git.nix
     ./thunderbird.nix
     ./firefox.nix
+    ./kdeconnect.nix
   ];
 }    
