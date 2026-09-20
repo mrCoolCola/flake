@@ -11,7 +11,7 @@
     ./flatpak.nix
     ./custom-services.nix
     ./virtualisation.nix
-    ./webcam.nix
+    # ./webcam.nix
     ./samba.nix
     ./sops.nix
     ./xorg.nix
