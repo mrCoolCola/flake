@@ -47,4 +47,10 @@
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
   };
+
+  environment.variables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    # If used with Firefox
+    MOZ_DISABLE_RDD_SANDBOX = "1";
+  };
 }
