@@ -14,6 +14,7 @@
       model = "Pantum/Pantum-M6500W-Series.ppd";
       ppdOptions = {
         PageSize = "A4";
+        cupsIPPSupplies = "true"; # i tried to see toner level
       };
     }];
     ensureDefaultPrinter = "Pantum";
