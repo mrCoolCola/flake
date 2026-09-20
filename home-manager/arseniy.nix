@@ -71,6 +71,8 @@ in
     };
   };
 
+  services.systembus-notify.enable = true;
+
   programs = {
     home-manager.enable = true;
   };

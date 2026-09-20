@@ -13,6 +13,7 @@
     ./thumbnailers.nix
     ./networking
     ./appimage.nix
+    ./smartd.nix
     ./appsets/office.nix
     ./appsets/fsociety.nix
   ];
