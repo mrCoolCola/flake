@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, ... }:
+{ pkgs, ... }:
 let
   username = "arseniy";
   homeDirectory = "/home/arseniy";
@@ -7,6 +7,7 @@ in
 {
     home.packages = with pkgs; [
         nixfmt
+        nil
         lix
         (vscode-with-extensions.override {
         vscodeExtensions = with vscode-extensions; [
@@ -50,7 +51,9 @@ in
                 "editor.fontSize": 16,
                 "terminal.integrated.fontSize": 16,
                 "terminal.integrated.lineHeight": 0.8,
-                "terminal.integrated.fontFamily": "'3270 Nerd Font', Regular"
+                "terminal.integrated.fontFamily": "'3270 Nerd Font', Regular",
+                "nix.enableLanguageServer": true,
+                "nix.serverPath": "nil"
             }
         '';
         force = true;
