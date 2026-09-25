@@ -73,6 +73,8 @@ in
 
   services.systembus-notify.enable = true;
 
+  xdg.autostart.entries = [ "${pkgs.retroshare}/share/applications/retroshare.desktop" ];
+
   programs = {
     home-manager.enable = true;
   };
