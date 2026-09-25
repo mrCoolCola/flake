@@ -40,7 +40,7 @@ in
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;
-    packages = [pkgs.yandex-disk pkgs.teamspeak6-client];
+    packages = [pkgs.yandex-disk pkgs.teamspeak6-client pkgs.dex ];
   };
 
   xdg = {
@@ -73,8 +73,10 @@ in
 
   services.systembus-notify.enable = true;
 
-  xdg.autostart.entries = [ "${pkgs.retroshare}/share/applications/retroshare.desktop" ];
-
+  xdg.autostart = {
+    enable = true;
+    entries = [ "${pkgs.retroshare}/share/applications/retroshare.desktop" ];
+  };
   programs = {
     home-manager.enable = true;
   };
