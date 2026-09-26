@@ -20,6 +20,9 @@
     tox = {
       id = "pznsx-quuve";
     } // commonFolderConfig;
+    rassledovanie = {
+      id = "nh3ej-6bjdz";
+    } // commonFolderConfig;
   };
 in {
   services.syncthing = rec {
@@ -33,6 +36,7 @@ in {
           "phone" = { id = "56VQBKP-OCK3LFE-MIA2JHG-HBSDK7I-NOF3PGM-2I55MUT-BLR5AR2-NZC7PQ4"; };
           "host" = { id = "UXF2QEU-OQP2MGV-IWQUIK5-7SG2QC7-KZW4IBW-7NS44KE-CBM4LRE-CHIY4AZ"; };
           "warcat67" = { id = "SZHPYGT-5POK6GM-ZTQV6MM-4ZZ4YFM-2M2PSLK-XZEV65F-FHAJBS4-7AULYQF"; };
+          "serg" = { id = "4F3B5TN-KUYLXCX-MKZGWHO-G2CQ3EU-J2CIZ6A-M4XLWE3-XIVVE2J-GQG2XAG"; };
         };
         folders = baseFolders;
       }
@@ -55,6 +59,10 @@ in {
             path = "~/.config/tox";
             devices = [ "host" "laptop" ];
           };
+          rassledovanie = {
+            path = "~/Documents/Rassledovanie";
+            devices = [ "serg" "host" ];
+          };
         };
       })
       (lib.optionalAttrs (config.networking.hostName == "nixos") {
@@ -75,6 +83,10 @@ in {
           tox = {
             path = "~/.config/tox";
             devices = [ "host" "komput" ];
+          };
+          rassledovanie = {
+            path = "~/Documents/Rassledovanie";
+            devices = [ "serg" "host" ];
           };
         };
       })
