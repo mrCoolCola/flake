@@ -60,11 +60,6 @@ in {
   # that lands in /share/wayland-sessions is `plasma-bigscreen-wayland`.
   ##########################################################################
 
-  services.desktopManager.plasma6.enable = true; # escape hatch: a normal
-                                                 # desktop session you can pick
-                                                 # at the login screen when you
-                                                 # need to configure something
-
   services.displayManager = {
     sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
     defaultSession = "plasma-bigscreen-wayland";
@@ -82,11 +77,7 @@ in {
     enable = true;
     configPackages = [ pkgs.kdePackages.plasma-bigscreen ];
   };
-
-  ##########################################################################
-  # Living-room hardware: remotes, controllers, phone-as-remote
-  ##########################################################################
-
+  
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -98,21 +89,10 @@ in {
     pulse.enable = true;
   };
 
-  # KDE Connect turns a phone into the remote — Bigscreen has a first-class
-  # indicator for it, and it's the least painful way to type on a TV.
-  #
-  # Do NOT set `package` here. The option defaults to the Qt5 build, which is
-  # why setting it looks necessary — but plasma6.nix already redefines it as
-  # kdePackages.kdeconnect-kde (the Qt6 one) whenever plasma6 is enabled, and
-  # that definition is not a mkDefault. Two definitions of the same option is a
-  # hard eval error even though both resolve to the identical derivation.
-  # If plasma6.enable is ever turned off, set the package again here.
-  programs.kdeconnect.enable = true;
-
-  ##########################################################################
-  # Apps
-  ##########################################################################
-
+  programs.kdeconnect = {
+    enable = true;
+    package = pkgs.kdePackages.kdeconnect-kde; # qt6 version, need to specify bcz plasma desktop is disabled
+  };
   # Chrome rather than Chromium, deliberately. The streaming services all
   # require Widevine DRM, and google-chrome ships it in the prebuilt binary.
   # `chromium.override { enableWideVine = true; }` also works in principle,
@@ -120,7 +100,6 @@ in {
   # of the heaviest builds in nixpkgs — hours on a box like this.
   nixpkgs.config.allowUnfreePredicate =
     pkg: builtins.elem (lib.getName pkg) [ "google-chrome" ];
-
   environment.systemPackages = with pkgs; [
     kdePackages.plasma-bigscreen
     mpv
@@ -130,10 +109,6 @@ in {
     git
     vlc
   ] ++ webApps;
-
-  ##########################################################################
-  # System
-  ##########################################################################
 
   networking = {
     hostName = "tv";
@@ -149,13 +124,7 @@ in {
   time.timeZone = "Europe/Moscow";
   i18n.defaultLocale = "ru_RU.UTF-8";
 
-  # If the initrd or a filesystem unit fails, systemd drops to emergency mode
-  # and asks for the root password. With no root password set, that prompt is
-  # a dead end: "Cannot open access to console, the root account is locked",
-  # and your only way in is to boot the installer ISO again. `nixos-install`
-  # prompts for a root password at the end — don't skip it, or uncomment this.
   # users.users.root.initialPassword = "changeme";
-
   users.users.tv = {
     isNormalUser = true;
     description = "TV";
@@ -178,11 +147,13 @@ in {
     settings.PasswordAuthentication = false;
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
+  nix = {
+    settings.experimental-features = [ "nix-command" "flakes" ];
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
   };
 
   system.stateVersion = "26.11";
