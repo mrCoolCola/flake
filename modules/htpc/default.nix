@@ -1,18 +1,15 @@
-{ config, lib, pkgs, ... }: let
+{ lib, pkgs, ... }: let
   webappmodule = import ../common/functions/mkwebapp.nix { inherit pkgs lib; };
   webApps = map webappmodule.mkWebApp [
     { id = "kinopoisk"; name = "КиноПоиск"; url = "https://hd.kinopoisk.ru"; }
     { id = "vkvideo"; name = "ВК Видео"; url = "https://vkvideo.ru"; }
+    { id = "rutube"; name = "RuTube"; url = "https://rutube.ru"; }
     {
       id = "youtube";
       name = "YouTube";
       url = "https://www.youtube.com/tv";
       scale = "1.0"; # the TV UI is already sized for a couch
-      extraFlags = [
-        # roskomnadzor
-        # be a Tizen TV or you get bounced to the desktop site.
-        "--proxy-server='socks5://127.0.0.1:9050' --user-agent=Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/6.0 TV Safari/537.36"
-      ];
+      extraFlags = "--proxy-server='socks5://127.0.0.1:9050' --user-agent='Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/6.0 TV Safari/537.36'";
     }
   ];
 in {
@@ -20,6 +17,7 @@ in {
     ../common/networking/tor.nix
     ../common/avahi.nix
     ./hardware.nix
+    ./chrome.nix
   ];
   ##########################################################################
   # Boot / firmware
@@ -147,10 +145,10 @@ in {
     kdePackages.plasma-bigscreen
     mpv
     jellyfin-media-player
-    google-chrome
     firefox
     vim
     git
+    vlc
   ] ++ webApps;
 
   ##########################################################################
@@ -160,6 +158,7 @@ in {
   networking = {
     hostName = "tv";
     networkmanager.enable = true;
+    nameservers = [ "9.9.9.9" "1.1.1.1" ];
     # kde connect ports
     firewall = {
       allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];

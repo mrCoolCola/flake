@@ -11,7 +11,7 @@ rec {
     , url
     , icon ? "applications-multimedia"
     , scale ? "1.5"
-    , extraFlags ? [ ]
+    , extraFlags ? ""
     }:
     let
       launcher = pkgs.writeShellScript "webapp-${id}" ''
@@ -21,7 +21,7 @@ rec {
           --ozone-platform-hint=auto \
           --force-device-scale-factor=${scale} \
           --class=webapp-${id} \
-          ${lib.escapeShellArgs extraFlags} "$@"
+          ${extraFlags} "$@"
       '';
     in
     pkgs.makeDesktopItem {

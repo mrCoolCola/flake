@@ -1,4 +1,4 @@
-{pkgs, ...}:{
+{ pkgs, ...}:{
   hardware = {
     enableRedistributableFirmware = true;
     # Harmless to enable both until you know what CPU is on the board.
