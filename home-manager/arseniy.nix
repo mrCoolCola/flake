@@ -69,14 +69,21 @@ in
         "x-scheme-handler/about" = [ "firefox.desktop" ];
       };
     };
+    autostart = {
+      enable = true;
+      entries = [
+        "${pkgs.retroshare}/share/applications/retroshare.desktop"
+        "${pkgs.ayugram-desktop}/share/applications/com.ayugram.desktop.desktop"
+        "${pkgs.qbittorrent}/share/applications/org.qbittorrent.qBittorrent.desktop"
+        "${pkgs.keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop"
+        "${config.home.homeDirectory}/.local/share/applications/vesktop.desktop"
+        "${config.home.homeDirectory}/.local/share/applications/qbittorrent_i2p.desktop"
+      ];
+    };
   };
 
   services.systembus-notify.enable = true;
 
-  xdg.autostart = {
-    enable = true;
-    entries = [ "${pkgs.retroshare}/share/applications/retroshare.desktop" ];
-  };
   programs = {
     home-manager.enable = true;
   };
