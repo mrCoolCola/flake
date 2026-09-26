@@ -28,23 +28,6 @@ in {
   # has actually booted and you can run `nixos-generate-config --show-hardware-config`
   # on the real thing.
   ##########################################################################
-
-  boot = { 
-    loader.systemd-boot.enable = true;
-    # Do NOT write boot entries into NVRAM — you're not booted on the target
-    # board. bootctl falls back to EFI/BOOT/BOOTX64.EFI, which any firmware
-    # will pick up as a removable-media boot entry.
-    loader.efi.canTouchEfiVariables = false;
-    initrd.availableKernelModules = [
-      # Bare metal: SATA / NVMe / USB / SD.
-      "ahci" "nvme" "sd_mod" "sr_mod"
-      "xhci_pci" "ehci_pci" "usbhid" "usb_storage"
-      "sdhci_pci" "rtsx_pci_sdmmc"
-      # Harmless on the real board: nothing binds and they're never loaded.
-      "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
-    ];
-    kernelPackages = pkgs.linuxPackages_latest;
-  };
   ##########################################################################
   # It's a motherboard, not a laptop
   #
@@ -68,7 +51,6 @@ in {
     hybrid-sleep.enable = false;
   };
 
-  powerManagement.cpuFreqGovernor = "schedutil";
 
   ##########################################################################
   # Plasma Bigscreen
@@ -126,8 +108,6 @@ in {
   # hard eval error even though both resolve to the identical derivation.
   # If plasma6.enable is ever turned off, set the package again here.
   programs.kdeconnect.enable = true;
-
-
 
   ##########################################################################
   # Apps
@@ -187,11 +167,10 @@ in {
     ];
   };
 
-  security.pam.services.kwallet = {
-    name = "kwallet";
-    enableKwallet = true;
+  security.pam.services.sddm.kwallet = {
+    package = pkgs.kdePackages.kwallet-pam;
+    enable = true;
   };
-
 
   # You will not want to walk over to the TV to debug this.
   services.openssh = {
@@ -206,5 +185,5 @@ in {
     options = "--delete-older-than 30d";
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
