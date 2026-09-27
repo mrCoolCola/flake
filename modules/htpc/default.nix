@@ -90,6 +90,12 @@ in {
     pulse.enable = true;
   };
 
+  # idk why ts sets keymaps for WAYLAND
+  services.xserver.xkb = {
+    layout = "us,ru";
+    options = "grp:alt_shift_toggle";
+  };
+
   programs.kdeconnect.enable = true;
   # Chrome rather than Chromium, deliberately. The streaming services all
   # require Widevine DRM, and google-chrome ships it in the prebuilt binary.
@@ -106,6 +112,7 @@ in {
     vim
     git
     vlc
+    fastfetch
   ] ++ webApps;
 
   networking = {

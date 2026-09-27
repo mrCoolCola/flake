@@ -73,11 +73,11 @@ in
       enable = true;
       entries = [
         "${pkgs.retroshare}/share/applications/retroshare.desktop"
-        "${pkgs.ayugram-desktop}/share/applications/com.ayugram.desktop.desktop"
-        "${pkgs.qbittorrent}/share/applications/org.qbittorrent.qBittorrent.desktop"
-        "${pkgs.keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop"
-        "${config.home.homeDirectory}/.local/share/applications/vesktop.desktop"
-        "${config.home.homeDirectory}/.local/share/applications/qbittorrent_i2p.desktop"
+        # "${pkgs.ayugram-desktop}/share/applications/com.ayugram.desktop.desktop"
+        # "${pkgs.qbittorrent}/share/applications/org.qbittorrent.qBittorrent.desktop"
+        # "${pkgs.keepassxc}/share/applications/org.keepassxc.KeePassXC.desktop"
+        # "${config.home.homeDirectory}/.local/share/applications/vesktop.desktop"
+        # "${config.home.homeDirectory}/.local/share/applications/qbittorrent_i2p.desktop"
       ];
     };
   };
