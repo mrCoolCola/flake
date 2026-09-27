@@ -34,7 +34,10 @@
       "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
     ];
     kernelModules = [ "kvm-intel" ];
+    kernelParams = [ "video=LVDS-1:D" ]; # disable LVDS-1 (internal display) cuz i dont have one
     kernelPackages = pkgs.linuxPackages_latest;
   };
   powerManagement.cpuFreqGovernor = "schedutil";
+  zramSwap.enable = true; # Creates a zram block device and uses it as a swap device
+  systemd.oomd.enable = true; # Out-of-memory process killer
 }

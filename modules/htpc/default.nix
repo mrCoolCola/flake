@@ -60,6 +60,7 @@ in {
   # that lands in /share/wayland-sessions is `plasma-bigscreen-wayland`.
   ##########################################################################
 
+  services.desktopManager.plasma6.enable = true; # required for bigscreen to work
   services.displayManager = {
     sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
     defaultSession = "plasma-bigscreen-wayland";
@@ -89,10 +90,7 @@ in {
     pulse.enable = true;
   };
 
-  programs.kdeconnect = {
-    enable = true;
-    package = pkgs.kdePackages.kdeconnect-kde; # qt6 version, need to specify bcz plasma desktop is disabled
-  };
+  programs.kdeconnect.enable = true;
   # Chrome rather than Chromium, deliberately. The streaming services all
   # require Widevine DRM, and google-chrome ships it in the prebuilt binary.
   # `chromium.override { enableWideVine = true; }` also works in principle,
