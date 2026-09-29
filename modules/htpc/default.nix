@@ -40,13 +40,13 @@ in {
     HandleLidSwitch = "ignore";
     HandleLidSwitchDocked = "ignore";
     HandleLidSwitchExternalPower = "ignore";
-    HandlePowerKey = "poweroff";
+    HandlePowerKey = "suspend";
     IdleAction = "ignore";
   };
 
   systemd.targets = {
     sleep.enable = false;
-    suspend.enable = false;
+    suspend.enable = true;
     hibernate.enable = false;
     hybrid-sleep.enable = false;
   };
