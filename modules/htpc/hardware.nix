@@ -2,6 +2,7 @@
   hardware = {
     enableRedistributableFirmware = true;
     cpu.intel.updateMicrocode = true;
+    i2c.enable = true; # ddc monitor brightness
     graphics = {
       enable = true;
       extraPackages = with pkgs; [
