@@ -133,7 +133,7 @@ in {
   users.users.tv = {
     isNormalUser = true;
     description = "TV";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "audio" "i2c" ];
     # Set a password on first boot with `passwd`, or set an initial one here.
     initialPassword = "changeme";
     openssh.authorizedKeys.keys = [
