@@ -3,8 +3,8 @@
   imports = [
     ./jellyfin.nix
     ./sops.nix
-    ../common/networking/zerotier.nix
-    ../common/networking/yggdrasil.nix
+    ./website.nix
+    ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
     loader = {
@@ -28,7 +28,14 @@
       settings.PasswordAuthentication = true;
     };
   };
-  networking.firewall.allowedTCPPorts = [ 22 ];
+  networking = {
+    hostName = "host";
+    networkmanager.enable = true;
+    nameservers = [ "9.9.9.9" "1.1.1.1" ];
+    firewall = {
+      allowedTCPPorts = [ 22 ];
+    };
+  };
   users.users.arseniy = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];

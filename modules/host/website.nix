@@ -6,7 +6,7 @@
   };
 in {
   services.caddy = {
-    enable = false;
+    enable = true;
     package = pkgs.caddy;
     configFile = pkgs.writeText "Caddyfile" (builtins.readFile ./Caddyfile);
   };

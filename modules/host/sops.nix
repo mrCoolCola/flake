@@ -22,6 +22,12 @@
         neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
+      "onion-key" = {
+        sopsFile = ../../secrets/host/onion-key.yaml;
+        owner = "tor";
+        group = "tor";
+        mode = "600";
+      };
     };
   };
 }

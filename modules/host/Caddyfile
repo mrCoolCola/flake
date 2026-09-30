@@ -1,9 +1,6 @@
 # The Caddyfile is an easy way to configure your Caddy web server.
 # https://caddyserver.com/docs/caddyfile
 # https://caddyserver.com/docs/caddyfile/concepts#addresses
-{
-	admin "unix//run/caddy/admin.socket"
-}
 
 http:// {
   root /srv/http

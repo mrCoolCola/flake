@@ -1,14 +1,26 @@
-{pkgs, lib, ...}:{
+{pkgs, lib, config, ...}:{
   environment.systemPackages = with pkgs; [ webtunnel ];
-  services.tor = {
+  services.tor = rec {
     enable = true;
     client.enable = true;
-    relay.onionServices = {
-      "retroshare" = {
-        map = [{ port = 32111; target = { addr = "127.0.0.1"; port = 32111; };}];
-        path = "/var/lib/tor/retroshare/";
-      };
-    };
+    relay.onionServices = lib.mkMerge [
+      {
+      
+      }
+      (lib.optionalAttrs (!builtins.elem config.networking.hostName [ "host" "tv" ]) {
+        "retroshare" = {
+          map = [{ port = 32111; target = { addr = "127.0.0.1"; port = 32111; };}];
+          path = "/var/lib/tor/retroshare/";
+        };
+      })
+      (lib.optionalAttrs (config.networking.hostName == "host" ) {
+        "website" = {
+          map = [{ port = 80; target = { addr = "127.0.0.1"; port = 80; };}];
+          path = "/var/lib/tor/website/";
+          secretKey = config.sops.secrets.onion-key.path;
+        };
+      })
+    ];
     settings = {
       UseBridges = true;
       ClientTransportPlugin = "webtunnel exec ${pkgs.webtunnel}/bin/client";
