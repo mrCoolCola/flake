@@ -2,6 +2,7 @@
 {
   imports = [
     ./jellyfin.nix
+    ./qbittorrent.nix
     ./sops.nix
     ./website.nix
     ../common/networking # i2pd, tor, yggdrasil, zt-one
