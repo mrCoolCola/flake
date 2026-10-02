@@ -3,7 +3,6 @@
 { inputs, lib, config, pkgs, ... }: 
 let
   username = "mrcoolcola";
-  homedir = "/home/${username}";
   flake_path = "/home/${username}/nix_flake/";
   variables = {
     PATH = "$HOME/Scripts:$PATH";
@@ -13,21 +12,21 @@ in
 {
   # You can import other home-manager modules here
   imports = [
-    ./common
-    ./mrcoolcola/xfce.nix
+    ../common
+    ./xfce.nix
   ];
 
   sops = {
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt"; # must have no password!
-    defaultSopsFile = ../.sops.yaml;
+    defaultSopsFile = ../../.sops.yaml;
     secrets = {
       "yadisk-passwd" = {
-        sopsFile = ../secrets/yadisk-passwd.yaml;
+        sopsFile = ../../secrets/yadisk-passwd.yaml;
         mode = "0400";
       };
       "irc_passwd" = {
-        sopsFile = ../secrets/irc_passwd.yaml;
-        mode "0400";
+        sopsFile = ../../secrets/irc_passwd.yaml;
+        mode = "0400";
       };
     };
   };

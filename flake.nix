@@ -6,6 +6,11 @@
       url = "github:nix-community/home-manager"; 
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -44,6 +49,7 @@
     self,
     nixpkgs,
     home-manager,
+    plasma-manager,
     freesmlauncher, 
     sops-nix,
     aerothemeplasma-nix,
@@ -95,6 +101,7 @@
       };
       htpc = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = {inherit inputs outputs;};
         modules = [
           ./modules/htpc
         ];

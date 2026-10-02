@@ -27,7 +27,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.arseniy = import ../../home-manager/arseniy.nix;
+    users.arseniy = import ../../home-manager/arseniy;
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
   };
 

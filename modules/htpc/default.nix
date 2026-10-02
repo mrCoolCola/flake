@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }: let
+{ inputs, lib, config, pkgs, ... }: let
   webappmodule = import ../common/functions/mkwebapp.nix { inherit pkgs lib; };
   webApps = map webappmodule.mkWebApp [
     { id = "kinopoisk"; name = "КиноПоиск"; url = "https://hd.kinopoisk.ru"; }
@@ -24,23 +24,17 @@ in {
     ../common/avahi.nix
     ./hardware.nix
     ./chrome.nix
+    inputs.home-manager.nixosModules.home-manager
   ];
-  ##########################################################################
-  # Boot / firmware
-  #
-  # You are building this on another machine and moving the disk, so there is
-  # no `nixos-generate-config` hardware scan to lean on. Same problem as
-  # mkinitcpio's `autodetect`: cast a wide net now, trim it once the board
-  # has actually booted and you can run `nixos-generate-config --show-hardware-config`
-  # on the real thing.
-  ##########################################################################
-  ##########################################################################
-  # It's a motherboard, not a laptop
-  #
-  # A bare board often still reports a lid switch (or reports it as *closed*,
-  # because the hall sensor / hinge switch isn't there). Left at defaults
-  # that means it suspends seconds after boot and you never see a picture.
-  ##########################################################################
+
+  home-manager = {
+    backupFileExtension = "back";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
+    users.htpc = import ../../home-manager/htpc;
+  };
 
   services.logind.settings.Login = {
     HandleLidSwitch = "ignore";
@@ -72,7 +66,7 @@ in {
     defaultSession = "plasma-bigscreen-wayland";
     autoLogin = {
       enable = true;
-      user = "tv";
+      user = "htpc";
     };
     sddm = {
       enable = true;
@@ -122,7 +116,7 @@ in {
   ] ++ webApps;
 
   networking = {
-    hostName = "tv";
+    hostName = "htpc";
     networkmanager.enable = true;
     nameservers = [ "9.9.9.9" "1.1.1.1" ];
     # kde connect ports
@@ -136,9 +130,9 @@ in {
   i18n.defaultLocale = "ru_RU.UTF-8";
 
   # users.users.root.initialPassword = "changeme";
-  users.users.tv = {
+  users.users.htpc = {
     isNormalUser = true;
-    description = "TV";
+    description = "HTPC";
     extraGroups = [ "wheel" "networkmanager" "video" "audio" "i2c" ];
     # Set a password on first boot with `passwd`, or set an initial one here.
     initialPassword = "changeme";

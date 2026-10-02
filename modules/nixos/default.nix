@@ -21,7 +21,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.mrcoolcola = import ../../home-manager/mrcoolcola.nix;
+    users.mrcoolcola = import ../../home-manager/mrcoolcola;
   };
 
   # Bootloader.
