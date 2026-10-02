@@ -42,6 +42,8 @@
         "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci"
         # Harmless on the real board: nothing binds and they're never loaded.
         "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
+        # for plymouth
+        "i915"
       ];
     };
     plymouth = {
