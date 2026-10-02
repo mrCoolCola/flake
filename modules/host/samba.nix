@@ -1,0 +1,55 @@
+{config, ...}:let 
+  smb_username = "root";
+in {
+  services.samba = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      global = {
+        "workgroup" = "WORKGROUP";
+        "server string" = "smb-host";
+        "netbios name" = "smb-host";
+        "security" = "user";
+        "server min protocol" = "NT1";
+        "lanman auth" = "yes";
+        "ntlm auth" = "yes";
+        "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
+        "hosts deny" = "0.0.0.0/0";
+        "acl allow execute always" = "True";
+      };
+      "private" = {
+        "path" = "/mnt/Shares/Private";
+        "browseable" = "yes";
+        "read only" = "no";
+        "guest ok" = "no";
+        "create mask" = "0644";
+        "directory mask" = "0755";
+        "force user" = smb_username;
+        "force group" = smb_username;
+      };
+    };
+  };
+
+  services.samba-wsdd = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  services.avahi = {
+    publish.enable = true;
+    publish.userServices = true;
+    # ^^ Needed to allow samba to automatically register mDNS records (without the need for an `extraServiceFile`
+    nssmdns4 = true;
+    # ^^ Not one hundred percent sure if this is needed- if it aint broke, don't fix it
+    enable = true;
+    openFirewall = true;
+  };
+  system.activationScripts = {
+    print-smbpasswd= {
+      text = builtins.trace "setting smbpasswd from nix-sops..." "";
+    };
+    init_smbpasswd.text = ''
+      /run/current-system/sw/bin/printf "$(/run/current-system/sw/bin/cat ${config.sops.secrets.smbpasswd.path})\n$(/run/current-system/sw/bin/cat ${config.sops.secrets.smbpasswd.path})\n" | /run/current-system/sw/bin/smbpasswd -sa ${smb_username}
+    '';
+  };
+}

@@ -28,6 +28,12 @@
         group = "tor";
         mode = "600";
       };
+      "smbpasswd" = {
+        sopsFile = ../../secrets/host/smbpasswd.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0600";
+      };
     };
   };
 }

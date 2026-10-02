@@ -5,6 +5,7 @@
     rev = "d918bab2ebea98e4b90482ceaa5366764470f092";
   };
 in {
+  # https://wiki.nixos.org/wiki/Caddy
   services.caddy = {
     enable = true;
     package = pkgs.caddy;

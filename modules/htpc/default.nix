@@ -5,6 +5,12 @@
     { id = "vkvideo"; name = "ВК Видео"; url = "https://vkvideo.ru"; }
     { id = "rutube"; name = "RuTube"; url = "https://rutube.ru"; }
     {
+      id = "twitch";
+      name = "Twitch";
+      url = "https://www.twitch.tv";
+      scale = "1.4"; # at 1.5 it looks ugly af
+    }
+    {
       id = "youtube";
       name = "YouTube";
       url = "https://www.youtube.com/tv";
