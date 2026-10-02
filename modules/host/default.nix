@@ -5,7 +5,9 @@
     ./qbittorrent.nix
     ./sops.nix
     ./website.nix
-    ../common/networking # i2pd, tor, yggdrasil, zt-one
+    ./samba.nix
+    ./ssh.nix
+    # ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
     loader = {
@@ -21,12 +23,6 @@
       memorySize = 4096;
       cores = 6;
       graphics = true;
-    };
-  };
-  services = {
-    openssh = {
-      enable = true;
-      settings.PasswordAuthentication = true;
     };
   };
   networking = {
