@@ -78,11 +78,6 @@ in {
     enable = true;
     configPackages = [ pkgs.kdePackages.plasma-bigscreen ];
   };
-  
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
 
   services.pipewire = {
     enable = true;
