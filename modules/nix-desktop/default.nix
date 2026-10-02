@@ -139,12 +139,12 @@
     ayugram-desktop
     tmux
     ffmpeg_6-full
-    pkgs.oh-my-zsh
-    pkgs.zsh
-    pkgs.zsh-completions
-    pkgs.zsh-powerlevel10k
-    pkgs.zsh-syntax-highlighting
-    pkgs.zsh-history-substring-search
+    oh-my-zsh
+    zsh
+    zsh-completions
+    zsh-powerlevel10k
+    zsh-syntax-highlighting
+    zsh-history-substring-search
     bash
     keepassxc
     qbittorrent
@@ -203,8 +203,6 @@
     halloy
     v4l-utils
     android-tools
-    adb-sync
-    pa_applet
     glava
     sops
     age
@@ -230,19 +228,12 @@
     };
     obs-studio = {
       enable = true;
-      # optional Nvidia hardware acceleration
-      package = (
-        pkgs.obs-studio.override {
-          cudaSupport = true;
-        }
-      );
       plugins = with pkgs.obs-studio-plugins; [
         wlrobs
         obs-backgroundremoval
         obs-pipewire-audio-capture
         obs-gstreamer
         obs-vkcapture
-        obs-composite-blur
       ];
     };
     zsh = {
