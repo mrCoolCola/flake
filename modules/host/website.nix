@@ -2,7 +2,7 @@
   mypage = builtins.fetchGit {
     url = "https://github.com/mrCoolCola/http.git";
     ref = "main";
-    rev = "7a97c98270b496166f5270a9135cec98dd11f762";
+    rev = "4213623aee20741931aa138565502b8c9f34d15a";
   };
 in {
   # https://wiki.nixos.org/wiki/Caddy
@@ -24,11 +24,11 @@ in {
       /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} /var/lib/i2pd/mrcoolcola.dat
     '';
   };
-  services.i2pd.inTunnels.mrcoolcola = {
+  # ../common/networking/i2pd.nix
+  services.i2pd.serverTunnels.mrcoolcola = {
     enable = true;
     keys = "mrcoolcola.dat";
-    inPort = 80;
-    address = "127.0.0.1";
+    host = "127.0.0.1";
     port = 80;
   };
 }
