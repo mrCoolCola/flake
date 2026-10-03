@@ -7,6 +7,7 @@
     ./website.nix
     ./samba.nix
     ./ssh.nix
+    ./photoprism.nix
     ./hardware.nix
     ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
