@@ -37,7 +37,7 @@ http:// {
       header_up X-Forwarded-Prefix "/freshrss" # Sets the correct header for the login cookies
     }
   }
-  handle_path /photoprism* {
+  handle /photoprism/* {
     reverse_proxy 127.0.0.1:2342 {
       flush_interval -1
     }
