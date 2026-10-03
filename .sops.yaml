@@ -13,7 +13,7 @@ creation_rules:
     key_groups:
       - age:
           - *personal_age_key
-  - path_regex: eepsite\.enc$
+  - path_regex: "secrets/.*\\.enc$"
     key_groups:
       - age:
           - *personal_age_key

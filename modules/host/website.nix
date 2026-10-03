@@ -20,8 +20,9 @@ in {
       ln -s ${mypage} /srv/http
       chown caddy:caddy /srv/http -R
     '';
-    eepsite_key = ''
+    keys_install = ''
       /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} /var/lib/i2pd/mrcoolcola.dat
+      /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} ${config.services.tor.relay.onionServices."website".path}/hs_ed25519_secret_key
     '';
   };
   # ../common/networking/i2pd.nix
@@ -30,5 +31,10 @@ in {
     keys = "mrcoolcola.dat";
     host = "127.0.0.1";
     port = 80;
+  };
+  # ../common/networking/tor.nix
+  services.tor.relay.onionServices."website" = {
+    map = [{ port = 80; target = { addr = "127.0.0.1"; port = 80; };}];
+    path = "/var/lib/tor/website/";
   };
 }

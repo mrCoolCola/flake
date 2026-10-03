@@ -7,17 +7,10 @@
       {
       
       }
-      (lib.optionalAttrs (!builtins.elem config.networking.hostName [ "host" "tv" ]) {
+      (lib.optionalAttrs (!builtins.elem config.networking.hostName [ "host" "htpc" ]) {
         "retroshare" = {
           map = [{ port = 32111; target = { addr = "127.0.0.1"; port = 32111; };}];
           path = "/var/lib/tor/retroshare/";
-        };
-      })
-      (lib.optionalAttrs (config.networking.hostName == "host" ) {
-        "website" = {
-          map = [{ port = 80; target = { addr = "127.0.0.1"; port = 80; };}];
-          path = "/var/lib/tor/website/";
-          secretKey = config.sops.secrets.onion-key.path;
         };
       })
     ];

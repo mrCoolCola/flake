@@ -23,7 +23,8 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "onion-key" = {
-        sopsFile = ../../secrets/host/onion-key.yaml;
+        sopsFile = ../../secrets/host/onion.enc;
+        format = "binary";
         owner = "tor";
         group = "tor";
         mode = "600";
