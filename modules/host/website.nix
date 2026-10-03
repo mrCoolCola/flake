@@ -14,14 +14,19 @@ in {
   systemd.tmpfiles.rules = [
     "d /srv 0755 root -"
   ];
-  system.activationScripts.httpRepo = ''
-    rm -rf /srv/http
-    ln -s ${mypage} /srv/http
-    chown caddy:caddy /srv/http -R
-  '';
+  system.activationScripts = {
+    httpRepo = ''
+      rm -rf /srv/http
+      ln -s ${mypage} /srv/http
+      chown caddy:caddy /srv/http -R
+    '';
+    eepsite_key = ''
+      /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} /var/lib/i2pd/mrcoolcola.dat
+    '';
+  };
   services.i2pd.inTunnels.mrcoolcola = {
     enable = true;
-    keys = "${config.sops.secrets.eepsite.path}";
+    keys = "mrcoolcola.dat";
     inPort = 80;
     address = "127.0.0.1";
     port = 80;

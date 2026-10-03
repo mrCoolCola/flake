@@ -34,6 +34,13 @@
         group = "root";
         mode = "0600";
       };
+      "eepsite" = {
+        sopsFile = ../../secrets/host/eepsite.enc;
+        format = "binary";
+        owner = "root";
+        group = "root";
+        mode = "0644";
+      };
     };
   };
 }
