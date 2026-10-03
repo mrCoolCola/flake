@@ -11,8 +11,8 @@
             SetEnv TERM=xterm-256color
 
         Host host
-            Port 5231
-            User root
+            Port 22
+            User user
             ForwardAgent yes
             Match host host exec 'nc -w 1 -z 192.168.0.25 %p > /dev/null 2>&1'
                 HostName 192.168.0.25 # Lan ip

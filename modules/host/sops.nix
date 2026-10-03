@@ -3,7 +3,7 @@
     defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
     # Don't mix sshKeyPaths and keyFile
     age.sshKeyPaths = [];
-    # age.keyFile = "/data/Backups/keys.txt";
+    age.keyFile = "/mnt/ext_hdd/keys.txt";
 
     secrets = {
       "zerotier-public" = {

@@ -1,8 +1,8 @@
-{config, pkgs, ...}: let 
+{pkgs, config, ...}: let 
   mypage = builtins.fetchGit {
     url = "https://github.com/mrCoolCola/http.git";
     ref = "main";
-    rev = "d918bab2ebea98e4b90482ceaa5366764470f092";
+    rev = "7a97c98270b496166f5270a9135cec98dd11f762";
   };
 in {
   # https://wiki.nixos.org/wiki/Caddy
@@ -12,10 +12,18 @@ in {
     configFile = pkgs.writeText "Caddyfile" (builtins.readFile ./Caddyfile);
   };
   systemd.tmpfiles.rules = [
-    "d /srv 0755 root root -"
+    "d /srv 0755 root -"
   ];
   system.activationScripts.httpRepo = ''
     rm -rf /srv/http
     ln -s ${mypage} /srv/http
+    chown caddy:caddy /srv/http -R
   '';
+  services.i2pd.inTunnels.mrcoolcola = {
+    enable = true;
+    keys = "${config.sops.secrets.eepsite.path}";
+    inPort = 80;
+    address = "127.0.0.1";
+    port = 80;
+  };
 }
