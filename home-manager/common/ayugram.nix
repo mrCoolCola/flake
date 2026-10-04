@@ -53,4 +53,27 @@
     } 
   ]
   '';
+  home.file.".local/share/applications/com.ayugram.desktop.desktop".text = ''
+    [Desktop Entry]
+    Name=AyuGram Desktop
+    Comment=Desktop version of AyuGram - ToS breaking Telegram client
+    TryExec=env LD_PRELOAD=$HOME/Scripts/libtelegram-gicon-shim.so AyuGram
+    Exec=env LD_PRELOAD=$HOME/Scripts/libtelegram-gicon-shim.so env DESKTOPINTEGRATION=1 AyuGram -- %U
+    Icon=com.ayugram.desktop
+    Terminal=false
+    StartupWMClass=AyuGram
+    Type=Application
+    Categories=Chat;Network;InstantMessaging;Qt;
+    MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
+    Keywords=tg;chat;im;messaging;messenger;sms;telegram;tdesktop;
+    Actions=quit;
+    DBusActivatable=true
+    SingleMainWindow=true
+    X-GNOME-UsesNotifications=true
+    X-GNOME-SingleWindow=true
+    [Desktop Action quit]
+    Exec=env LD_PRELOAD=$HOME/Scripts/libtelegram-gicon-shim.so AyuGram -quit
+    Name=Quit AyuGram
+    Icon=application-exit
+  '';
 }
