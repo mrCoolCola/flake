@@ -17,8 +17,8 @@ in {
         "hosts deny" = "0.0.0.0/0";
         "acl allow execute always" = "True";
       };
-      "private" = {
-        "path" = "/mnt/Shares/Private";
+      "Syncthing" = {
+        "path" = "/mnt/ext_hdd/syncthing";
         "browseable" = "yes";
         "read only" = "no";
         "guest ok" = "no";
@@ -26,6 +26,24 @@ in {
         "directory mask" = "0755";
         "force user" = smb_username;
         "force group" = smb_username;
+      };
+      "Movies" = {
+        "path" = "/mnt/ext_hdd/movies";
+        "browseable" = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
+      };
+      "Shows" = {
+        "path" = "/mnt/ext_hdd/series";
+        "browseable" = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
+      };
+      "Music" = {
+        "path" = "/mnt/ext_hdd/music";
+        "browseable" = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
       };
     };
   };
