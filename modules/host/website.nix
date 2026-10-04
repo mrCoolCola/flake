@@ -22,7 +22,9 @@ in {
     '';
     keys_install = ''
       /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} /var/lib/i2pd/mrcoolcola.dat
-      /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} ${config.services.tor.relay.onionServices."website".path}/hs_ed25519_secret_key
+      /run/current-system/sw/bin/cp ${config.sops.secrets.onion-key.path} ${config.services.tor.relay.onionServices."website".path}/hs_ed25519_secret_key
+      /run/current-system/sw/bin/rm -rf ${config.services.tor.relay.onionServices."website".path}/hs_ed25519_public_key
+      /run/current-system/sw/bin/rm -rf ${config.services.tor.relay.onionServices."website".path}/hostname
     '';
   };
   # ../common/networking/i2pd.nix
