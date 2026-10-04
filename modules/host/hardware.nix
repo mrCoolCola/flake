@@ -8,7 +8,11 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "ohci_pci" "ehci_pci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci" ];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci" "ahci" "ohci_pci" "ehci_pci" 
+    "usb_storage" "usbhid" "uas" # needed by /mnt/ext_hdd
+    "sd_mod" "sr_mod" "sdhci_pci" 
+  ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
