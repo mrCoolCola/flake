@@ -48,6 +48,26 @@
         group = "photoprism";
         mode = "0644";
       };
+      "sync_uipasswd" = {
+        sopsFile = ../../secrets/host/sync_uipasswd.yaml;
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
+      "sync_cert" = {
+        sopsFile = ../../secrets/host/sync_cert.enc;
+        format = "binary";
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
+      "sync_key" = {
+        sopsFile = ../../secrets/host/sync_key.enc;
+        format = "binary";
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
     };
   };
 }

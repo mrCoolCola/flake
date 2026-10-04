@@ -4,6 +4,9 @@
     user = "syncthing";
     dataDir = "/mnt/ext_hdd/syncthing";
     configDir = "/mnt/ext_hdd/syncthing/.config/";
+    guiPasswordFile = config.sops.secrets.sync_uipasswd.path;
+    key = config.sops.secrets.sync_key.path;
+    cert = config.sops.secrets.sync_cert.path;
     settings = {
       devices = {
         "phone" = { id = "56VQBKP-OCK3LFE-MIA2JHG-HBSDK7I-NOF3PGM-2I55MUT-BLR5AR2-NZC7PQ4"; };
@@ -12,5 +15,6 @@
       };
       # folders = {};
     };
+    options.urAccepted = 1;
   };
 }
