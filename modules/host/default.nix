@@ -9,6 +9,7 @@
     ./ssh.nix
     ./photoprism.nix
     ./hardware.nix
+    ./syncthing.nix
     ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
