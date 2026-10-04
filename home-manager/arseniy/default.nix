@@ -14,6 +14,7 @@ in
     ./picom.nix
     ./nemo.nix
     ./theming.nix
+    ./polybar.nix
     inputs.sops-nix.homeManagerModules.sops
   ];
 
@@ -92,7 +93,7 @@ in
     # fix for rofi
     ".ssh/config".source = config.lib.file.mkOutOfStoreSymlink "/etc/ssh/ssh_config";
     ".config/dunst/dunstrc".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/dunstrc";
-    ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/polybar-cfg.ini";
+    # ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/polybar-cfg.ini";
     ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/dotfiles/wireplumber";
     ".config/rofi".source = "${flake_path}/home-manager/arseniy/dotfiles/rofi";
     ".config/i3".source = "${flake_path}/home-manager/arseniy/dotfiles/i3";
