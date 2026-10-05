@@ -65,6 +65,6 @@
     git
     nano
   ];
-  environment.shellAliases = { nrs = "sudo nixos-rebuild switch --flake ~user/nix_flake#host"; };
+  environment.shellAliases = { nrs = "sudo nixos-rebuild switch --impure --flake ~user/nix_flake#host"; };
   system.stateVersion = "26.11";
 }
