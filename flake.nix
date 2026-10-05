@@ -29,6 +29,10 @@
       url = "github:nyakase/aerothemeplasma-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    bobert = {
+      url = "github:mrCoolCola/bobert";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   nixConfig = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -54,6 +58,7 @@
     sops-nix,
     aerothemeplasma-nix,
     NixVirt,
+    bobert,
     ...
   }@inputs: let
     inherit (self) outputs;
@@ -97,6 +102,7 @@
         modules = [
           ./modules/host
           sops-nix.nixosModules.sops
+          bobert.nixosModules.default
         ];
       };
       htpc = nixpkgs.lib.nixosSystem {

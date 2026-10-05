@@ -68,6 +68,12 @@
         group = "syncthing";
         mode = "0600";
       };
+      "bobert_token" = {
+        sopsFile = ../../secrets/host/bobert_token.yaml;
+        owner = "nobody";
+        group = "nogroup";
+        mode = "444";
+      };
     };
   };
 }
