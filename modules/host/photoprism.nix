@@ -6,7 +6,7 @@
     # passwordFile = config.sops.secrets.photoprism_passwd.path;
     settings = {
       # PHOTOPRISM_ADMIN_PASSWORD_FILE = "${config.sops.secrets.photoprism_passwd.path}";
-      PHOTOPRISM_ADMIN_PASSWORD = "changeme";
+      # PHOTOPRISM_ADMIN_PASSWORD = "${builtins.readFile config.sops.secrets.photoprism_passwd.path}";
       PHOTOPRISM_ADMIN_USER = "admin";
       PHOTOPRISM_DEFAULT_LOCALE = "ru";
       PHOTOPRISM_DATABASE_DRIVER = "mysql";
