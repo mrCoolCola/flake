@@ -27,6 +27,8 @@
       graphics = true;
     };
   };
+  # Set your time zone.
+  time.timeZone = "Europe/Moscow";
   networking = {
     hostName = "host";
     networkmanager.enable = true;
