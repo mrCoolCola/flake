@@ -31,5 +31,6 @@
         "photoprism.*" = "ALL PRIVILEGES";
       };
     } ];
+    settings.bind-address = "127.0.0.1";
   };
 }
