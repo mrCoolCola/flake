@@ -7,6 +7,7 @@ let
 in
 {
     home.packages = with pkgs; [eza];
+    programs.direnv.enable = true;
     programs = {
         zsh = {
             enable = true;
