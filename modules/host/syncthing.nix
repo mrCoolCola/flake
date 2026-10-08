@@ -14,17 +14,18 @@
         "serg" = { id = "4F3B5TN-KUYLXCX-MKZGWHO-G2CQ3EU-J2CIZ6A-M4XLWE3-XIVVE2J-GQG2XAG"; };
         "desktop" = { id = "4XQFKDH-UUUOAEM-RCKNXAB-YPB6S4O-2VZP333-D26OBKA-7JY46WC-56X3AQ6"; };
         "laptop" = { id = "QPS7HLI-OPDJL4Q-47SELGL-V2VVAYM-GSHMS6Q-7CGDNR4-ZO4NULI-SHFJYAT"; };
+        "rigmik" = { id = "COGFDPK-HUGM244-XAU6Q6V-PDLIN3C-74CG26K-7PMOWYA-W6IDOBR-4NBL2AW"; };
       };
       folders = {
         obsidian = {
           id = "tg2r8-nn5ct";
           path = "/mnt/ext_hdd/syncthing/obsidian";
-          devices = [ "phone" "laptop" "desktop" ];
+          devices = [ "phone" "laptop" "desktop" "rigmik"];
         };
         bardak = {
           id = "pdo4u-8dorn";
           path = "/mnt/ext_hdd/syncthing/bardak";
-          devices = [ "phone" "laptop" "desktop" ];
+          devices = [ "phone" "laptop" "desktop" "rigmik" ];
         };
         obshak = {
           id = "9zvri-migs6";

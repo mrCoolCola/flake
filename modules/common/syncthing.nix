@@ -37,6 +37,7 @@ in {
           "host" = { id = "VA54JJL-S3XPAPC-RLS3T2K-LWGQQOH-LHYKKHY-KR2YJXQ-3644KS7-2NKO5AG"; };
           "warcat67" = { id = "SZHPYGT-5POK6GM-ZTQV6MM-4ZZ4YFM-2M2PSLK-XZEV65F-FHAJBS4-7AULYQF"; };
           "serg" = { id = "4F3B5TN-KUYLXCX-MKZGWHO-G2CQ3EU-J2CIZ6A-M4XLWE3-XIVVE2J-GQG2XAG"; };
+          "rigmik" = { id = "COGFDPK-HUGM244-XAU6Q6V-PDLIN3C-74CG26K-7PMOWYA-W6IDOBR-4NBL2AW"; };
         };
         folders = baseFolders;
       }
@@ -45,11 +46,11 @@ in {
         folders = {
           obsidian = {
             path = "/data/Obsidian";
-            devices = [ "phone" "host" "laptop" ];
+            devices = [ "phone" "host" "laptop" "rigmik" ];
           };
           bardak = {
             path = "~/Documents/misc";
-            devices = [ "phone" "host" "laptop" ];
+            devices = [ "phone" "host" "laptop" "rigmik" ];
           };
           obshak = {
             path = "~/Documents/obshak";
