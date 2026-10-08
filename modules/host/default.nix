@@ -66,6 +66,7 @@
     fastfetch
     git
     nano
+    screen
   ];
   environment.shellAliases = { nrs = "sudo nixos-rebuild switch --impure --flake ~user/nix_flake#host"; };
   system.stateVersion = "26.11";
