@@ -19,7 +19,7 @@
             Match host host exec '! nc -w 1 -z 192.168.0.25 %p > /dev/null 2>&1 && nc -w 1 -z 192.168.1.2 %p > /dev/null 2>&1'
                 HostName 192.168.1.2 # Dlink ip
             Match host host exec '! nc -w 1 -z 192.168.0.25 %p > /dev/null 2>&1 && ! nc -w 1 -z 192.168.1.2 %p > /dev/null 2>&1'
-                HostName 205:cee4:b872:1881:adc1:b984:8402:a9f4 # Yggdrasil
+                HostName 200:afaf:ad8b:b0c5:7b72:ec0f:4940:10f1 # Yggdrasil
         Host pentyh
             Port 22
             User lenovo
