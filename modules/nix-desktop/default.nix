@@ -16,6 +16,7 @@
     ./sops.nix
     ./xorg.nix
     ./sddm.nix
+    ./kopatel.nix
     inputs.home-manager.nixosModules.home-manager
   ];
 
