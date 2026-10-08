@@ -74,6 +74,13 @@
         group = "nogroup";
         mode = "444";
       };
+      "ygg-key" = {
+        sopsFile = ../../secrets/host/yggdrasil_key.enc;
+        format = "binary";
+        owner = "yggdrasil";
+        group = "yggdrasil";
+        mode = "0400";
+      };
     };
   };
 }
