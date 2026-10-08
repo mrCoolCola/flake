@@ -40,5 +40,5 @@ in {
     path = "/var/lib/tor/website/";
   };
   # ../common/networking/yggdrasil.nix
-  services.yggdrasil.settings.PrivateKeyPath = config.sops.ygg-key.path;
+  services.yggdrasil.settings.PrivateKeyPath = config.sops.secrets.ygg-key.path;
 }
