@@ -39,4 +39,6 @@ in {
     map = [{ port = 80; target = { addr = "127.0.0.1"; port = 80; };}];
     path = "/var/lib/tor/website/";
   };
+  # ../common/networking/yggdrasil.nix
+  services.yggdrasil.settings.PrivateKeyPath = config.sops.secrets.ygg-key.path;
 }
