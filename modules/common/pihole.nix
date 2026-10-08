@@ -61,8 +61,13 @@
             "10.144.16.16  hostz"
           ];
           upstreams = ["65.87.7.164" "9.9.9.9"];
+          rateLimit = {
+            count = 9999;
+            interval = 1;
+            # no more than 9999 requests in 1 sec
+          };
         };
-        # Let's not use Pi-hole time service. My home router provides clock.
+        # Let's not use Pi-hole time service.
         ntp = {
           ipv4.active = false;
           ipv6.active = false;
