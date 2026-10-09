@@ -49,11 +49,11 @@ http:// {
   }
   handle /radicale/* {
     uri strip_prefix /radicale
-    reverse_proxy 192.168.0.25:5232 {
+    reverse_proxy localhost:5232 {
       header_up X-Script-Name /radicale
+      header_up Authorization {header.Authorization}
     }
   }
-
   @pac path *.pac
   header @pac Content-Type application/x-ns-proxy-autoconfig
 }
