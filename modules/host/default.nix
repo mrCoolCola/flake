@@ -11,6 +11,7 @@
     ./hardware.nix
     ./syncthing.nix
     ./bobert.nix
+    ./radicale.nix
     ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
