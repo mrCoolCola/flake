@@ -3,7 +3,7 @@
     defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
     # Don't mix sshKeyPaths and keyFile
     age.sshKeyPaths = [];
-    # age.keyFile = "/data/Backups/keys.txt";
+    age.keyFile = "/mnt/ext_hdd/keys.txt";
 
     secrets = {
       "zerotier-public" = {
@@ -21,6 +21,65 @@
         mode = "0600";
         neededForUsers = false;
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
+      };
+      "onion-key" = {
+        sopsFile = ../../secrets/host/onion.enc;
+        format = "binary";
+        owner = "tor";
+        group = "tor";
+        mode = "600";
+      };
+      "smbpasswd" = {
+        sopsFile = ../../secrets/host/smbpasswd.yaml;
+        owner = "root";
+        group = "root";
+        mode = "0600";
+      };
+      "eepsite" = {
+        sopsFile = ../../secrets/host/eepsite.enc;
+        format = "binary";
+        owner = "root";
+        group = "root";
+        mode = "0644";
+      };
+      "photoprism_passwd" = {
+        sopsFile = ../../secrets/host/photoprism_passwd.yaml;
+        owner = "photoprism";
+        group = "photoprism";
+        mode = "0644";
+      };
+      "sync_uipasswd" = {
+        sopsFile = ../../secrets/host/sync_uipasswd.yaml;
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
+      "sync_cert" = {
+        sopsFile = ../../secrets/host/sync_cert.enc;
+        format = "binary";
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
+      "sync_key" = {
+        sopsFile = ../../secrets/host/sync_key.enc;
+        format = "binary";
+        owner = "syncthing";
+        group = "syncthing";
+        mode = "0600";
+      };
+      "bobert_token" = {
+        sopsFile = ../../secrets/host/bobert_token.yaml;
+        owner = "nobody";
+        group = "nogroup";
+        mode = "444";
+      };
+      "ygg-key" = {
+        sopsFile = ../../secrets/host/yggdrasil_key.enc;
+        format = "binary";
+        owner = "yggdrasil";
+        group = "yggdrasil";
+        mode = "0400";
       };
     };
   };

@@ -10,23 +10,24 @@ let
 in
 {
   imports = [
-    ./common
-    ./arseniy/picom.nix
-    ./arseniy/nemo.nix
-    ./arseniy/theming.nix
+    ../common
+    ./picom.nix
+    ./nemo.nix
+    ./theming.nix
+    ./polybar.nix
     inputs.sops-nix.homeManagerModules.sops
   ];
 
   sops = {
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt"; # must have no password!
-    defaultSopsFile = ../.sops.yaml;
+    defaultSopsFile = ../../.sops.yaml;
     secrets = {
       "yadisk-passwd" = {
-        sopsFile = ../secrets/yadisk-passwd.yaml;
+        sopsFile = ../../secrets/yadisk-passwd.yaml;
         mode = "0400";
       };
       "irc_passwd" = {
-        sopsFile = ../secrets/irc_passwd.yaml;
+        sopsFile = ../../secrets/irc_passwd.yaml;
         mode = "0400";
       };
     };
@@ -91,17 +92,16 @@ in
   home.file = {
     # fix for rofi
     ".ssh/config".source = config.lib.file.mkOutOfStoreSymlink "/etc/ssh/ssh_config";
-    ".config/dunst/dunstrc".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dunstrc";
-    ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/polybar-cfg.ini";
-    ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/wireplumber";
-    ".config/rofi".source = "${flake_path}/home-manager/arseniy/rofi";
-    ".config/i3".source = "${flake_path}/home-manager/arseniy/i3";
-    ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/eject.desktop";
-    # ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/stickers";
-    ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/conky.conf";
-    ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/conky/remote.conf";
+    ".config/dunst/dunstrc".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/dunstrc";
+    # ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/polybar-cfg.ini";
+    ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/dotfiles/wireplumber";
+    ".config/rofi".source = "${flake_path}/home-manager/arseniy/dotfiles/rofi";
+    ".config/i3".source = "${flake_path}/home-manager/arseniy/dotfiles/i3";
+    ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
+    ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/conky.conf";
+    ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/remote.conf";
     ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
-    ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/qimgv.conf";
+    ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/qimgv.conf";
     ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
 
     ".profile".text = ''

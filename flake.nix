@@ -6,6 +6,11 @@
       url = "github:nix-community/home-manager"; 
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,6 +27,10 @@
     # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     aerothemeplasma-nix = { 
       url = "github:nyakase/aerothemeplasma-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    bobert = {
+      url = "github:mrCoolCola/bobert";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -44,10 +53,12 @@
     self,
     nixpkgs,
     home-manager,
+    plasma-manager,
     freesmlauncher, 
     sops-nix,
     aerothemeplasma-nix,
     NixVirt,
+    bobert,
     ...
   }@inputs: let
     inherit (self) outputs;
@@ -91,10 +102,12 @@
         modules = [
           ./modules/host
           sops-nix.nixosModules.sops
+          bobert.nixosModules.default
         ];
       };
       htpc = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = {inherit inputs outputs;};
         modules = [
           ./modules/htpc
         ];

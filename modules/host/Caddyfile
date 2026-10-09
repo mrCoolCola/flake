@@ -1,9 +1,6 @@
 # The Caddyfile is an easy way to configure your Caddy web server.
 # https://caddyserver.com/docs/caddyfile
 # https://caddyserver.com/docs/caddyfile/concepts#addresses
-{
-	admin "unix//run/caddy/admin.socket"
-}
 
 http:// {
   root /srv/http
@@ -40,7 +37,7 @@ http:// {
       header_up X-Forwarded-Prefix "/freshrss" # Sets the correct header for the login cookies
     }
   }
-  handle_path /photoprism* {
+  handle /photoprism/* {
     reverse_proxy 127.0.0.1:2342 {
       flush_interval -1
     }

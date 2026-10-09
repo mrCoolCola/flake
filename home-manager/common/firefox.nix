@@ -349,6 +349,8 @@ in {
         # Disable firefox password saving
         "signon.formlessCapture.enabled" = lock-false;
         "signon.privateBrowsingCapture.enabled" = lock-false;
+        # disable new ugly round design
+        "browser.nova.enabled" = lock-false;
       };
     };
   };

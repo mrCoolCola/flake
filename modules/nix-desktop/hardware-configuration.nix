@@ -11,7 +11,7 @@
       options = [ "noatime" ];
     };
     "/boot" = {
-      device = "/dev/disk/by-uuid/E966-A98D";
+      device = "/dev/disk/by-uuid/961A-1FEE";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };

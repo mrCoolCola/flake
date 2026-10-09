@@ -16,17 +16,19 @@
     ./sops.nix
     ./xorg.nix
     ./sddm.nix
+    ./kopatel.nix
     inputs.home-manager.nixosModules.home-manager
   ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.trusted-users = [ "arseniy" ];
 
   home-manager = {
     backupFileExtension = "back";
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.arseniy = import ../../home-manager/arseniy.nix;
+    users.arseniy = import ../../home-manager/arseniy;
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
   };
 
@@ -138,12 +140,12 @@
     ayugram-desktop
     tmux
     ffmpeg_6-full
-    pkgs.oh-my-zsh
-    pkgs.zsh
-    pkgs.zsh-completions
-    pkgs.zsh-powerlevel10k
-    pkgs.zsh-syntax-highlighting
-    pkgs.zsh-history-substring-search
+    oh-my-zsh
+    zsh
+    zsh-completions
+    zsh-powerlevel10k
+    zsh-syntax-highlighting
+    zsh-history-substring-search
     bash
     keepassxc
     qbittorrent
@@ -202,8 +204,6 @@
     halloy
     v4l-utils
     android-tools
-    adb-sync
-    pa_applet
     glava
     sops
     age
@@ -229,19 +229,12 @@
     };
     obs-studio = {
       enable = true;
-      # optional Nvidia hardware acceleration
-      package = (
-        pkgs.obs-studio.override {
-          cudaSupport = true;
-        }
-      );
       plugins = with pkgs.obs-studio-plugins; [
         wlrobs
         obs-backgroundremoval
         obs-pipewire-audio-capture
         obs-gstreamer
         obs-vkcapture
-        obs-composite-blur
       ];
     };
     zsh = {
