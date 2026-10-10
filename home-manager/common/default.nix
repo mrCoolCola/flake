@@ -15,8 +15,8 @@
     ./redshift.nix
     ./qtox.nix
     ./git.nix
-    ./thunderbird.nix
-    ./firefox.nix
+    ./mozilla/thunderbird.nix
+    ./mozilla/firefox.nix
     ./kdeconnect.nix
   ];
 }    
