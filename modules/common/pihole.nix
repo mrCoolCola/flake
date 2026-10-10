@@ -1,5 +1,5 @@
 {lib, ...}: {
-  networking.nameservers = lib.mkForce [ "9.9.9.9" ];
+  networking.nameservers = lib.mkForce [ "127.0.0.1" ];
   services = {
     # I'm not actually using the dnsmasq service. Pi-hole provides
     # it's own dnsmasq. I'm using Nix' ability to manage the
