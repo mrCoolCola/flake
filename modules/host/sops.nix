@@ -81,6 +81,13 @@
         group = "yggdrasil";
         mode = "0400";
       };
+      "radicale_htpasswd" = {
+        sopsFile = ../../secrets/host/radicale_htpasswd.enc;
+        format = "binary";
+        owner = "radicale";
+        group = "radicale";
+        mode = "0444";
+      };
     };
   };
 }

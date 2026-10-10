@@ -47,8 +47,8 @@ in
       ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/common/stickers";
       ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/fastfetch";
       ".config/syncthingtray.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/mrcoolcola/syncthingtray.ini";
-      ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
-      ".config/halloy/password".source = ${config.sops.secrets.irc_passwd.path};
+      #".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/halloy";
+      #".config/halloy/password".source = config.sops.secrets.irc_passwd.path;
     };
   };
   
