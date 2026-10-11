@@ -23,7 +23,7 @@ http:// {
 
   file_server browse
 
-  reverse_proxy /jellyfin/* http://192.168.0.25:8096
+  reverse_proxy /jellyfin/* http://127.0.0.1:8096
   reverse_proxy /searxng/* http://127.0.0.1:8181
   reverse_proxy /libretranslate/* http://127.0.0.1:5000
   reverse_proxy /dokuwiki/* http://127.0.0.1:8765
