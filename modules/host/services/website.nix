@@ -2,7 +2,7 @@
   mypage = builtins.fetchGit {
     url = "https://github.com/mrCoolCola/http.git";
     ref = "main";
-    rev = "cbda73b930d3a851eec66d6d0352064c6e5934f7";
+    rev = "3827f5279622f29e00f80f9a438f08f4e66828eb";
   };
 in {
   # https://wiki.nixos.org/wiki/Caddy
