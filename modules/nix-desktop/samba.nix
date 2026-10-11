@@ -17,8 +17,6 @@
         "ntlm auth" = "yes";
         "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
         "hosts deny" = "0.0.0.0/0";
-        "interfaces" = "lo zt5u447p45 enp0s18f0u2c2 enp1s0f0";
-        "bind interfaces only" = "yes";
         "acl allow execute always" = "True";
       };
       "Documents" = {
