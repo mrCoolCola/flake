@@ -1,17 +1,19 @@
 { inputs, config, pkgs, ... }:
 {
   imports = [
-    ./jellyfin.nix
-    ./qbittorrent.nix
-    ./sops.nix
-    ./website.nix
-    ./samba.nix
-    ./ssh.nix
-    ./photoprism.nix
     ./hardware.nix
-    ./syncthing.nix
-    ./bobert.nix
-    ./radicale.nix
+    ./sops.nix
+
+    ./services/jellyfin.nix
+    ./services/qbittorrent.nix
+    ./services/website.nix
+    ./services/samba.nix
+    ./services/ssh.nix
+    ./services/photoprism.nix
+    ./services/syncthing.nix
+    ./services/bobert.nix
+    ./services/radicale.nix
+    
     ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
