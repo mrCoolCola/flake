@@ -13,7 +13,8 @@
     ./services/syncthing.nix
     ./services/bobert.nix
     ./services/radicale.nix
-    
+    ./services/teamspeak.nix
+
     ../common/networking # i2pd, tor, yggdrasil, zt-one
   ];
   boot = {
