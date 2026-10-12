@@ -57,6 +57,7 @@
   outputs = { 
     self,
     nixpkgs,
+    droidpkgs,
     home-manager,
     plasma-manager,
     freesmlauncher, 
@@ -120,7 +121,7 @@
       };
     };
     nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
-      pkgs = import nixpkgs { system = "aarch64-linux"; };
+      pkgs = import droidpkgs { system = "aarch64-linux"; };
       modules = [ ./modules/droid ];
     };
   };
