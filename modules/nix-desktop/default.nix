@@ -288,7 +288,7 @@
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "no";
         X11Forwarding = true;
-        AllowUsers = [ "arseniy" ];
+        AllowUsers = [ "arseniy" "nixremote" ];
       };
     };
     gvfs.enable = true;

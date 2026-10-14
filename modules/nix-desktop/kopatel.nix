@@ -17,28 +17,34 @@
     builders-use-substitutes = true;
     trusted-users = [ "nixremote" ];
   };
-  nix.buildMachines = [
-    {
-      hostName = "Laptop-NixOS.local";
-      sshUser = "nixremote";
-      sshKey = "/root/.ssh/nixremote";
-      protocol = "ssh-ng";
-      system = "x86_64-linux";
-      maxJobs = 4;
-      publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUtVaERBaUNrTVFsRVI4WDhTYU9GKzJ3MzA1OWR6cVluUHNRVHdkdVBlREMK";
-      supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
-      mandatoryFeatures = [ ];
-    }
-    {
-      hostName = "nix-desktop.local";
-      sshUser = "nixremote";
-      sshKey = "/root/.ssh/nixremote";
-      protocol = "ssh-ng";
-      system = "x86_64-linux";
-      maxJobs = 4;
-      publicHostKey = "c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSUZaZjNKNTFOQVpVV0JpeVhxaUE5UG1ZWGZvK2hHR2ZGbTFsTVh2U3JPRzYK";
-      supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
-      mandatoryFeatures = [ ];
-    }
-  ];
+  nix = {
+    buildMachines = [
+      {
+        hostName = "Laptop-NixOS";
+        protocol = "ssh-ng";
+        system = "x86_64-linux";
+        maxJobs = 4;
+        supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
+        mandatoryFeatures = [ ];
+      }
+      {
+        hostName = "nix-desktop";
+        protocol = "ssh-ng";
+        system = "x86_64-linux";
+        maxJobs = 4;
+        supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
+        mandatoryFeatures = [ ];
+      }
+    ];
+    settings = {
+      substituters = [
+        "ssh-ng://Laptop-NixOS"
+        "ssh-ng://nix-desktop"
+      ];
+      trusted-public-keys = [
+        "Laptop-NixOS:ZSEvdCPA1JVFzzaYcN+tQdDg+CzQiHBqasDWa8Spe8E="
+        "nix-desktop.local:4mLe4OwLaMRXVOUD/QSKMj2RHibXDVU/ONoMqDywaEY="
+      ];
+    };
+  };
 }

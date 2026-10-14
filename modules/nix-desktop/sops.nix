@@ -36,6 +36,13 @@
         mode = "0400";
         neededForUsers = false;
       };
+      "cache-priv-key" = {
+        sopsFile = ../../secrets/nix-desktop/cache-priv-key.enc;
+        format = "binary";
+        owner = "root";
+        group = "root";
+        mode = "0444";
+      };
     };
   };
 }
