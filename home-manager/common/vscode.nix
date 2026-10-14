@@ -35,6 +35,12 @@ in
                 version = "1.36.0";
                 sha256 = "sha256-KwM143K58E85c8WKAaHN+tlAeUUO+0sR+byjS71Zj3g=";
             }
+            {
+                name = "vscode-github-actions";
+                publisher = "GitHub";
+                version = "0.32.3";
+                sha256 = "sha256-BYRiFiyynU0iNB2RLBXc+iGUd0sekvww/LoabKPJGr0=";
+            }
           ];
         })
     ];
