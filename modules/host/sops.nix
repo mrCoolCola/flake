@@ -7,7 +7,7 @@
 
     secrets = {
       "zerotier-public" = {
-        sopsFile = ../../secrets/host/zerotier-public.yaml;
+        sopsFile = ../../secrets/host/zerotier/public.yaml;
         owner = "root";
         group = "root";
         mode = "0644";
@@ -15,7 +15,7 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "zerotier-secret" = {
-        sopsFile = ../../secrets/host/zerotier-secret.yaml;
+        sopsFile = ../../secrets/host/zerotier/secret.yaml;
         owner = "root";
         group = "root";
         mode = "0600";
@@ -23,24 +23,24 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "onion-key" = {
-        sopsFile = ../../secrets/host/onion.enc;
+        sopsFile = ../../secrets/host/website/onion.enc;
         format = "binary";
         owner = "tor";
         group = "tor";
         mode = "600";
+      };
+      "eepsite" = {
+        sopsFile = ../../secrets/host/website/eepsite.enc;
+        format = "binary";
+        owner = "root";
+        group = "root";
+        mode = "0644";
       };
       "smbpasswd" = {
         sopsFile = ../../secrets/host/smbpasswd.yaml;
         owner = "root";
         group = "root";
         mode = "0600";
-      };
-      "eepsite" = {
-        sopsFile = ../../secrets/host/eepsite.enc;
-        format = "binary";
-        owner = "root";
-        group = "root";
-        mode = "0644";
       };
       "photoprism_passwd" = {
         sopsFile = ../../secrets/host/photoprism_passwd.yaml;
@@ -49,20 +49,20 @@
         mode = "0644";
       };
       "sync_uipasswd" = {
-        sopsFile = ../../secrets/host/sync_uipasswd.yaml;
+        sopsFile = ../../secrets/host/syncthing/uipasswd.yaml;
         owner = "syncthing";
         group = "syncthing";
         mode = "0600";
       };
       "sync_cert" = {
-        sopsFile = ../../secrets/host/sync_cert.enc;
+        sopsFile = ../../secrets/host/syncthing/cert.enc;
         format = "binary";
         owner = "syncthing";
         group = "syncthing";
         mode = "0600";
       };
       "sync_key" = {
-        sopsFile = ../../secrets/host/sync_key.enc;
+        sopsFile = ../../secrets/host/syncthing/key.enc;
         format = "binary";
         owner = "syncthing";
         group = "syncthing";
