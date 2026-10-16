@@ -8,7 +8,7 @@
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "prohibit-password";
       AllowAgentForwarding = true;
-      AllowUsers = [ "user" ];
+      AllowUsers = [ "user" "root" ];
       PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };
   };
