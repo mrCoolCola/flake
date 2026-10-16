@@ -6,7 +6,7 @@
     settings = {
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
-      PermitRootLogin = "no";
+      PermitRootLogin = "prohibit-password";
       AllowAgentForwarding = true;
       AllowUsers = [ "user" ];
       PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
