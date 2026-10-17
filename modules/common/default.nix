@@ -9,8 +9,6 @@
     ./xdg-portals.nix
     ./nix.nix
     ./pihole.nix 
-    # fails to build ^^^
-    # https://hydra.nixos.org/job/nixos/unstable/nixpkgs.pihole-ftl.x86_64-linux
     ./syncthing.nix
     ./thumbnailers.nix
     ./networking

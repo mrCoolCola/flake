@@ -8,7 +8,7 @@ in
     home.packages = with pkgs; [
         nixfmt
         nil
-        lix
+        # lix
         (vscode-with-extensions.override {
         vscodeExtensions = with vscode-extensions; [
             christian-kohler.path-intellisense
