@@ -180,7 +180,6 @@
     imagemagick
     jq
     util-linux
-    jdk25    
     openssl
     kdePackages.kate
     btop

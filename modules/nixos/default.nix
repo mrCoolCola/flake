@@ -125,7 +125,6 @@
     playerctl
     #rustdesk
     antimicrox
-    openjdk25
     valent
     #dorion
     halloy

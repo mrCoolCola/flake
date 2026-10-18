@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, freesmlauncher, ... }: let 
+{ inputs, pkgs, ... }: let 
   oreui = pkgs.fetchFromGitHub {
     owner = "ninsent";
     repo = "Ore-UI-theme-pack";
@@ -12,6 +12,10 @@ in {
     ".local/share/FreesmLauncher/themes/oreui".source = oreui + "/Ore UI - Dark Diamond";
   };
   home.packages = [
-    inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher
+    (inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.freesmlauncher.override { jdks = [
+      pkgs.temurin-jre-bin-17
+      pkgs.temurin-jre-bin-21
+      pkgs.temurin-jre-bin-27
+    ];})
   ];
 }
