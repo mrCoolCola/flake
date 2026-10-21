@@ -3,13 +3,6 @@
 { pkgs, lib, ... }:
 
 {
-  # Runtime
-  virtualisation.docker = {
-    enable = true;
-    autoPrune.enable = true;
-  };
-  virtualisation.oci-containers.backend = "docker";
-
   # Containers
   virtualisation.oci-containers.containers."teamspeak-server" = {
     image = "teamspeaksystems/teamspeak6-server:latest";
