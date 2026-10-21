@@ -77,8 +77,9 @@
       "ygg-key" = {
         sopsFile = ../../secrets/host/yggdrasil_key.enc;
         format = "binary";
-        owner = "yggdrasil";
-        group = "yggdrasil";
+        # yggdrasil systemd unit has DynamicUser
+        owner = "root";
+        group = "nogroup";
         mode = "0400";
       };
       "radicale_htpasswd" = {
