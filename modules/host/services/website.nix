@@ -3,6 +3,10 @@
     url = "https://github.com/mrCoolCola/http.git";
     ref = "main";
   };
+  pac = builtins.fetchGit {
+    url = "https://github.com/mrCoolCola/PAC.git";
+    ref = "main";
+  };
 in {
   # https://wiki.nixos.org/wiki/Caddy
   services.caddy = {
@@ -12,12 +16,15 @@ in {
   };
   systemd.tmpfiles.rules = [
     "d /srv 0755 root -"
+    "d /srv/files 0755 root -"
   ];
   system.activationScripts = {
     httpRepo = ''
-      rm -rf /srv/http
+      rm -rf /srv/http /srv/files/PAC
       ln -s ${mypage} /srv/http
+      ln -s ${pac} /srv/files/PAC
       chown caddy:caddy /srv/http -R
+      chown caddy:caddy /srv/files/PAC -R
     '';
     keys_install = ''
       /run/current-system/sw/bin/cp ${config.sops.secrets.eepsite.path} /var/lib/i2pd/mrcoolcola.dat
