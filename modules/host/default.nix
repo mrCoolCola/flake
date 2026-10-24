@@ -13,7 +13,6 @@
     ./services/syncthing.nix
     ./services/bobert.nix
     ./services/radicale.nix
-    ./services/teamspeak.nix
 
     ./services/docker/runtime.nix
     ./services/docker/teamspeak.nix
