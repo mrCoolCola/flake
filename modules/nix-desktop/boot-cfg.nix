@@ -59,7 +59,7 @@ in {
       "boot.shell_on_fail"
       "udev.log_priority=3"
       "rd.systemd.show_status=auto"
-      "nvidia_drm.modeset=1"
+      "nvidia-drm.modeset=1"
       "nvidia_drm.fbdev=1"
       "rd.driver.blacklist=nouveau"
       "kvm.enable_virt_at_load=0"
