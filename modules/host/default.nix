@@ -16,6 +16,7 @@
 
     ./services/docker/runtime.nix
     ./services/docker/teamspeak.nix
+    ./services/docker/dispatcharr.nix
     # ./services/docker/metube.nix
 
     ../common/networking # i2pd, tor, yggdrasil, zt-one
