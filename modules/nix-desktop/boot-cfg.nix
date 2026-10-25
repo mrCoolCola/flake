@@ -13,25 +13,6 @@ in {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot"; # ← use the same mount point here.
       };
-      # grub = {
-      #   efiSupport = true;
-      #   device = "nodev";
-      #   gfxmodeEfi = "1920x1080";
-      #   gfxmodeBios = "1920x1080";
-      #   gfxpayloadEfi = "1920x1080";
-      #   gfxpayloadBios = "1920x1080";
-      #   memtest86.enable = true;
-      #   useOSProber = false;
-      #   theme = oldbios-grub-theme + "/OldBIOS";
-      #   extraEntries = ''
-      #     menuentry "Windows 7" --class windows --class os {
-      #       insmod part_msdos
-      #       insmod fat
-      #       search --set=root --fs-uuid CF4E-60B8
-      #       chainloader /EFI/BOOT/BOOTX64.EFI
-      #     }
-      #   '';
-      # };
     };
     loader.systemd-boot.enable = true;
 
