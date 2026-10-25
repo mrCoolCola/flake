@@ -3,7 +3,7 @@
     enable = true;
     nssmdns4 = true;
     settings.publish = {
-      "disable-publishing" = false;
+      disable-publishing = false;
       publish-addresses = true;
       domain = true;
       hinfo = true;
