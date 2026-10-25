@@ -2,12 +2,12 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      "disable-publishing" = false;
+      publish-addresses = true;
       domain = true;
       hinfo = true;
-      userServices = true;
+      disable-user-service-publishing = false;
       workstation = true;
     };
   };
