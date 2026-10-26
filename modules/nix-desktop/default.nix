@@ -95,7 +95,6 @@
     kdePackages.plasma-integration
     libusb-compat-0_1 
     xfce4-taskmanager
-    pince
     blobdrop
     udiskie
     sshfs

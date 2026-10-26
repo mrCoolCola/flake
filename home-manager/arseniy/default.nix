@@ -41,7 +41,7 @@ in
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;
-    packages = [pkgs.yandex-disk pkgs.teamspeak6-client pkgs.dex pkgs.feh ];
+    packages = [pkgs.yandex-disk pkgs.dex pkgs.feh ];
   };
 
   xdg = {
@@ -100,7 +100,6 @@ in
     ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/conky.conf";
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/remote.conf";
-    ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/dotfiles/fastfetch";
     ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/qimgv.conf";
     ".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/dotfiles/halloy";
 

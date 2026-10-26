@@ -27,12 +27,12 @@ in {
       ];
     };
 
-    initrd = {
-      compressor = "zstd";
-      compressorArgs = [ "-5" ];
-      systemd.enable = true;
-      verbose = true;
-    };
+    # initrd = {
+    #   compressor = "zstd";
+    #   compressorArgs = [ "-5" ];
+    #   systemd.enable = true;
+    #   verbose = true;
+    # };
 
     consoleLogLevel = 4; # standart
 
