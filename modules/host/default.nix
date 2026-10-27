@@ -3,6 +3,7 @@
   imports = [
     ./hardware.nix
     ./sops.nix
+    ./backup.nix
 
     ./services/jellyfin.nix
     ./services/qbittorrent.nix
