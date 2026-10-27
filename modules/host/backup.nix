@@ -5,12 +5,8 @@
       config = {
         type = "drive";
         scope = "drive";
-        # Вставьте сюда ваш Client ID из Google Cloud Console
         client_id = "105277163287930693253.apps.googleusercontent.com";
-        # Опционально: можно также указать client_secret
-        # client_secret = "ВАШ_CLIENT_SECRET";
       };
-      # Укажите путь к файлу с JSON-токеном, полученным на шаге 2
       secrets.token = "/root/rclone-gdrive-token";
     };
   };
@@ -35,6 +31,9 @@
       environment.BORG_RSH = "ssh -i /root/borgbackup/ssh_key";
       compression = "auto,lzma";
       startAt = "weekly";
+      prune.keep = {
+        last = 1;
+      };
     };
   };
 }
