@@ -10,7 +10,7 @@
       "/mnt/ext_hdd/photos"
       "/mnt/ext_hdd/music"
     ];
-    repo = "test";
+    repo = "/mnt/ext_hdd/repo";
     encryption = {
       mode = "repokey-blake2";
       passCommand = "cat /root/borgbackup/passphrase";
