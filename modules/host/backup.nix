@@ -1,5 +1,10 @@
 {...}:{
-  services.borgbackup.repos.test.path = "/mnt/ext_hdd/repo";
+  services.borgbackup.repos.test ={
+    path = "/mnt/ext_hdd/repo";
+    authorizedKeys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQT73WSTXfoRPYRbgWCpLgSFKfa3C/ktWHGsCW3RnPD Borg Backup"
+    ];
+  };
   services.borgbackup.jobs."borgbase" = {
     paths = [
       "/mnt/ext_hdd/photos"
