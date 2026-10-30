@@ -1,7 +1,7 @@
-{...}:{
+{lib, ...}:{
   services.tor = {
     enable = true;
-    client.enable = false;
+    client.enable = lib.mkForce false;
     settings = {
       SOCKSPort = [
         { addr = "127.0.0.1"; port = 9050; }
