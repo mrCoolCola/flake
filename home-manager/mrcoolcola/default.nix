@@ -45,7 +45,6 @@ in
     file = {
       ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/mrcoolcola/dotfiles/alacritty";
       # ".config/DeltaChat/accounts/112912d2-840e-4347-9b9c-66bc5a30528e/stickers/".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/common/stickers";
-      ".config/fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/dotfiles/fastfetch";
       ".config/syncthingtray.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/mrcoolcola/dotfiles/syncthingtray.ini";
       #".config/halloy".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/common/dotfiles/halloy";
       #".config/halloy/password".source = config.sops.secrets.irc_passwd.path;

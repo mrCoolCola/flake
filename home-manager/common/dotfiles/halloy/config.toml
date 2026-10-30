@@ -11,7 +11,7 @@ server = "324:71e:281a:9ed3::41"
 use_tls = false # default value
 port = 6667 # default value when use_tls = true
 nickname = "mrCoolCola"
-nick_password_file = "~/.config/halloy/password"
+# nick_password_file = "~/.config/halloy/password"
 channels = ["#ru", "#en", "#torrent", "#i2pd_ru", "#games", "#minecraft", "#shitposter", "#polit", "#madprogrammers", "#linux"]
 
 [servers.libera]
@@ -20,7 +20,7 @@ use_tls = true
 port = 6697
 channels = ["#indieweb", "#linux", "#voidlinux", "#freebsd", "#archlinux", "#paru", "#protoweb"]
 nickname = "MRcoolCola"
-nick_password_file = "~/.config/halloy/password"
+# nick_password_file = "~/.config/halloy/password"
 
 [servers.ionic1k]
 server = "irc.ionic1k.net"
@@ -28,3 +28,10 @@ use_tls = false
 port = 6667
 nickname = "mrCoolCola"
 channels = ["#general", "#tech", "#unix", "#networking", "#radio", "#pol", "#bridge"]
+
+[servers.test]
+server = "192.168.0.25"
+use_tls = false
+port = 6667
+nickname = "mrCoolCola"
+channels = ["#ru", "#en", "#torrent", "#i2pd_ru", "#games", "#minecraft", "#shitposter", "#polit", "#madprogrammers", "#linux"]

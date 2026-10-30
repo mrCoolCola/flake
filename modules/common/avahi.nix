@@ -5,10 +5,10 @@
     settings.publish = {
       disable-publishing = false;
       publish-addresses = true;
-      domain = true;
-      hinfo = true;
+      # domain = true;
+      # hinfo = true;
       disable-user-service-publishing = false;
-      workstation = true;
+      # workstation = true;
     };
   };
 }
