@@ -15,6 +15,7 @@
     ./services/bobert.nix
     ./services/radicale.nix
     ./services/irc.nix
+    ./services/tor.nix # ports override
 
     ./services/docker/runtime.nix
     ./services/docker/teamspeak.nix
