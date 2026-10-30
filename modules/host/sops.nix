@@ -89,6 +89,12 @@
         group = "radicale";
         mode = "0444";
       };
+      "isonet" = {
+        sopsFile = ../../secrets/host/isonet.yaml;
+        owner = "root";
+        group = "nogroup";
+        mode = "0400";
+      };
     };
   };
 }

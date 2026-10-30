@@ -22,6 +22,7 @@
     # ./services/docker/metube.nix
 
     ../common/networking # i2pd, tor, yggdrasil, zt-one
+    ./isonet.nix # access point
   ];
   boot = {
     # Use the GRUB 2 boot loader.
