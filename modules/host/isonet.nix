@@ -14,8 +14,12 @@ in {
   # isolate ap from other interfaces
   systemd.services.create_ap = {
     postStart = ''
-      ${pkgs.iptables}/bin/iptables -I FORWARD -i ${wifi} ! -o ${lan} ! -o ${wifi} -j DROP
-      ${pkgs.iptables}/bin/ip6tables -I FORWARD -i ${wifi} ! -o ${lan} ! -o ${wifi} -j DROP
+      ${pkgs.iptables}/bin/iptables -N CREATE_AP_FWD 2>/dev/null || true
+      ${pkgs.iptables}/bin/iptables -F CREATE_AP_FWD
+      ${pkgs.iptables}/bin/iptables -A CREATE_AP_FWD -o ${lan} -j ACCEPT
+      ${pkgs.iptables}/bin/iptables -A CREATE_AP_FWD -o ${wifi} -j ACCEPT
+      ${pkgs.iptables}/bin/iptables -A CREATE_AP_FWD -j DROP
+      ${pkgs.iptables}/bin/iptables -I FORWARD -i ${wifi} -j CREATE_AP_FWD
     '';
     after = [ "network.target" ];
   };
