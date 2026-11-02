@@ -35,9 +35,10 @@
       padding-left = "0";
       padding-right = "1";
       module-margin = "1";
-      separator = "|";
+      separator = "";
       separator-foreground = "${colors.disabled}";
-      font-0 = "monospace;2";
+      # vertical offset 2
+      font-0 = "Monofur Nerd Font;2";
       modules-left = "xworkspaces systray";
       modules-right = "xwindow xkeyboard date";
       cursor-click = "pointer";
