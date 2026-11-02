@@ -57,6 +57,7 @@ in
                 "terminal.integrated.fontSize": 16,
                 "terminal.integrated.lineHeight": 0.8,
                 "terminal.integrated.fontFamily": "'3270 Nerd Font', Regular",
+                "terminal.integrated.enableImages": true,
                 "nix.enableLanguageServer": true,
                 "nix.serverPath": "nil"
             }
