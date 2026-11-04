@@ -9,6 +9,7 @@
     file:///home/arseniy/Documents/misc misc
     file:///home/arseniy/nix_flake nix_flake
 
-    sftp://host/ Host
+    sftp://host/ SSH@Host
+    smb://192.168.0.25 SMB@Host
   '';
 }
