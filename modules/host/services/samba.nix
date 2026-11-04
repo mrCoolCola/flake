@@ -10,6 +10,7 @@ in {
         "server string" = "smb-host";
         "netbios name" = "smb-host";
         "security" = "user";
+        "map to guest" = "Bad User";
         "server min protocol" = "NT1";
         "lanman auth" = "yes";
         "ntlm auth" = "yes";
