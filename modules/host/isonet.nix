@@ -12,11 +12,6 @@ in {
     };
   };
   services.tor.client = {
-    transparentProxy = {
-      enable = true;
-      addr = "192.168.1.2";
-      port = 9055;
-    };
     socksListenAddress = {
       addr = "192.168.1.2";
       port = 9050;
