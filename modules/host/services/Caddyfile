@@ -35,10 +35,9 @@ http:// {
       header_up X-Forwarded-Prefix "/qbittorrent" # Sets the correct header for the login cookies
     }
   }
-  handle_path /metube/* { # Actually configures the used subfolder (also internally strips the path prefix)
-    reverse_proxy http://127.0.0.1:8081 { # Enables the reverse proxy for the configured program:port
-      header_up X-Forwarded-Prefix "/metube" # Sets the correct header for the login cookies
-    }
+  route /metube/* {
+    uri strip_prefix /metube
+    reverse_proxy 127.0.0.1:8081
   }
   handle_path /freshrss/* { # Actually configures the used subfolder (also internally strips the path prefix)
     reverse_proxy http://127.0.0.1:8585 { # Enables the reverse proxy for the configured program:port
