@@ -11,8 +11,8 @@ in {
       PASSPHRASE = builtins.readFile config.sops.secrets.isonet.path;
     };
   };
-  services.tor.settings = {
-    SOCKSPort = "192.168.1.2:3128";
-    SocksPolicy = "accept 192.168.1.0/24";
+  services.tor.client.socksListenAddress = {
+    addr = "192.168.1.2";
+    port = 9050;
   };
 }

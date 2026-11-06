@@ -15,8 +15,7 @@
         "server min protocol" = "NT1";
         "lanman auth" = "yes";
         "ntlm auth" = "yes";
-        "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
-        "hosts deny" = "0.0.0.0/0";
+        "encrypt passwords" = "yes";
         "acl allow execute always" = "True";
       };
       "Documents" = {
