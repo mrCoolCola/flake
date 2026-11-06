@@ -248,8 +248,6 @@
       libraries = with pkgs; [
         hidapi
         fuse
-        fuse2
-        fuse3
         nspr
         libxcomposite
         libxtst
