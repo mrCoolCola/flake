@@ -1,4 +1,4 @@
-{config, pkgs, ...}:let 
+{config, ...}:let 
   wifi = "wlp5s0";
   lan = "enp0s18f0u2c2";
 in {
@@ -11,4 +11,5 @@ in {
       PASSPHRASE = builtins.readFile config.sops.secrets.isonet.path;
     };
   };
+  services.tor.settings.HTTPTunnelPort = "192.168.1.2:3128";
 }
