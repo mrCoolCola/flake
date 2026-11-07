@@ -102,7 +102,7 @@
     };
     # костыль, чтоб caddy мог взять hash 
     templates."caddy.env".content = ''
-      METUBE_HASH=${config.sops.secrets.metube_hash}
+      METUBE_HASH=${builtins.readFile config.sops.secrets.metube_hash.path}
     '';
   };
 }
