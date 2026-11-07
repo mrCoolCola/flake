@@ -1,4 +1,4 @@
-{config, ...}:let 
+{config, lib, ...}:let 
   wifi = "wlp5s0";
   lan = "enp0s18f0u2c2";
 in {
@@ -12,12 +12,13 @@ in {
     };
   };
   services.tor = {
-    # client.socksListenAddress = {
-      # addr = "192.168.1.2";
-      # port = 9050;
-    # };
+    client = {
+      enable = true;
+      # чтоб падлюка не делала 2 сокспорта на loopback`е
+      socksListenAddress = lib.mkForce null;
+    };
     settings.SocksPort = [ 
-      "127.0.0.1:9050"  # loopback 
+      "127.0.0.1:9050" # loopback
       "192.168.1.2:9050" # isonet
       "172.17.0.1:9050" # docker network
     ];
