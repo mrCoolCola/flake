@@ -16,10 +16,7 @@
     ./services/radicale.nix
     ./services/irc.nix
 
-    ./services/docker/runtime.nix
-    ./services/docker/teamspeak.nix
-    ./services/docker/dispatcharr.nix
-    # ./services/docker/metube.nix
+    ./services/docker/
 
     ../common/networking # i2pd, tor, yggdrasil, zt-one
     ./isonet.nix # access point
