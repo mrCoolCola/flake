@@ -17,6 +17,9 @@ in {
         "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
         "hosts deny" = "0.0.0.0/0";
         "acl allow execute always" = "True";
+        "unix charset" = "UTF-8";
+        "display charset" = "UTF-8";
+        "dos charset" = "CP866";
       };
       "Syncthing" = {
         "path" = "/mnt/ext_hdd/syncthing";
