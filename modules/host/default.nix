@@ -16,7 +16,7 @@
     ./services/radicale.nix
     ./services/irc.nix
 
-    ./services/docker/
+    ./services/docker
 
     ../common/networking # i2pd, tor, yggdrasil, zt-one
     ./isonet.nix # access point
