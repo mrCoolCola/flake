@@ -2,7 +2,7 @@
 
 { pkgs, lib, ... }: let
   ytdlOptions = {
-    proxy = "socks5://host.docker.internal:9050"; # было лень настраивать tor, так что network-mode host
+    proxy = "socks5://172.17.0.1:9050"; # было лень настраивать tor, так что network-mode host
     mark_watched = true;
     outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";
@@ -11,8 +11,8 @@
     embed_thumbnail = true;
     embed_metadata = true;
     embed_subs = true;
-    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
     embed_chapters = true;
+    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
     format = "bv*[height=1080]+ba/b";
     sponsorblock_mark = [ "selfpromo" "sponsor" ];
   };
