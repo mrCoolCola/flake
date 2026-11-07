@@ -37,10 +37,10 @@ http:// {
   }
   route /metube/* {
     uri strip_prefix /metube
-    reverse_proxy http://127.0.0.1:8081
     basic_auth {
       metube {env.METUBE_HASH}
     }
+    reverse_proxy http://127.0.0.1:8081
   }
   handle_path /freshrss/* { # Actually configures the used subfolder (also internally strips the path prefix)
     reverse_proxy http://127.0.0.1:8585 { # Enables the reverse proxy for the configured program:port
