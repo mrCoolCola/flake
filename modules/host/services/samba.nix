@@ -14,10 +14,11 @@ in {
     settings = {
       global = {
         "workgroup" = "WORKGROUP";
-        "server string" = "smb-host";
+        "server string" = "Шары на хосте";
         "netbios name" = "smb-host";
         "security" = "user";
         "map to guest" = "Bad User";
+        # aaall shit to login from winxp and others
         "server min protocol" = "NT1";
         "lanman auth" = "yes";
         "ntlm auth" = "yes";
@@ -25,9 +26,11 @@ in {
         "client lanman auth" = "yes";
         "client ntlmv2 auth" = "yes";
         "server signing" = "auto";
-        "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
+        # /16 includes 1.0/24 and 0.0/24
+        "hosts allow" = "192.168.0.0/16 localhost";
         "hosts deny" = "0.0.0.0/0";
         "acl allow execute always" = "True";
+        # encodings for idk
         "unix charset" = "UTF-8";
         "display charset" = "UTF-8";
         "dos charset" = "CP866";
