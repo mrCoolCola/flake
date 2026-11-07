@@ -1,5 +1,5 @@
 {config, ...}:let 
-  smb_username = "root";
+  smb_username = "samba";
 in {
   services.samba = {
     enable = true;
@@ -27,8 +27,8 @@ in {
         "create mask" = "0644";
         "directory mask" = "0755";
         "valid users" = smb_username;
-        "force user" = smb_username;
-        "force group" = smb_username;
+        "force user" = "root";
+        "force group" = "root";
       };
       "Movies" = {
         "path" = "/mnt/ext_hdd/movies";
