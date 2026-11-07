@@ -20,6 +20,7 @@ in {
       };
       "Syncthing" = {
         "path" = "/mnt/ext_hdd/syncthing";
+        "comment" = "Папки из Syncthing";
         "browseable" = "yes";
         "read only" = "no";
         "guest ok" = "no";
@@ -30,24 +31,35 @@ in {
       };
       "Movies" = {
         "path" = "/mnt/ext_hdd/movies";
+        "comment" = "Фильмы";
         "browseable" = "yes";
         "read only" = "yes";
         "guest ok" = "yes";
       };
       "Shows" = {
         "path" = "/mnt/ext_hdd/series";
+        "comment" = "Сериалы";
         "browseable" = "yes";
         "read only" = "yes";
         "guest ok" = "yes";
       };
       "Music" = {
         "path" = "/mnt/ext_hdd/music";
+        "comment" = "Куча музыки";
         "browseable" = "yes";
         "read only" = "yes";
         "guest ok" = "yes";
       };
       "MeTube" = {
         "path" = "/mnt/ext_hdd/metube";
+        "comment" = "Скачанные yt-dlp видики";
+        "browseable" = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
+      };
+      "Software" = {
+        "path" = "/srv/files/software";
+        "comment" = "Репозиторий пиратского софта";
         "browseable" = "yes";
         "read only" = "yes";
         "guest ok" = "yes";
