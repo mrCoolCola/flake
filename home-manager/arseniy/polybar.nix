@@ -13,8 +13,8 @@
 # ==========================================================
 {lib, ...}:let
   colors = {
-    background     = "#282A2E";
-    background-alt = "#373B41";
+    background     = "#00282A2E";
+    background-alt = "#77373B41";
     foreground     = "#C5C8C6";
     primary        = "#1E90FF";
     secondary      = "#8ABEB7";
@@ -25,12 +25,12 @@
     colors = colors;
     "bar/example" = {
       width = "100%";
-      height = "24pt";
-      radius = "6";
+      height = "22pt";
+      radius = "0";
       background = "${colors.background}";
       foreground = "${colors.foreground}";
       line-size = "3pt";
-      border-size = "4pt";
+      border-size = "0pt";
       border-color = "#00000000";
       padding-left = "0";
       padding-right = "1";
@@ -48,6 +48,8 @@
     "module/systray" = {
       type = "internal/tray";
       format-margin = "8pt";
+      tray-background = "#282A2E";
+      tray-foreground = "${colors.foreground}";
       tray-spacing = "16pt";
     };
     "module/xworkspaces" = {
@@ -73,7 +75,7 @@
       type = "internal/xkeyboard";
       blacklist-0 = "num lock";
       label-layout = "%layout%";
-      label-layout-foreground = "${colors.primary}";
+      label-layout-foreground = "${colors.foreground}";
       label-indicator-padding = "2";
       label-indicator-margin = "1";
       label-indicator-foreground = "${colors.background}";
@@ -85,11 +87,11 @@
       date = "%H:%M";
       date-alt = "%Y-%m-%d (%a) %H:%M:%S";
       label = "%date%";
-      label-foreground = "${colors.primary}";
+      label-foreground = "${colors.foreground}";
     };
     "settings" = {
       screenchange-reload = "true";
-      pseudo-transparency = "true";
+      pseudo-transparency = "false";
     };
   };
 in {
