@@ -26,6 +26,7 @@ in {
         "guest ok" = "no";
         "create mask" = "0644";
         "directory mask" = "0755";
+        "valid users" = smb_username;
         "force user" = smb_username;
         "force group" = smb_username;
       };
