@@ -1,4 +1,5 @@
-{config, ...}:let 
+{ config, ... }:
+let 
   smb_username = "samba";
 in {
   services.samba = {
@@ -14,6 +15,10 @@ in {
         "server min protocol" = "NT1";
         "lanman auth" = "yes";
         "ntlm auth" = "yes";
+        "client min protocol" = "NT1";
+        "client lanman auth" = "yes";
+        "client ntlmv2 auth" = "yes";
+        "server signing" = "auto";
         "hosts allow" = "192.168.0.0/16 192.168.1.0/24 127.0.0.1 192.168.122.0/24 localhost ::1";
         "hosts deny" = "0.0.0.0/0";
         "acl allow execute always" = "True";
@@ -79,9 +84,7 @@ in {
   services.avahi = {
     publish.enable = true;
     publish.userServices = true;
-    # ^^ Needed to allow samba to automatically register mDNS records (without the need for an `extraServiceFile`
     nssmdns4 = true;
-    # ^^ Not one hundred percent sure if this is needed- if it aint broke, don't fix it
     enable = true;
     openFirewall = true;
   };
