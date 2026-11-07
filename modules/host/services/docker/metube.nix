@@ -2,7 +2,7 @@
 
 { pkgs, lib, ... }: let
   ytdlOptions = {
-    proxy = "socks5://172.17.0.1:9050"; # было лень настраивать tor, так что network-mode host
+    proxy = "socks5://172.17.0.1:9050";
     mark_watched = true;
     outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";

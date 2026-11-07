@@ -46,6 +46,12 @@ in {
         "read only" = "yes";
         "guest ok" = "yes";
       };
+      "MeTube" = {
+        "path" = "/mnt/ext_hdd/metube";
+        "browseable" = "yes";
+        "read only" = "yes";
+        "guest ok" = "yes";
+      };
     };
   };
 
