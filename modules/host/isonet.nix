@@ -12,13 +12,8 @@ in {
     };
   };
   services.tor = {
-    client = {
-      enable = true;
-      # чтоб падлюка не делала 2 сокспорта на loopback`е
-      socksListenAddress = lib.mkForce null;
-    };
+    client.enable = true; # слушает loopback
     settings.SocksPort = [ 
-      "127.0.0.1:9050" # loopback
       "192.168.1.2:9050" # isonet
       "172.17.0.1:9050" # docker network
     ];
