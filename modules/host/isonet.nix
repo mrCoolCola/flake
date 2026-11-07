@@ -12,10 +12,14 @@ in {
     };
   };
   services.tor = {
-    client.socksListenAddress = {
-      addr = "192.168.1.2";
-      port = 9050;
-    };
-    settings.SocksPort = [ "127.0.0.1:9050" ];
+    # client.socksListenAddress = {
+      # addr = "192.168.1.2";
+      # port = 9050;
+    # };
+    settings.SocksPort = [ 
+      "127.0.0.1:9050"  # loopback 
+      "192.168.1.2:9050" # isonet
+      "172.17.0.1:9050" # docker network
+    ];
   };
 }

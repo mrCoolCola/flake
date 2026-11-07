@@ -2,7 +2,7 @@
 
 { pkgs, lib, ... }: let
   ytdlOptions = {
-    proxy = "socks5://127.0.0.1:9050"; # было лень настраивать tor, так что network-mode host
+    proxy = "socks5://host.docker.internal:9050"; # было лень настраивать tor, так что network-mode host
     mark_watched = true;
     outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";
@@ -22,7 +22,6 @@ in {
   virtualisation.oci-containers.containers."metube" = {
     image = "ghcr.io/alexta69/metube";
     environment = {
-      "HOST" = "127.0.0.1";
       "PGID" = "1000";
       "PUID" = "1000";
       "YTDL_OPTIONS_FILE" = "/config/ytdl-options.json";
@@ -32,9 +31,13 @@ in {
       "${ytdlOptionsFile}:/config/ytdl-options.json:ro"
       "metube_metube_state:/state:rw"
     ];
+    ports = [
+      "8081:8081/tcp"
+    ];
     log-driver = "journald";
     extraOptions = [
-      "--network=host"
+      "--network-alias=metube"
+      "--network=metube_default"
     ];
   };
   systemd.services."docker-metube" = {
@@ -45,9 +48,11 @@ in {
       RestartSteps = lib.mkOverride 90 9;
     };
     after = [
+      "docker-network-metube_default.service"
       "docker-volume-metube_metube_state.service"
     ];
     requires = [
+      "docker-network-metube_default.service"
       "docker-volume-metube_metube_state.service"
     ];
     partOf = [
@@ -56,6 +61,21 @@ in {
     wantedBy = [
       "docker-compose-metube-root.target"
     ];
+  };
+
+  # Networks
+  systemd.services."docker-network-metube_default" = {
+    path = [ pkgs.docker ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStop = "docker network rm -f metube_default";
+    };
+    script = ''
+      docker network inspect metube_default || docker network create metube_default
+    '';
+    partOf = [ "docker-compose-metube-root.target" ];
+    wantedBy = [ "docker-compose-metube-root.target" ];
   };
 
   # Volumes
