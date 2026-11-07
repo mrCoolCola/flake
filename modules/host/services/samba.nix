@@ -1,7 +1,13 @@
 { config, ... }:
 let 
-  smb_username = "samba";
+  smb_username = "hostsmb";
 in {
+  # 1. Declare the underlying Linux user
+  users.users.${smb_username} = {
+    isSystemUser = true;
+    group = "users";
+    shell = "/run/current-system/sw/bin/nologin"; 
+  };
   services.samba = {
     enable = true;
     openFirewall = true;
