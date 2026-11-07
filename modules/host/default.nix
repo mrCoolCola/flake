@@ -20,6 +20,7 @@
     ./services/docker
 
     ../common/networking # i2pd, tor, yggdrasil, zt-one
+    ../common/avahi.nix
     ./isonet.nix # access point
   ];
   boot = {

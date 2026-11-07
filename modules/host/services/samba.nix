@@ -89,14 +89,6 @@ in {
     enable = true;
     openFirewall = true;
   };
-
-  services.avahi = {
-    publish.enable = true;
-    publish.userServices = true;
-    nssmdns4 = true;
-    enable = true;
-    openFirewall = true;
-  };
   system.activationScripts = {
     print-smbpasswd= {
       text = builtins.trace "setting smbpasswd from nix-sops..." "";
