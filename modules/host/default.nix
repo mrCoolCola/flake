@@ -15,6 +15,7 @@
     ./services/bobert.nix
     ./services/radicale.nix
     ./services/irc.nix
+    ./services/tor.nix
 
     ./services/docker
 

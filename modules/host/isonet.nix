@@ -1,4 +1,4 @@
-{config, lib, ...}:let 
+{config, ...}:let 
   wifi = "wlp5s0";
   lan = "enp0s18f0u2c2";
 in {
@@ -10,12 +10,5 @@ in {
       SSID = "AcorpNET";
       PASSPHRASE = builtins.readFile config.sops.secrets.isonet.path;
     };
-  };
-  services.tor = {
-    client.enable = true; # слушает loopback
-    settings.SocksPort = [ 
-      "192.168.1.2:9050" # isonet
-      "172.17.0.1:9050" # docker network
-    ];
   };
 }

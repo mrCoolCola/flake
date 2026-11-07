@@ -1,4 +1,4 @@
-{...}: {
+{config, ...}: {
   sops = {
     defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
     # Don't mix sshKeyPaths and keyFile
@@ -35,6 +35,10 @@
         owner = "root";
         group = "root";
         mode = "0644";
+      };
+      "metube_hash" ={
+        sopsFile = ../../secrets/host/website/metube_hash.yaml;
+        owner = config.services.caddy.user;
       };
       "smbpasswd" = {
         sopsFile = ../../secrets/host/smbpasswd.yaml;
@@ -96,5 +100,9 @@
         mode = "0400";
       };
     };
+    # костыль, чтоб caddy мог взять hash 
+    templates."caddy.env".content = ''
+      METUBE_HASH=${config.sops.secrets.metube_hash}
+    '';
   };
 }

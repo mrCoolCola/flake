@@ -12,6 +12,7 @@ in {
   services.caddy = {
     enable = true;
     package = pkgs.caddy;
+      environmentFile = config.sops.templates."caddy.env".path; # чтоб metube_hash был в окружении
     configFile = pkgs.writeText "Caddyfile" (builtins.readFile ./Caddyfile);
   };
   systemd.tmpfiles.rules = [
