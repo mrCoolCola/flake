@@ -29,6 +29,9 @@
         add_metadata = true;
         add_chapters = true;
       }
+      { key = "Exec";
+        exec_cmd = "rm -f %(thumbnail_filename)s";
+      }
     ];
   };
   ytdlOptionsFile = (pkgs.formats.json {}).generate "ytdl-options.json" ytdlOptions;
