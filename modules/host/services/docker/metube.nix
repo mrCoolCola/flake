@@ -6,12 +6,16 @@
     mark_watched = true;
     outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";
-    add_metadata = true;
     convert_thumbnails = "jpg";
+    add_metadata = true;
     embed_thumbnail = true;
     embed_metadata = true;
     embed_subs = true;
     embed_chapters = true;
+    parse_metadata = [
+      # embed youtube description
+      "description:(?s)(?P<meta_description>.+)"
+    ];
     subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
     format = "bv*[height=1080]+ba/b";
     sponsorblock_mark = [ "selfpromo" "sponsor" ];
