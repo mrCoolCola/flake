@@ -20,6 +20,12 @@
     subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
     format = "bv*[height=1080]+ba/b";
     sponsorblock_mark = [ "selfpromo" "sponsor" ];
+    postprocessors = [
+      {
+        key = "FFMpegVideoConvertor";
+        preferedformat = "mkv";
+      }
+    ];
   };
   ytdlOptionsFile = (pkgs.formats.json {}).generate "ytdl-options.json" ytdlOptions;
 in {
