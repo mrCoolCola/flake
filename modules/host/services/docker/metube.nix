@@ -14,10 +14,8 @@
     format = "bv*[height=1080]+ba/b";
     postprocessors = [
       { key = "FFmpegEmbedSubtitle"; }
-      {
-        key = "EmbedThumbnail";
-        already_have_thumbnail = true;
-      }
+      { key = "FFmpegThumbnailsConvertor"; format = "jpg"; }
+      { key = "EmbedThumbnail"; already_have_thumbnail = true; }
       { key = "SponsorBlock";
         api = "https://sponsor.ajay.app/";
         categories = [ "selfpromo" "sponsor" ];
