@@ -2,23 +2,29 @@
 
 { pkgs, lib, ... }: let
   ytdlOptions = {
-    proxy = "socks5://172.17.0.1:9050";
-    mark_watched = true;
-    outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
-    merge_output_format = "mkv";
-    convert_thumbnails = "jpg";
-    add_metadata = true;
-    embed_thumbnail = true;
-    embed_metadata = true;
-    embed_subs = true;
-    embed_chapters = true;
-    parse_metadata = [
-      # embed youtube description
-      "description:(?s)(?P<meta_description>.+)"
-    ];
-    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
-    format = "bv*[height=1080]+ba/b";
-    sponsorblock_mark = [ "selfpromo" "sponsor" ];
+    "standardad" = {
+      proxy = "socks5://172.17.0.1:9050";
+      mark_watched = true;
+      outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
+      merge_output_format = "mkv";
+      convert_thumbnails = "jpg";
+      add_metadata = true;
+      embed_chapters = true;
+      parse_metadata = [
+        "description:(?s)(?P<meta_description>.+)"
+      ];
+      subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
+      format = "bv*[height=1080]+ba/b";
+      sponsorblock_mark = [ "selfpromo" "sponsor" ];
+      writesubtitles = true;
+      writeautomaticsub = true;
+      writethumbnail = true;
+      postprocessors = [
+        { key = "FFmpegEmbedSubtitle"; }
+        { key = "EmbedThumbnail"; }
+        { key = "FFmpegMetadata"; }
+      ];
+    };
   };
   ytdlOptionsFile = (pkgs.formats.json {}).generate "ytdl-options.json" ytdlOptions;
 in {
