@@ -5,7 +5,8 @@
     proxy = "socks5://172.17.0.1:9050";
     mark_watched = true;
     outtmpl = "%(uploader)s - %(title)s.%(ext)s";
-    # merge_output_format = "mkv";
+    merge_output_format = "mkv";
+    final_ext = "mkv";
     convert_thumbnails = "jpg";
     add_metadata = true;
     embed_thumbnail = true;
