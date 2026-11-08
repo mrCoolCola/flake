@@ -15,6 +15,7 @@ in
     ./nemo.nix
     ./theming.nix
     ./polybar.nix
+    ./cdrom_eject.nix
     inputs.sops-nix.homeManagerModules.sops
   ];
 
@@ -97,7 +98,7 @@ in
     ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/dotfiles/wireplumber";
     ".config/rofi".source = "${flake_path}/home-manager/arseniy/dotfiles/rofi";
     ".config/i3".source = "${flake_path}/home-manager/arseniy/dotfiles/i3";
-    ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
+    # ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/conky.conf";
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/remote.conf";
     ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/qimgv.conf";

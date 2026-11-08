@@ -1,5 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Eject DVD-rom
-Exec=eject -T /dev/sr0
-Keywords=dvd;cd;eject
