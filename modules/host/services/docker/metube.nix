@@ -7,26 +7,35 @@
     outtmpl = "%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";
     final_ext = "mkv";
+    format = "bv*[height=1080]+ba/b";
+    writesubtitles = true;
+    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
+    writethumbnail = true;
     convert_thumbnails = "jpg";
     add_metadata = true;
-    embed_thumbnail = true;
-    embed_metadata = true;
-    embed_subs = true;
-    embed_chapters = true;
-    parse_metadata = [
-      # embed youtube description
-      "description:(?s)(?P<meta_description>.+)"
-    ];
-    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
-    format = "bv*[height=1080]+ba/b";
-    sponsorblock_mark = [ "selfpromo" "sponsor" ];
+    sponsorblock_mark = [ "selfpromo" "sponsor" "intro" "outro" "poi_highlight" ];
     postprocessors = [
+      {
+        key = "FFmpegEmbedSubtitle";
+      }
       {
         key = "EmbedThumbnail";
       }
       {
-        key = "FFmpegVideoRemuxer"; 
-        preferedformat = "mkv"; 
+        key = "SponsorBlock";
+        api = "https://sponsor.ajay.app/";
+        categories = [ "intro" "outro" "poi_highlight" "selfpromo" "sponsor" ];
+        when = "after_filter";
+      }
+      {
+        key = "ModifyChapters";
+        sponsorblock_chapter_title = "[SponsorBlock]: %(category_names)l";
+        remove_sponsor_segments = [ ]; 
+      }
+      {
+        key = "FFmpegMetadata";
+        add_metadata = true;
+        add_chapters = true;
       }
     ];
   };
