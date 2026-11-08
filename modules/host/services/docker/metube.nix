@@ -4,7 +4,7 @@
   ytdlOptions = {
     proxy = "socks5://172.17.0.1:9050";
     mark_watched = true;
-    outtmpl = "/downloads/%(uploader)s - %(title)s.%(ext)s";
+    outtmpl = "%(uploader)s - %(title)s.%(ext)s";
     merge_output_format = "mkv";
     convert_thumbnails = "jpg";
     add_metadata = true;
