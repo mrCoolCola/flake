@@ -22,8 +22,11 @@
     sponsorblock_mark = [ "selfpromo" "sponsor" ];
     postprocessors = [
       {
-        key = "FFMpegVideoConvertor";
-        preferedformat = "mkv";
+        key = "EmbedThumbnail";
+      }
+      {
+        key = "FFMpegVideoRemuxer"; 
+        preferedformat = "mkv"; 
       }
     ];
   };
