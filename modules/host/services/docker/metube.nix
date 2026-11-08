@@ -30,7 +30,7 @@
         add_chapters = true;
       }
       { key = "Exec";
-        exec_cmd = "rm -f %(thumbnail_filename)s";
+        exec_cmd = "rm -f %(thumbnail_filename)q";
       }
     ];
   };
