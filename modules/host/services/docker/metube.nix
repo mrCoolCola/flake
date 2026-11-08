@@ -25,7 +25,7 @@
         key = "EmbedThumbnail";
       }
       {
-        key = "FFMpegVideoRemuxer"; 
+        key = "FFmpegVideoRemuxer"; 
         preferedformat = "mkv"; 
       }
     ];
