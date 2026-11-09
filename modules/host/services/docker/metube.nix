@@ -9,11 +9,11 @@
     final_ext = "mkv";
     convert_thumbnails = "jpg";
     writethumbnail = true;
-    writesubtitles = true;
-    subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
+    # writesubtitles = true;
+    # subtitleslangs = [ "en" "en-orig" "ru" "ru-orig" ];
     format = "bv*[height=1080]+ba/b";
     postprocessors = [
-      { key = "FFmpegEmbedSubtitle"; }
+      # { key = "FFmpegEmbedSubtitle"; }
       { key = "FFmpegThumbnailsConvertor"; format = "jpg"; }
       { key = "EmbedThumbnail"; already_have_thumbnail = true; }
       { key = "SponsorBlock";
