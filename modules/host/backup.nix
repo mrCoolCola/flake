@@ -1,4 +1,8 @@
-{inputs, ...}:{
+{inputs, pkgs, ...}:let 
+  backup_script = pkgs.writeShellScriptBin "backup_script" ''
+    echo test
+  '';
+in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   users.user.backup = {
     isNormalUser = true;
