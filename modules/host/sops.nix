@@ -99,6 +99,12 @@
         group = "nogroup";
         mode = "0400";
       };
+      "backup_pwd" = {
+        sopsFile = ../../secrets/host/backup_pwd.yaml;
+        owner = "backup";
+        group = "nogroup";
+        mode = "0400";
+      };
     };
     # костыль, чтоб caddy мог взять hash 
     templates."caddy.env".content = ''

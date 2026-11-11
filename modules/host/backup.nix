@@ -1,6 +1,6 @@
-{inputs, pkgs, ...}:let 
+{inputs, pkgs, config, ...}:let 
   backup_script = pkgs.writeShellScriptBin "backup_script" ''
-    echo test
+    7z -mhe=on -p'${builtins.readFile config.sops.secrets.backup_pwd.path}' a backup.7z /mnt/ext_hdd/photos /mnt/ext_hdd/music
   '';
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -10,7 +10,7 @@ in{
     extraGroups = [ "photoprism" "jellyfin" ];
   };
   home-manager.users.backup = { pkgs, ... }: {
-    home.packages = [ pkgs.gnutar ];
+    home.packages = with pkgs; [ p7zip ];
     programs.bash.enable = true;
     home.stateVersion = "26.11"; # do not touch
   };
