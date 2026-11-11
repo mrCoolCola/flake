@@ -1,6 +1,6 @@
 {inputs, pkgs, config, ...}:let 
   backup_script = pkgs.writeShellScriptBin "backup_script" ''
-    7z -mhe=on -p'${builtins.readFile config.sops.secrets.backup_pwd.path}' a backup.7z /mnt/ext_hdd/photos /mnt/ext_hdd/music
+    7z -mhe=on -p'${builtins.readFile config.sops.secrets.backup_pwd.path}' a backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
   '';
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
