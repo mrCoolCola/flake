@@ -1,39 +1,13 @@
-{...}:{
-  programs.rclone = {
-    enable = true;
-    remotes.gdrive = {
-      config = {
-        type = "drive";
-        scope = "drive";
-        client_id = "105277163287930693253.apps.googleusercontent.com";
-      };
-      secrets.token = "/root/rclone-gdrive-token";
-    };
+{inputs, ...}:{
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
+  users.user.backup = {
+    isNormalUser = true;
+    # for read rights on photos and music
+    extraGroups = [ "photoprism" "jellyfin" ];
   };
-
-  services.borgbackup = {
-    repos.test ={
-      path = "/mnt/ext_hdd/repo";
-      authorizedKeys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQT73WSTXfoRPYRbgWCpLgSFKfa3C/ktWHGsCW3RnPD Borg Backup"
-      ];
-    };
-    jobs."media" = {
-      paths = [
-        "/mnt/ext_hdd/photos"
-        "/mnt/ext_hdd/music"
-      ];
-      repo = "/mnt/ext_hdd/repo";
-      encryption = {
-        mode = "repokey-blake2";
-        passCommand = "cat /root/borgbackup/passphrase";
-      };
-      environment.BORG_RSH = "ssh -i /root/borgbackup/ssh_key";
-      compression = "auto,lzma";
-      startAt = "weekly";
-      prune.keep = {
-        last = 1;
-      };
-    };
+  home-manager.users.backup = { pkgs, ... }: {
+    home.packages = [ pkgs.gnutar ];
+    programs.bash.enable = true;
+    home.stateVersion = "26.11"; # do not touch
   };
 }
