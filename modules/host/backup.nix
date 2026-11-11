@@ -4,7 +4,7 @@
   '';
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
-  users.user.backup = {
+  users.users.backup = {
     isNormalUser = true;
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
