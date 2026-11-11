@@ -35,17 +35,17 @@
       efi.canTouchEfiVariables = false;
       timeout = lib.mkForce 0;
     };
-    initrd = {
-      verbose = false;
-      availableKernelModules = [
-        # Actual stuff from nixos-generate-config: 
-        "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci"
-        # Harmless on the real board: nothing binds and they're never loaded.
-        "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
-        # for plymouth
-        "i915"
-      ];
-    };
+    # initrd = {
+    #   verbose = false;
+    #   availableKernelModules = [
+    #     # Actual stuff from nixos-generate-config: 
+    #     "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci"
+    #     # Harmless on the real board: nothing binds and they're never loaded.
+    #     "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
+    #     # for plymouth
+    #     "i915"
+    #   ];
+    # };
     plymouth = {
       enable = true;
       theme = "blahaj";
@@ -53,7 +53,14 @@
     };
 
     consoleLogLevel = 3;
-    kernelModules = [ "kvm-intel" ];
+    kernelModules = [
+      # Actual stuff from nixos-generate-config: 
+      "ehci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" "sr_mod" "sdhci_pci"
+      # Harmless on the real board: nothing binds and they're never loaded.
+      "virtio_pci" "virtio_blk" "virtio_scsi" "virtio_net"
+      # for plymouth
+      "i915"
+    ];
     kernelParams = [
       "video=LVDS-1:d" # disable LVDS-1 (internal display) cuz i dont have one
       "quiet"
