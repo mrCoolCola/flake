@@ -17,7 +17,6 @@ in{
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.backup = { config, pkgs, ... }: {
-      home.packages = with pkgs; [ p7zip rclone ];
       programs.rclone = {
         enable = true;
         remotes.mega = {
@@ -37,7 +36,7 @@ in{
   systemd.services."backup" = {
     script = ''
       set -euo pipefail
-      7z -mhe=on -p"$(cat ${config.sops.secrets."7z_pwd".path})" a /home/backup/mega/backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
+      ${pkgs.p7zip}/bin/7z -mhe=on -p"$(cat ${config.sops.secrets."7z_pwd".path})" a /home/backup/mega/backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
     '';
     serviceConfig = {
       Type = "oneshot";
