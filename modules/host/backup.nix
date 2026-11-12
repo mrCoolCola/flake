@@ -10,8 +10,20 @@ in{
     extraGroups = [ "photoprism" "jellyfin" ];
   };
   home-manager.users.backup = { pkgs, ... }: {
-    home.packages = with pkgs; [ p7zip ];
-    programs.bash.enable = true;
+    home.packages = with pkgs; [ p7zip rclone ];
+    programs.rclone = {
+      enable = true;
+      remotes.mega = {
+        config.type = "mega";
+        config.user = "arseniyshtaub@gmail.com";
+        secrets.pass = config.sops.secrets."backup/mega_pwd".path;
+        mounts.mega = {
+          enable = true;
+          autoMount = true;
+          mountPoint = "/home/backup/mega";
+        };
+      };
+    };
     home.stateVersion = "26.11"; # do not touch
   };
 }
