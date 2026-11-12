@@ -12,13 +12,17 @@ in{
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
   };
+  programs.fuse = {
+    enable = true;
+    userAllowOther = true; # allows users to mount
+  };
   home-manager = {
     backupFileExtension = "back";
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.backup = { config, pkgs, ... }: {
-      home.packages = with pkgs; [ p7zip rclone fuse ];
+      home.packages = with pkgs; [ p7zip rclone ];
       programs.rclone = {
         enable = true;
         remotes.mega = {
