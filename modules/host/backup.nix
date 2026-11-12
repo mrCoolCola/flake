@@ -10,21 +10,27 @@ in{
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
   };
-  home-manager.users.backup = { config, pkgs, ... }: {
-    home.packages = with pkgs; [ p7zip rclone ];
-    programs.rclone = {
-      enable = true;
-      remotes.mega = {
-        config.type = "mega";
-        config.user = "arseniyshtaub@gmail.com";
-        secrets.pass = mega_pwd.path;
-        mounts.mega = {
-          enable = true;
-          autoMount = true;
-          mountPoint = "/home/backup/mega";
+  home-manager = {
+    backupFileExtension = "back";
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs; };
+    users.backup = { config, pkgs, ... }: {
+      home.packages = with pkgs; [ p7zip rclone ];
+      programs.rclone = {
+        enable = true;
+        remotes.mega = {
+          config.type = "mega";
+          config.user = "arseniyshtaub@gmail.com";
+          secrets.pass = mega_pwd.path;
+          mounts.mega = {
+            enable = true;
+            autoMount = true;
+            mountPoint = "/home/backup/mega";
+          };
         };
       };
+      home.stateVersion = "26.11"; # do not touch
     };
-    home.stateVersion = "26.11"; # do not touch
   };
 }
