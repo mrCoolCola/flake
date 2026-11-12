@@ -2,6 +2,7 @@
   backup_script = pkgs.writeShellScriptBin "backup_script" ''
     7z -mhe=on -p'${builtins.readFile config.sops.secrets."7z_pwd".path}' a backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
   '';
+  mega_pwd.path = config.sops.secrets.mega_pwd.path;
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   users.users.backup = {
@@ -9,14 +10,14 @@ in{
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
   };
-  home-manager.users.backup = { pkgs, ... }: {
+  home-manager.users.backup = { config, pkgs, ... }: {
     home.packages = with pkgs; [ p7zip rclone ];
     programs.rclone = {
       enable = true;
       remotes.mega = {
         config.type = "mega";
         config.user = "arseniyshtaub@gmail.com";
-        secrets.pass = config.sops.secrets.mega_pwd.path;
+        secrets.pass = mega_pwd.path;
         mounts.mega = {
           enable = true;
           autoMount = true;
