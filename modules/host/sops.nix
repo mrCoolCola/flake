@@ -99,13 +99,13 @@
         group = "nogroup";
         mode = "0400";
       };
-      "backup/7z_pwd" = {
+      "7z_pwd" = {
         sopsFile = ../../secrets/host/backup/7z_pwd.yaml;
         owner = "backup";
         group = "nogroup";
         mode = "0400";
       };
-      "backup/mega_pwd" = {
+      "mega_pwd" = {
         sopsFile = ../../secrets/host/backup/mega_pwd.yaml;
         owner = "backup";
         group = "nogroup";
