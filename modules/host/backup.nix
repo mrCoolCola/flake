@@ -18,7 +18,7 @@ in{
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.backup = { config, pkgs, ... }: {
-      home.packages = with pkgs; [ p7zip rclone ];
+      home.packages = with pkgs; [ p7zip rclone fuse ];
       programs.rclone = {
         enable = true;
         remotes.mega = {
