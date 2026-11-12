@@ -1,14 +1,9 @@
 {inputs, pkgs, config, ...}:let 
-  backup_script = pkgs.writeShellScriptBin "backup_script" ''
-    7z -mhe=on -p'${builtins.readFile config.sops.secrets."7z_pwd".path}' a backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
-  '';
   mega_pwd.path = config.sops.secrets.mega_pwd.path;
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   users.users.backup = {
     isNormalUser = true;
-    # start dbus session on boot
-    linger = true;
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
   };
@@ -37,6 +32,18 @@ in{
         };
       };
       home.stateVersion = "26.11"; # do not touch
+    };
+  };
+  systemd.services."backup" = {
+    script = ''
+      set -euo pipefail
+      7z -mhe=on -p"$(cat ${config.sops.secrets."7z_pwd".path})" a /home/backup/mega/backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
+    '';
+    serviceConfig = {
+      Type = "oneshot";
+      User = "backup";
+      # Prevents the service from automatically starting on rebuild. See https://discourse.nixos.org/t/how-to-prevent-custom-systemd-service-from-restarting-on-nixos-rebuild-switch/43431
+      RemainAfterExit = true; 
     };
   };
 }
