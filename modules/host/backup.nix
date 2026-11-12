@@ -34,15 +34,24 @@ in{
     };
   };
   systemd.services."backup" = {
+    description = "Custom script for backing up photos and music";
     script = ''
       set -euo pipefail
-      ${pkgs.p7zip}/bin/7z -mhe=on -p"$(cat ${config.sops.secrets."7z_pwd".path})" a /home/backup/mega/backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
+      ${pkgs.p7zip}/bin/7z -bsp1 -mhe=on -p"$(cat ${config.sops.secrets."7z_pwd".path})" a /home/backup/mega/backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
     '';
     serviceConfig = {
       Type = "oneshot";
       User = "backup";
       # Prevents the service from automatically starting on rebuild. See https://discourse.nixos.org/t/how-to-prevent-custom-systemd-service-from-restarting-on-nixos-rebuild-switch/43431
       RemainAfterExit = true; 
+    };
+  };
+  systemd.timers.backup = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      Unit       = "backup.service";
+      OnCalendar = "Mon *-*-* 04:00:00";
+      Persistent = true; 
     };
   };
 }
