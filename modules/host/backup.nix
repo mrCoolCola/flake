@@ -1,6 +1,6 @@
 {inputs, pkgs, config, ...}:let 
   backup_script = pkgs.writeShellScriptBin "backup_script" ''
-    7z -mhe=on -p'${builtins.readFile config.sops.secrets.backup_pwd.path}' a backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
+    7z -mhe=on -p'${builtins.readFile config.sops.secrets."7z_pwd".path}' a backup.7z ${config.services.photoprism.originalsPath} /mnt/ext_hdd/music
   '';
 in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -16,7 +16,7 @@ in{
       remotes.mega = {
         config.type = "mega";
         config.user = "arseniyshtaub@gmail.com";
-        secrets.pass = config.sops.secrets."backup/mega_pwd".path;
+        secrets.pass = config.sops.secrets.mega_pwd.path;
         mounts.mega = {
           enable = true;
           autoMount = true;
