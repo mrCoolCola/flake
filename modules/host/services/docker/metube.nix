@@ -40,8 +40,9 @@ in {
   virtualisation.oci-containers.containers."metube" = {
     image = "ghcr.io/alexta69/metube";
     environment = {
-      "PUID" = "${config.users.users.${config.services.jellyfin.user}.uid}";
-      "PGID" = "${config.users.groups.${config.services.jellyfin.user}.gid}";
+      "PGID" = "1000";
+      "PUID" = "1000";
+      "UMASK" = "777";
       "YTDL_OPTIONS_FILE" = "/config/ytdl-options.json";
     };
     volumes = [
