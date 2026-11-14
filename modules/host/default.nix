@@ -16,6 +16,7 @@
     ./services/radicale.nix
     ./services/irc.nix
     ./services/tor.nix
+    ./services/mariadb.nix
 
     ./services/docker
 
