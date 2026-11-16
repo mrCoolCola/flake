@@ -23,7 +23,7 @@ in{
           config.type = "mega";
           config.user = "arseniyshtaub@gmail.com";
           secrets.pass = mega_pwd.path;
-          mounts.mega = {
+          mounts."/" = { # name is the path in the remote
             enable = true;
             autoMount = true;
             mountPoint = "/home/backup/mega";
