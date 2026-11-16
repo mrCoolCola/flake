@@ -51,7 +51,7 @@ in {
       "metube_metube_state:/state:rw"
     ];
     ports = [
-      "8081:8081/tcp"
+      "127.0.0.1:8081:8081/tcp"
     ];
     log-driver = "journald";
     extraOptions = [
