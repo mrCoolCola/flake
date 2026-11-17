@@ -4,6 +4,8 @@ in{
   imports = [ inputs.home-manager.nixosModules.home-manager ];
   users.users.backup = {
     isNormalUser = true;
+    # autostart systemd user units on system boot
+    linger = true;
     # for read rights on photos and music
     extraGroups = [ "photoprism" "jellyfin" ];
   };
