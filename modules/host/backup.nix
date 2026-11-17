@@ -32,6 +32,10 @@ in{
           };
         };
       };
+      home.sessionVariables = {
+        XDG_RUNTIME_DIR = "/run/user/$(id -u)";
+        DBUS_SESSION_BUS_ADDRESS = "unix:path=$XDG_RUNTIME_DIR/bus";
+      };
       home.stateVersion = "26.11"; # do not touch
     };
   };
