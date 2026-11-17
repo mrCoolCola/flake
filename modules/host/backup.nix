@@ -29,6 +29,10 @@ in{
             enable = true;
             autoMount = true;
             mountPoint = "/home/backup/mega";
+            options = {
+              # it times out before it can cache it
+              vfs-cache-mode = "off";
+            };
           };
         };
       };
