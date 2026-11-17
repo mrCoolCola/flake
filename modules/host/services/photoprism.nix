@@ -3,10 +3,8 @@
     enable = true;
     address = "127.0.0.1";
     originalsPath = "/mnt/ext_hdd/photos";
-    # passwordFile = config.sops.secrets.photoprism_passwd.path;
     settings = {
-      # PHOTOPRISM_ADMIN_PASSWORD_FILE = "${config.sops.secrets.photoprism_passwd.path}";
-      # PHOTOPRISM_ADMIN_PASSWORD = "${builtins.readFile config.sops.secrets.photoprism_passwd.path}";
+      PHOTOPRISM_ADMIN_PASSWORD = "$(cat ${config.sops.secrets.photoprism_passwd.path})";
       PHOTOPRISM_ADMIN_USER = "admin";
       PHOTOPRISM_DEFAULT_LOCALE = "ru";
       PHOTOPRISM_DATABASE_DRIVER = "mysql";
