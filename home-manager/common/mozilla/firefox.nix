@@ -13,7 +13,7 @@ in {
     enable = true;
     languagePacks = [ "ru" "en-US" ];
     configPath = "${config.xdg.configHome}/mozilla/firefox";
-
+    
     /* ---- POLICIES ---- */
     # Check about:policies#documentation for options.
     policies = {
@@ -36,6 +36,7 @@ in {
       DisableFirefoxAccounts = false;
       DisableAccounts = false;
       DisableFirefoxScreenshots = true;
+      PasswordManagerEnabled = false;
       OverrideFirstRunPage = "";
       OverridePostUpdatePage = "";
       DontCheckDefaultBrowser = true;
