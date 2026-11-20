@@ -43,6 +43,7 @@
           devices = [ "serg" "desktop" ];
         };
         music = {
+          id = "nwc7o-vwhkw";
           path = "/mnt/ext_hdd/music";
           devices = [ "desktop" ];
           copyOwnershipFromParent = true;
