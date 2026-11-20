@@ -143,6 +143,11 @@ in {
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = 5;
+      # Cap the restart loop if metebe never becomes reachable
+      startLimitIntervalSec = 30;
+      startLimitBurst = 5;
       ExecStart = let
         script = pkgs.writeScript "make_requests" ''
           #!${pkgs.runtimeShell}
