@@ -2,6 +2,7 @@
 
 { pkgs, lib, config, ... }: let 
   channels = let yt = short: "https://www.youtube.com/${short}"; in [
+    # the () needed for nix to not see it as 2 elements
     (yt "@MichaelMJD")
     (yt "@LinusTechTips")
     (yt "@Ionic1k")
