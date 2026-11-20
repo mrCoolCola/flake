@@ -2,15 +2,15 @@
 
 { pkgs, lib, config, ... }: let 
   channels = let yt = short: "https://www.youtube.com/${short}"; in [
-    yt "@MichaelMJD"
-    yt "@LinusTechTips"
-    yt "@Ionic1k"
-    yt "@clabretro"
-    yt "@marazmatik"
-    yt "@Max_Katz"
-    yt "@chayku_pod_chayok"
-    yt "@TechTangents"
-    yt "@techtangentsii"
+    (yt "@MichaelMJD")
+    (yt "@LinusTechTips")
+    (yt "@Ionic1k")
+    (yt "@clabretro")
+    (yt "@marazmatik")
+    (yt "@Max_Katz")
+    (yt "@chayku_pod_chayok")
+    (yt "@TechTangents")
+    (yt "@techtangentsii")
   ];
   ytdlOptions = {
     proxy = "socks5://172.17.0.1:9050";
