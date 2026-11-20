@@ -44,9 +44,9 @@
         };
         music = {
           id = "nwc7o-vwhkw";
+          type = "receiveonly";
           path = "/mnt/ext_hdd/music";
           devices = [ "desktop" ];
-          copyOwnershipFromParent = true;
         };
       };
       gui = {

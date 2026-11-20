@@ -29,6 +29,7 @@ in
     # };
   };
   home.file = {
+    ".local/share/applications/vesktop.desktop".force = true;
     ".local/share/applications/vesktop.desktop".text = ''
       [Desktop Entry]
       Categories=Network;InstantMessaging;Chat
