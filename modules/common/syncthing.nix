@@ -23,6 +23,9 @@
     rassledovanie = {
       id = "nh3ej-6bjdz";
     } // commonFolderConfig;
+    music = {
+      id = "nwc7o-vwhkw";
+    } // commonFolderConfig;
   };
 in {
   services.syncthing = rec {
@@ -63,6 +66,10 @@ in {
           rassledovanie = {
             path = "~/Documents/Rassledovanie";
             devices = [ "serg" "host" ];
+          };
+          music = {
+            path = "~/Music";
+            devices = [ "host" ];
           };
         };
       })
