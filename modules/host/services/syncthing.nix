@@ -42,6 +42,11 @@
           path = "/mnt/ext_hdd/syncthing/rassledovanie";
           devices = [ "serg" "desktop" ];
         };
+        music = {
+          path = "/mnt/ext_hdd/music";
+          devices = [ "desktop" ];
+          copyOwnershipFromParent = true;
+        };
       };
       gui = {
         user = "syncthing";
@@ -49,4 +54,5 @@
       options.urAccepted = 1;
     };
   };
+  users.users.${config.services.syncthing.user}.extraGroups = [ "jellyfin" ];
 }
