@@ -54,6 +54,7 @@ in {
     environment = {
       "PGID" = "1000";
       "PUID" = "1000";
+      "CHOWN_DIRS" = "true"; 
       "UMASK" = "777";
       "YTDL_OPTIONS_FILE" = "/config/ytdl-options.json";
     };
