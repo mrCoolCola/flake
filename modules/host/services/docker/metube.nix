@@ -81,7 +81,6 @@ in {
     after = [
       "docker-network-metube_default.service"
       "docker-volume-metube_metube_state.service"
-      "metube-subscribe.service"
     ];
     requires = [
       "docker-network-metube_default.service"
@@ -138,16 +137,21 @@ in {
   # unit for automatic subscription process
   systemd.services.metube-subscribe = {
     description = "Unit that makes HTTP requests for metube subscriptions";
-    wantedBy = [ "multi-user.target" "docker-metube.service"];
-    before = [ "docker-metube.service" ];
-    serviceConfig.ExecStart = let
-      script = pkgs.writeScript "make_requests" ''
-        #!${pkgs.runtimeShell}
-        for url in ${builtins.concatStringsSep " " channels}; do
-          ${pkgs.curl}/bin/curl -s -X POST http://127.0.0.1:8081/subscribe -H 'Content-Type: application/json' \
-            -d "{\"url\": \"$url\", \"download_type\": \"video\", \"quality\": \"best\", \"format\": \"any\"}"
-        done
-      '';
-    in "${script}";
+    after = [ "docker-metube.service" ];
+    wantedBy = [ "docker-compose-metube-root.target" ];
+    partOf = [ "docker-compose-metube-root.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = let
+        script = pkgs.writeScript "make_requests" ''
+          #!${pkgs.runtimeShell}
+          for url in ${builtins.concatStringsSep " " channels}; do
+            ${pkgs.curl}/bin/curl -s -X POST http://127.0.0.1:8081/subscribe -H 'Content-Type: application/json' \
+              -d "{\"url\": \"$url\", \"download_type\": \"video\", \"quality\": \"best\", \"format\": \"any\"}"
+          done
+        '';
+      in "${script}";
+    };
   };
 }
