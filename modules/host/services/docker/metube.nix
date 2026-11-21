@@ -5,16 +5,17 @@
     # the () needed for nix to not see it as 2 elements
     # tech
     (yt "@MichaelMJD") (yt "@LinusTechTips") (yt "@Ionic1k")
-    (yt "@clabretro") (yt "@AlphaShutnik")
+    (yt "@clabretro") (yt "@AlphaShutnik") (yt "@BringusStudios")
+    ## techtangents
+    (yt "@TechTangents") (yt "@techtangentsii")
+    ## geerling channels
+    (yt "@JeffGeerling") (yt "@Level2Jeff") (yt "@GeerlingEngineering")
+
     # other
     (yt "@marazmatik")
     (yt "@chayku_pod_chayok")
     # politics
     (yt "@Max_Katz")
-    # techtangents
-    (yt "@TechTangents") (yt "@techtangentsii")
-    # geerling channels
-    (yt "@JeffGeerling") (yt "@Level2Jeff") (yt "@GeerlingEngineering")
   ];
   ytdlOptions = {
     proxy = "socks5://172.17.0.1:9050";
