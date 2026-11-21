@@ -10,8 +10,13 @@
     (yt "@marazmatik")
     (yt "@Max_Katz")
     (yt "@chayku_pod_chayok")
+    # techtangents
     (yt "@TechTangents")
     (yt "@techtangentsii")
+    # geerling channels
+    (yt "@JeffGeerling")
+    (yt "@Level2Jeff")
+    (yt "@GeerlingEngineering")
   ];
   ytdlOptions = {
     proxy = "socks5://172.17.0.1:9050";
