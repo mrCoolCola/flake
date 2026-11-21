@@ -3,13 +3,14 @@
 { pkgs, lib, config, ... }: let 
   channels = let yt = short: "https://www.youtube.com/${short}"; in [
     # the () needed for nix to not see it as 2 elements
-    (yt "@MichaelMJD")
-    (yt "@LinusTechTips")
-    (yt "@Ionic1k")
-    (yt "@clabretro")
+    # tech
+    (yt "@MichaelMJD") (yt "@LinusTechTips") (yt "@Ionic1k")
+    (yt "@clabretro") (yt "@AlphaShutnik")
+    # other
     (yt "@marazmatik")
-    (yt "@Max_Katz")
     (yt "@chayku_pod_chayok")
+    # politics
+    (yt "@Max_Katz")
     # techtangents
     (yt "@TechTangents") (yt "@techtangentsii")
     # geerling channels
