@@ -7,7 +7,7 @@
     ./avahi.nix
     ./xdg-portals.nix
     ./nix.nix
-    # ./pihole.nix 
+    ./pihole.nix 
     ./syncthing.nix
     ./thumbnailers.nix
     ./networking

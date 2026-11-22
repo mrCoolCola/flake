@@ -6,6 +6,7 @@
     # tech
     (yt "@MichaelMJD") (yt "@LinusTechTips") (yt "@Ionic1k")
     (yt "@clabretro") (yt "@AlphaShutnik") (yt "@BringusStudios")
+    (yt "@HotPixel") (yt "@MaddyMURK")
     ## techtangents
     (yt "@TechTangents") (yt "@techtangentsii")
     ## geerling channels
