@@ -1,12 +1,8 @@
-{inputs, lib, config, pkgs, ...}:{
-  system.activationScripts = {
-    print_zt_identity.text = builtins.trace "installing zt identity from nix-sops..." "";
-  };
+{config, pkgs, ...}:{
+  system.activationScripts.print_zt_identity.text = builtins.trace "installing zt identity from nix-sops..." "";
   services.zerotierone = {
     enable = true;
-    joinNetworks = [
-      "c7c8172af1d8956c"
-    ];
+    joinNetworks = [ "c7c8172af1d8956c" ];
   };
   systemd.services = {
     ztidentity = {

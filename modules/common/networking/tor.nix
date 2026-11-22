@@ -4,9 +4,7 @@
     enable = true;
     client.enable = true;
     relay.onionServices = lib.mkMerge [
-      {
-      
-      }
+      {}
       (lib.optionalAttrs (!builtins.elem config.networking.hostName [ "host" "htpc" ]) {
         "retroshare" = {
           map = [{ port = 32111; target = { addr = "127.0.0.1"; port = 32111; };}];

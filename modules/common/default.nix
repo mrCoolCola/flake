@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, ... }: {
+{ ... }: {
   imports = [  
     ./printing.nix
     ./openssh.nix
