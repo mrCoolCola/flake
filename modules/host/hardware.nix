@@ -33,8 +33,7 @@
       fsType = "ext4";
       neededForBoot = true; # sops keys
     };
-
-  swapDevices = [ ];
+  zramSwap.enable = true; # Creates a zram block device and uses it as a swap device
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
