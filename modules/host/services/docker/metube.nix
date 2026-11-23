@@ -13,7 +13,7 @@
     (yt "@JeffGeerling") (yt "@Level2Jeff") (yt "@GeerlingEngineering")
 
     # other
-    (yt "@marazmatik") (yt "@chayku_pod_chayok")
+    (yt "@marazmatik") (yt "@chayku_pod_chayok") (yt "@SouthernAdventuresYT")
     # politics
     (yt "@Max_Katz") (yt "@alexandrshtefanov")
   ];
