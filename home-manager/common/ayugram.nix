@@ -1,4 +1,5 @@
-{ inputs, lib, config, pkgs, ... }: {
+{ pkgs, ... }: {
+  home.packages = [ pkgs.ayugram-desktop ];
   home.file.".local/share/AyuGramDesktop/tdata/shortcuts-custom.json".text = ''
   [
     // Keybinds for switching accounts

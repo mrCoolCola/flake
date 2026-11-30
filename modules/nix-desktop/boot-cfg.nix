@@ -1,21 +1,13 @@
-{ config, pkgs, lib, ... }: let 
-  oldbios-grub-theme = pkgs.fetchFromGitHub {
-    owner = "Blaysht";
-    repo = "grub_bios_theme";
-    rev = "035554c30df6a10158a5a71acfbc4975045fc7ac";
-    sha256 = "sha256-kYcEMCV9ipwPGgfAwOtFgYO4eHZxkUS97tOr0ft4rUE=";
-  };
-in {
+{ pkgs, ... }:{
   boot = {
     loader = {
       timeout = 5;
+      systemd-boot.enable = true;
       efi = {
         canTouchEfiVariables = true;
         efiSysMountPoint = "/boot"; # ← use the same mount point here.
       };
     };
-    loader.systemd-boot.enable = true;
-
     plymouth = {
       enable = false;
       theme = "tech_a";
@@ -26,16 +18,7 @@ in {
         })
       ];
     };
-
-    # initrd = {
-    #   compressor = "zstd";
-    #   compressorArgs = [ "-5" ];
-    #   systemd.enable = true;
-    #   verbose = true;
-    # };
-
     consoleLogLevel = 4; # standart
-
     kernelParams = [
       "boot.shell_on_fail"
       "udev.log_priority=3"
@@ -46,6 +29,8 @@ in {
       "kvm.enable_virt_at_load=0"
     ];
 
+    # best version for my AMD Ryzen 5 3600 and nvidia prop drivers v470
+    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-x86_64-v3;
     kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "ntsync" "uinput" "kvm_amd" ];
     extraModulePackages = [ pkgs.linuxPackages.v4l2loopback ];
 

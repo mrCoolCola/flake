@@ -7,6 +7,7 @@
     (yt "@MichaelMJD") (yt "@LinusTechTips") (yt "@Ionic1k")
     (yt "@clabretro") (yt "@AlphaShutnik") (yt "@BringusStudios")
     (yt "@HotPixel") (yt "@MaddyMURK") (yt "@ActionRetro")
+    (yt "@QuietNerd") (yt "@raylyretro")
     ## techtangents
     (yt "@TechTangents") (yt "@techtangentsii")
     ## geerling channels
@@ -14,6 +15,7 @@
 
     # other
     (yt "@marazmatik") (yt "@chayku_pod_chayok") (yt "@SouthernAdventuresYT")
+    (yt "@plyoushki")
     # politics
     (yt "@Max_Katz") (yt "@alexandrshtefanov")
   ];

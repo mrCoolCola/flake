@@ -42,7 +42,18 @@ in
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;
-    packages = [pkgs.yandex-disk pkgs.dex pkgs.feh ];
+    packages = with pkgs; [
+      yandex-disk 
+      teamspeak6-client
+      keepassxc feishin
+      # desktop things
+      xfce4-taskmanager dex 
+      feh rofi polybar pavucontrol
+      xfce4-screenshooter picom dunst 
+      conky qimgv nemo blueman soteria
+      networkmanagerapplet qalculate-qt
+      kdePackages.ark kdePackages.kate
+    ];
   };
 
   xdg = {

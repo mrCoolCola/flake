@@ -24,7 +24,7 @@
       url = "github:AshleyYakeley/NixVirt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     aerothemeplasma-nix = { 
       url = "github:nyakase/aerothemeplasma-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -45,15 +45,10 @@
     substituters = [
       "https://mirror.yandex.ru/nixos/" # bcz in Russia cache.nixos.org is blocked
       "https://nix-mirror.freetls.fastly.net"
-      "https://freesmlauncher.cachix.org" # freesmlauncher binary cache
-      # "https://cache.xinux.uz" # for CachyOS kernel
+      # "https://cache.lantian.pub/lantian"
+      "https://cache.xinux.uz"
     ];
-    extra-trusted-public-keys = [
-      # "yazi.cachix.org-1:Dcdz63NZKfvUCbDGngQDAZq6kOroIrFoyO064uvLh8k="
-      # "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-      "freesmlauncher.cachix.org-1:hX0BqSt13djXVbhagJ6toEEBA15xxZPWwKGpYksuiQ0="
-      # "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
-    ];
+    trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
   };
   outputs = { 
     self,
@@ -67,6 +62,7 @@
     NixVirt,
     bobert,
     nix-on-droid,
+    nix-cachyos-kernel,
     ...
   }@inputs: let
     inherit (self) outputs;
@@ -75,17 +71,6 @@
       nix-desktop = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs;
-          pkgs = import inputs.nixpkgs { 
-            system = "x86_64-linux";
-            # overlays = [ nix-cachyos-kernel.overlays.pinned ];
-            config = {
-              allowUnfree = true;
-              nvidia.acceptLicense = true;
-              permittedInsecurePackages = [
-                "electron-36.9.5"
-              ];
-            };
-          };
         };
         modules = [
           ./modules/nix-desktop
