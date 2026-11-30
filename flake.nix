@@ -24,7 +24,7 @@
       url = "github:AshleyYakeley/NixVirt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     aerothemeplasma-nix = { 
       url = "github:nyakase/aerothemeplasma-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -62,7 +62,7 @@
     NixVirt,
     bobert,
     nix-on-droid,
-    nix-cachyos-kernel,
+    # nix-cachyos-kernel,
     ...
   }@inputs: let
     inherit (self) outputs;
@@ -71,6 +71,17 @@
       nix-desktop = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs;
+          pkgs = import inputs.nixpkgs { 
+            system = "x86_64-linux";
+            # overlays = [ nix-cachyos-kernel.overlays.pinned ];
+            config = {
+              allowUnfree = true;
+              nvidia.acceptLicense = true;
+              permittedInsecurePackages = [
+                "electron-36.9.5"
+              ];
+            };
+          };
         };
         modules = [
           ./modules/nix-desktop

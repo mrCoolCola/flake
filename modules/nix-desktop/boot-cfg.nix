@@ -30,7 +30,7 @@
     ];
 
     # best version for my AMD Ryzen 5 3600 and nvidia prop drivers v470
-    kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-x86_64-v3;
+    # kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts-x86_64-v3;
     kernelModules = [ "v4l2loopback" "nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm" "ntsync" "uinput" "kvm_amd" ];
     extraModulePackages = [ pkgs.linuxPackages.v4l2loopback ];
 
