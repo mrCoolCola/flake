@@ -185,6 +185,7 @@
     sops
     age
     qt5.qtgraphicaleffects
+    soteria # need to be in system config
   ];
   programs = {
     gamemode = {

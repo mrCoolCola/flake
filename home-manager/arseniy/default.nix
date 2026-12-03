@@ -50,7 +50,7 @@ in
       xfce4-taskmanager dex 
       feh rofi polybar pavucontrol
       xfce4-screenshooter picom dunst 
-      conky qimgv nemo blueman soteria
+      conky qimgv nemo blueman
       networkmanagerapplet qalculate-qt
       kdePackages.ark kdePackages.kate
     ];
