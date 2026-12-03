@@ -36,11 +36,12 @@ in
     username = "mrcoolcola";
     homeDirectory = lib.mkDefault "/home/mrcoolcola";
     enableNixpkgsReleaseCheck = false;
-    packages = [ 
-      pkgs.unzip
-      pkgs.lsof
-      pkgs.qalculate-qt
-      pkgs.kdePackages.qrca
+    packages = with pkgs; [ 
+      unzip
+      lsof
+      qalculate-qt
+      kdePackages.qrca
+      dunst
     ];
     file = {
       ".config/alacritty".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/mrcoolcola/dotfiles/alacritty";

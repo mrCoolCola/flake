@@ -105,11 +105,9 @@ in
     # fix for rofi
     ".ssh/config".source = config.lib.file.mkOutOfStoreSymlink "/etc/ssh/ssh_config";
     ".config/dunst/dunstrc".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/dunstrc";
-    # ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/polybar-cfg.ini";
     ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/dotfiles/wireplumber";
     ".config/rofi".source = "${flake_path}/home-manager/arseniy/dotfiles/rofi";
     ".config/i3".source = "${flake_path}/home-manager/arseniy/dotfiles/i3";
-    # ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/conky.conf";
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/remote.conf";
     ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/qimgv.conf";
@@ -150,10 +148,7 @@ in
   dconf = {
     enable = true;
     settings = {
-      "org/cinnamon/desktop/applications/terminal" = {
-        exec = "kitty";
-        # exec-arg = ""; # argument
-      };
+      "org/cinnamon/desktop/applications/terminal".exec = "kitty";
     };
   };
 }
