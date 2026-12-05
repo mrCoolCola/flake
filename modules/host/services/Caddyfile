@@ -35,6 +35,10 @@ http:// {
       header_up X-Forwarded-Prefix "/qbittorrent" # Sets the correct header for the login cookies
     }
   }
+  route /kiwix/* {
+    url strip_preix /kiwix
+    reverse_proxy http://192.168.0.48:8080
+  }
   route /metube/* {
     uri strip_prefix /metube
     basic_auth {
