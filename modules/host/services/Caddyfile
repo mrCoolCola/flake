@@ -36,7 +36,7 @@ http:// {
     }
   }
   route /kiwix/* {
-    uri strip_preix /kiwix
+    uri strip_prefix /kiwix
     reverse_proxy http://192.168.0.48:8080
   }
   route /metube/* {
