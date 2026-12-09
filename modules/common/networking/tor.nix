@@ -18,10 +18,10 @@
       Bridge = let 
         set_sni = "sni-imitation=yandex.ru,google.com,dzen.ru,vk.com,mail.ru,ozon.ru,ya.ru,www.wildberries.ru,rutube.ru,www.avito.ru,ok.ru,vkvideo.ru";
       in [
-        "webtunnel [2001:db8:c934:3cba:7cd2:7e56:c8c9:40a6]:443 412F21AAD09FA4F83AD52186458466BEC5D27795 ${set_sni} url=https://cdn-45.triplebit.dev/yaux5diphu8Meiqu ver=0.0.2"
-        "webtunnel [2001:db8:d6a2:b451:2d12:110f:9b9d:1c6f]:443 6A0ED48A07E9CAD0136BAC88F48FE021A806341A ${set_sni} url=https://2rg94buxxjsr3mps.myfritz.net/webtunnel-secret-c88aa1d074e37cadd3f6c7f1 ver=0.0.5"
-        "webtunnel [2001:db8:db93:b227:b085:2fb2:6699:3758]:443 23710B81797F7F158D0BADE5ABF8937F9FA8A1E6 ${set_sni} url=https://0016100.xyz/o0uXxHSvpyHlz6bhmT9bx90U ver=0.0.4"
-        "webtunnel [2001:db8:289b:84cd:4be3:77f1:1cdd:9cb1]:443 D71C8E9C2180D2F35DEBF4A39BFCA6972F076D1C ${set_sni} url=https://streaming.the-forgotten-tales.com/gz9X1VBgl0r1Xfx3dHdNl5Tl ver=0.0.5"
+        "webtunnel [2001:db8:b25f:7b5c:ea:7689:d15e:3389]:443 669F835F5358D33A79DDDD559A3A167B104FF3BC url=https://dsl.one.pl/X7yJZdFkZTGdQkMMclV4qdVz ver=0.0.5"
+        "webtunnel [2001:db8:8f9d:7cf3:4369:a1d5:4b74:3d25]:443 1F4BB0339C869983899721E7FA0553123CE8665E url=https://osu.bloom.my.id/MHCgO86k3TqjCxxNOwAn5lRS ver=0.0.5"
+        "webtunnel [2001:db8:3532:d0b6:b59e:acfb:f6ed:a40e]:443 81DCDD5A242A10CA419E7CE477DBE3BD00A9DAB0 url=https://wedo.cyou/4fdDGGRIMtLFi2bmq4rxLbti ver=0.0.4"
+        "webtunnel [2001:db8:243b:a5c9:7728:ccef:745a:e1ee]:443 B94C563110B9AFD1727F742EB614B09DA8DC2A74 url=https://encyclical.org/3UhGoU2otI1enSBtW8l4inE0 ver=0.0.4"
       ];
     };
   };
