@@ -6,6 +6,7 @@
 {
   imports = [
     ../common
+    ../common/appsets/media.nix
     ./hardware-configuration.nix
     ./boot-cfg.nix
     ./flatpak.nix
