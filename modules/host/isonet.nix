@@ -21,7 +21,7 @@ in {
     metric = 50;
   };
   networking.interfaces.${ifaces.lan} = {
-    addresses = { address = "192.168.1.2"; prefixLength = 24; };
+    ipv4.addresses = { address = "192.168.1.2"; prefixLength = 24; };
     useDHCP = false;
   };
 }
