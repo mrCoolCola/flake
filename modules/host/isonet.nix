@@ -15,13 +15,15 @@ in {
     };
   };
   # that is needed so host doesn`t tries to reach the internet from lan iface
-  networking.defaultGateway = {
-    address = "192.168.0.1";
-    interface = ifaces.internet;
-    metric = 50;
-  };
-  networking.interfaces.${ifaces.lan} = {
-    ipv4.addresses = [{ address = "192.168.1.2"; prefixLength = 24; }];
-    useDHCP = false;
+  networking = {
+    defaultGateway = {
+      address = "192.168.0.1";
+      interface = ifaces.internet;
+      metric = 50;
+    };
+    interfaces.${ifaces.lan} = {
+      ipv4.addresses = [{ address = "192.168.1.2"; prefixLength = 24; }];
+      useDHCP = false;
+    };
   };
 }
