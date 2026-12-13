@@ -169,7 +169,6 @@
   services.xserver.videoDrivers = [ "nvidia" ];
 
   programs.zsh.enable = true;
-  programs.steam.enable = true;
 
   hardware = {
     graphics = {
