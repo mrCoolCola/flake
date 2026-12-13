@@ -9,8 +9,8 @@
     settings = {
       global = {
         "workgroup" = "WORKGROUP";
-        "server string" = "nix-desktop";
-        "netbios name" = "nix-desktop";
+        "server string" = "cola-desk";
+        "netbios name" = "cola-desk";
         "security" = "user";
         "server min protocol" = "NT1";
         "lanman auth" = "yes";

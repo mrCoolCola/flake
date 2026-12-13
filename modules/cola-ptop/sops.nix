@@ -14,7 +14,7 @@
         neededForUsers = true;
       };
       "zerotier-public" = {
-        sopsFile = ../../secrets/nixos/zerotier-public.yaml;
+        sopsFile = ../../secrets/cola-ptop/zerotier-public.yaml;
         owner = "root";
         group = "root";
         mode = "0644";
@@ -22,7 +22,7 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "zerotier-secret" = {
-        sopsFile = ../../secrets/nixos/zerotier-secret.yaml;
+        sopsFile = ../../secrets/cola-ptop/zerotier-secret.yaml;
         owner = "root";
         group = "root";
         mode = "0600";

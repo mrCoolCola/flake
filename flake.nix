@@ -68,7 +68,7 @@
     inherit (self) outputs;
   in {
     nixosConfigurations = {
-      nix-desktop = nixpkgs.lib.nixosSystem {
+      cola-desk = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs;
           pkgs = import inputs.nixpkgs { 
@@ -84,15 +84,15 @@
           };
         };
         modules = [
-          ./modules/nix-desktop
+          ./modules/cola-desk
           sops-nix.nixosModules.sops
           NixVirt.nixosModules.default
         ];
       };
-      nixos = nixpkgs.lib.nixosSystem {
+      cola-ptop = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs outputs;};
         modules = [
-          ./modules/nixos
+          ./modules/cola-ptop
           sops-nix.nixosModules.sops  
         ];
       };

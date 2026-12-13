@@ -44,7 +44,7 @@ in {
         };
         folders = baseFolders;
       }
-      (lib.optionalAttrs (config.networking.hostName == "nix-desktop") {
+      (lib.optionalAttrs (config.networking.hostName == "cola-desk") {
         devices."laptop" = { id = "QPS7HLI-OPDJL4Q-47SELGL-V2VVAYM-GSHMS6Q-7CGDNR4-ZO4NULI-SHFJYAT"; };
         folders = {
           obsidian = {

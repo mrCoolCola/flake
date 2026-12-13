@@ -33,7 +33,7 @@
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
   };
 
-  networking.hostName = "nix-desktop"; # Define your hostname.
+  networking.hostName = "cola-desk"; # Define your hostname.
 
   # Enable networking
   networking.networkmanager.enable = true;
