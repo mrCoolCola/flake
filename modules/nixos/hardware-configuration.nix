@@ -24,11 +24,11 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd = {
-      verbose = false;
-      availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
-      kernelModules = [ "i915" ];
-    };
+    #initrd = {
+    #  verbose = false;
+    #  availableKernelModules = [ "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
+    #  kernelModules = [ "i915" ];
+    #};
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
     kernelParams = [
