@@ -1,4 +1,4 @@
-{inputs, config, ...}:{
+{...}:{
   imports = [
     ./tor.nix
     ./zerotier.nix

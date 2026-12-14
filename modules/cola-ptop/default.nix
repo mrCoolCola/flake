@@ -31,7 +31,7 @@
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "cola-ptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Enable networking
@@ -105,6 +105,7 @@
   nixpkgs.config.allowUnfree = true;
 
   services.udev.extraRules = ''
+    # disable wakeup by usb mouse
     ACTION=="add", ATTRS{idVendor}=="062a", ATTRS{idProduct}=="4101", ATTR{power/wakeup}="disabled"
   '';
 
@@ -112,7 +113,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     syncthingtray
-    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     deltachat-desktop
     gnome-disk-utility
     kdePackages.kontact
@@ -120,20 +120,14 @@
     deno
     yt-dlp
     playerctl
-    #rustdesk
     antimicrox
     valent
-    #dorion
     halloy
     killall
     wget
     jq
-    ayugram-desktop
     git
     xarchiver
-    byedpi
-    #  p7zip
-    #  p7zip-rar
     rar
     unrar
     lm_sensors
@@ -142,7 +136,6 @@
     feishin
     lutris
     obsidian
-    qbittorrent
     blueman
     teamspeak6-client
     conky
@@ -157,12 +150,6 @@
     gamescope
     dxvk
     nmap
-    #(retroarch.withCores (cores: with cores; [
-    #  #genesis-plus-gx
-    #  #snes9x
-    #  beetle-psx-hw
-    #]))
-    dunst
     halloy
   ];
 
@@ -171,66 +158,39 @@
     xfce4-terminal
     xfce4-notifyd
   ];
-  services.gnome.gnome-keyring.enable = false;
-  #virtualisation.virtualbox.host.enable = true;
-  #virtualisation.virtualbox.host.enableExtensionPack = true;
-  #virtualisation.virtualbox.guest.enable = true;
-  #virtualisation.virtualbox.guest.dragAndDrop = true;
-
+ 
   security.polkit.enable = true;
 
   services.blueman.enable = true;
-
+  services.gnome.gnome-keyring.enable = false;
+  
   system.stateVersion = "25.11";
 
   services.xserver.videoDrivers = [ "nvidia" ];
 
   programs.zsh.enable = true;
-  programs.steam.enable = true;
 
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
-    # extraPackages оставляем пустыми или добавляем только то, что нужно для Intel.
-    # Для ускорения видео на Intel можно добавить intel-media-driver.
-    extraPackages = with pkgs; [
-      intel-media-driver # VA-API драйвер для современных Intel (полезно для браузеров и видео)
-    ];
-  };
-
-  # 4. Основная конфигурация NVIDIA для Optimus (PRIME Offload).
-  hardware.nvidia = {
-    # Режим Modesetting обязателен.
-    modesetting.enable = true;
-
-    # Управление питанием (рекомендуется для ноутбуков, но требует настройки).
-    powerManagement.enable = true;
-    # finegrained = false; # Обычно false для ноутбуков.
-
-    # Использовать открытый модуль ядра? (только для Turing+ и осторожно, может быть нестабильно).
-    open = false;
-
-    # Включить nvidia-settings.
-    nvidiaSettings = true;
-
-    # --- БЛОК PRIME (самое важное) ---
-    prime = {
-      # Включаем поддержку offload (рендеринг на NVIDIA по запросу).
-      offload = {
-        enable = true;
-        # Автоматически добавить скрипт 'nvidia-offload' в systemPackages.
-        enableOffloadCmd = true;
+  hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = with pkgs; [
+        intel-media-driver 
+      ];
+    };
+    nvidia = {
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      open = false;
+      nvidiaSettings = true;
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+        intelBusId = "PCI:0:2:0"; 
+        nvidiaBusId = "PCI:1:0:0"; 
       };
-
-      # !!! ВАЖНО: нужно указать Bus ID ваших видеокарт !!!
-      # Как их узнать:
-      # Запустите 'lspci | grep VGA' и 'lspci | grep "3D Controller"'.
-      # Вы увидите строки вида: "00:02.0 VGA compatible controller: Intel Corporation ..."
-      # и "01:00.0 3D controller: NVIDIA Corporation ..."
-      # Bus ID для конфига записывается так: "PCI:0:2:0" (для Intel) и "PCI:1:0:0" (для NVIDIA).
-      # (Двоеточия в номере шины заменяются на двоеточия, точка заменяется на двоеточие).
-      intelBusId = "PCI:0:2:0";  # Пример, УЗНАЙТЕ СВОЙ через lspci!
-      nvidiaBusId = "PCI:1:0:0"; # Пример, УЗНАЙТЕ СВОЙ через lspci!
     };
   };
 

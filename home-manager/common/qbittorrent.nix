@@ -1,4 +1,5 @@
-{ inputs, lib, config, pkgs, ... }: {
+{ pkgs, ... }: {
+  home.packages = with pkgs; [qbittorrent];
   xdg.configFile."qBittorrent_i2p/qBittorrent.conf" = {
     text = ''
     [BitTorrent]
@@ -57,20 +58,19 @@
     '';
     force = true;
   };
-  home.file.".local/share/applications/qbittorrent_i2p.desktop".text = ''
-    [Desktop Entry]
-    Categories=Network;FileTransfer;P2P;Qt;
-    Exec=qbittorrent --configuration="i2p" %U
-    GenericName=BitTorrent over I2P client
-    Comment=Download and share files over BitTorrent
-    Icon=qbittorrent
-    MimeType=application/x-bittorrent;x-scheme-handler/magnet;
-    Name=qBittorrent (I2P configurated)
-    Terminal=false
-    Type=Application
-    StartupNotify=false
-    StartupWMClass=qbittorrent
-    Keywords=bittorrent;torrent;magnet;download;p2p;
-    SingleMainWindow=true
-  '';
+  xdg.desktopEntries."qBittorrent_i2p" = {
+    name = "qBittorrent (I2P configured)";
+    genericName = "BitTorrent over I2P client";
+    exec = "qbittorrent --configuration=i2p %U";
+    icon = "qbittorrent";
+    terminal = false;
+    categories = [ "Network" "FileTransfer" "P2P" "Qt" ];
+    comment = "Download and share files over BitTorrent (I2P profile)";
+    mimeType = [ "application/x-bittorrent" "x-scheme-handler/magnet" ];
+    settings = {
+      StartupWMClass = "qbittorrent";
+      SingleMainWindow = "true";
+      Keywords = "bittorrent;torrent;magnet;download;p2p;i2p;";
+    };
+  };
 }

@@ -1,5 +1,5 @@
-{ inputs, lib, config, pkgs, ... }: {
-  imports = [  
+{ ... }: {
+  imports = [
     ./printing.nix
     ./openssh.nix
     ./fonts.nix
@@ -7,13 +7,14 @@
     ./avahi.nix
     ./xdg-portals.nix
     ./nix.nix
-    # ./pihole.nix 
+    ./pihole.nix
     ./syncthing.nix
     ./thumbnailers.nix
     ./networking
     ./appimage.nix
     ./smartd.nix
+    ./steam.nix
     ./appsets/office.nix
     ./appsets/fsociety.nix
   ];
-}    
+}

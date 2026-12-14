@@ -42,7 +42,18 @@ in
     enableNixpkgsReleaseCheck = false;
     /* Here goes the rest of your home-manager config, e.g. home.packages = [ pkgs.foo ]; */
     sessionVariables = variables;
-    packages = [pkgs.yandex-disk pkgs.dex pkgs.feh ];
+    packages = with pkgs; [
+      yandex-disk 
+      teamspeak6-client
+      keepassxc feishin
+      # desktop things
+      xfce4-taskmanager dex 
+      feh rofi polybar pavucontrol
+      xfce4-screenshooter picom dunst 
+      conky qimgv nemo blueman
+      networkmanagerapplet qalculate-qt
+      kdePackages.ark kdePackages.kate
+    ];
   };
 
   xdg = {
@@ -94,11 +105,9 @@ in
     # fix for rofi
     ".ssh/config".source = config.lib.file.mkOutOfStoreSymlink "/etc/ssh/ssh_config";
     ".config/dunst/dunstrc".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/dunstrc";
-    # ".config/polybar/config.ini".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/polybar-cfg.ini";
     ".config/wireplumber".source = "${flake_path}/home-manager/arseniy/dotfiles/wireplumber";
     ".config/rofi".source = "${flake_path}/home-manager/arseniy/dotfiles/rofi";
     ".config/i3".source = "${flake_path}/home-manager/arseniy/dotfiles/i3";
-    # ".local/share/applications/eject.desktop".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}home-manager/arseniy/dotfiles/eject.desktop";
     ".conky/conky.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/conky.conf";
     ".conky/remote.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/conky/remote.conf";
     ".config/qimgv/qimgv.conf".source = config.lib.file.mkOutOfStoreSymlink "${flake_path}/home-manager/arseniy/dotfiles/qimgv.conf";
@@ -139,10 +148,7 @@ in
   dconf = {
     enable = true;
     settings = {
-      "org/cinnamon/desktop/applications/terminal" = {
-        exec = "kitty";
-        # exec-arg = ""; # argument
-      };
+      "org/cinnamon/desktop/applications/terminal".exec = "kitty";
     };
   };
 }

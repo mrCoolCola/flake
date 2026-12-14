@@ -15,12 +15,7 @@
       size = 48;
       package = pkgs.runCommand "moveUp" { } ''
         mkdir -p $out/share/icons
-        ln -s ${
-          pkgs.fetchzip {
-            url = url;
-            hash = hash;
-          }
-        } $out/share/icons/${name}
+        ln -s ${pkgs.fetchzip { url = url; hash = hash; }} $out/share/icons/${name}
       '';
     };
   in getFrom "https://github.com/supermariofps/hatsune-miku-windows-linux-cursors/releases/download/1.2.6/miku-cursor-linux.tar.xz"

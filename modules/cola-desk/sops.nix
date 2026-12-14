@@ -14,7 +14,7 @@
         neededForUsers = true;
       };
       "zerotier-public" = {
-        sopsFile = ../../secrets/nix-desktop/zerotier-public.yaml;
+        sopsFile = ../../secrets/cola-desk/zerotier-public.yaml;
         owner = "root";
         group = "root";
         mode = "0644";
@@ -22,7 +22,7 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "zerotier-secret" = {
-        sopsFile = ../../secrets/nix-desktop/zerotier-secret.yaml;
+        sopsFile = ../../secrets/cola-desk/zerotier-secret.yaml;
         owner = "root";
         group = "root";
         mode = "0600";
@@ -30,14 +30,14 @@
         restartUnits = [ "ztidentity.service" "zerotierone.service" ];
       };
       "smbpasswd" = {
-        sopsFile = ../../secrets/nix-desktop/smbpasswd.yaml;
+        sopsFile = ../../secrets/cola-desk/smbpasswd.yaml;
         owner = "root";
         group = "root";
         mode = "0400";
         neededForUsers = false;
       };
       "cache-priv-key" = {
-        sopsFile = ../../secrets/nix-desktop/cache-priv-key.enc;
+        sopsFile = ../../secrets/cola-desk/cache-priv-key.enc;
         format = "binary";
         owner = "root";
         group = "root";

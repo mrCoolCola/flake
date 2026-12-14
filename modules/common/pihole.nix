@@ -8,8 +8,6 @@
       enable = false;
       settings = {
         interface = "lo";
-        # address = [
-        # ];
         dhcp-name-match = [
           "set:hostname-ignore,wpad"
           "set:hostname-ignore,localhost"
@@ -51,7 +49,6 @@
       ];
       queryLogDeleter.enable = true;
       settings = {
-        # misc.readOnly = false;
         dns = {
           expandHosts = true;
           interface = "lo";
@@ -96,13 +93,6 @@
     pihole-web = {
       enable = true;
       ports = [80];
-    };
-
-    resolved = {
-      # extraConfig = ''
-      #   DNSStubListener=no
-      #   MulticastDNS=off
-      # '';
     };
   };
 

@@ -74,13 +74,11 @@
     steam-hardware.enable = true;
     bluetooth = {
       enable = true;
-      #powerOnBoot = true;
       package = pkgs.bluez-experimental;
       settings = {
         General = {
           Enable = "Source,Sink,Media,Socket";
           Experimental = true;
-          #AutoEnable = true;
           ControllerMode = "bredr";
         };
       };

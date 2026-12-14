@@ -1,12 +1,6 @@
-{config, pkgs, ...}:{
+{...}:{
   services.i2pd = {
     enable = true;
-    # addressbook.subscriptions = [
-    #   "http://reg.i2p/hosts.txt"
-    #   "http://identiguy.i2p/hosts.txt"
-    #   "http://stats.i2p/cgi-bin/newhosts.txt"
-    #   "http://rus.i2p/hosts.txt"
-    # ];
     clientTunnels = {
       "i2pcraft" = {
         type = "client";
@@ -29,11 +23,7 @@
     };
     settings = {
       meshnets.yggdrasil = true;  
-      http = {
-        enabled = true; 
-        # port = 4444; 
-        # address = "127.0.0.1";
-      };
+      http.enabled = true; 
       socksproxy = {
         enabled = true;
         port = 4447;
