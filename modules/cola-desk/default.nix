@@ -18,6 +18,7 @@
     ./xorg.nix
     ./sddm.nix
     ./kopatel.nix
+    ./syncthing.nix
     inputs.home-manager.nixosModules.home-manager
   ];
 

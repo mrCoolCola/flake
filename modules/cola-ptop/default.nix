@@ -137,7 +137,6 @@
     lutris
     obsidian
     blueman
-    teamspeak6-client
     conky
     steam-run
     keepassxc

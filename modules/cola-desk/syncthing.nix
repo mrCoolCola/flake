@@ -30,7 +30,7 @@
 in {
   services.syncthing = rec {
     enable = true;
-    user = if config.networking.hostName == "nixos" then "mrcoolcola" else "arseniy";
+    user = "arseniy";
     dataDir = "/home/${user}";
     configDir = "/home/${user}/.config/syncthing";
     settings = lib.mkMerge [
@@ -70,31 +70,6 @@ in {
           music = {
             path = "~/Music";
             devices = [ "host" ];
-          };
-        };
-      })
-      (lib.optionalAttrs (config.networking.hostName == "nixos") {
-        devices."komput" = { id = "5QEDGCM-EG3BVT6-F32PXEA-IPGJG5Q-XH2HPQX-QAHJ4MP-RWQNXYZ-5ZWFLA3"; };
-        folders = {
-          obsidian = {
-            path = "~/Documents/obsidian";
-            devices = [ "phone" "host" "komput" ];
-          };
-          bardak = {
-            path = "~/Documents/misc";
-            devices = [ "phone" "host" "komput" ];
-          };
-          obshak = {
-            path = "~/Documents/obshak";
-            devices = [ "phone" "host" "warcat67" "komput" ];
-          };
-          tox = {
-            path = "~/.config/tox";
-            devices = [ "host" "komput" ];
-          };
-          rassledovanie = {
-            path = "~/Documents/Rassledovanie";
-            devices = [ "serg" "host" ];
           };
         };
       })
