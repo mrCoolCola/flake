@@ -11,6 +11,7 @@
     ./sops.nix
     ./kopatel.nix
 
+    ./software
     ./hardware
     ./graphics
     inputs.home-manager.nixosModules.home-manager
