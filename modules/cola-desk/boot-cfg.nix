@@ -8,6 +8,30 @@
         efiSysMountPoint = "/boot"; # ← use the same mount point here.
       };
     };
+    tmp.cleanOnBoot = true;
+    initrd = {
+      availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
+      kernelModules = [ "cryptd" "usb_storage" ];
+      luks.devices = {
+        cryptroot = {
+          device = "/dev/disk/by-uuid/944345a3-f570-4b9a-9106-983992111bd1";
+          allowDiscards = true;
+          keyFileSize = 4096;
+          keyFileTimeout = 5;
+          # fallbackToPassword = true; is implied by systemd stage 1
+          # pinning to /dev/disk/by-id/usbkey works
+          keyFile = "/dev/disk/by-id/usb-Kingston_DataTraveler_G3_00142238268CC0A0651D0AF5-0:0";
+        };
+        crypthome = {
+          device = "/dev/disk/by-uuid/bd8f252e-30a0-41e7-b41c-ab083e8bd166";
+          allowDiscards = true;
+          keyFileSize = 4096;
+          keyFileTimeout = 5;
+          keyFile = "/dev/disk/by-id/usb-Kingston_DataTraveler_G3_00142238268CC0A0651D0AF5-0:0";
+        };
+      };
+    };
+    resumeDevice = "/dev/dm-2";
     plymouth = {
       enable = false;
       theme = "tech_a";

@@ -7,18 +7,12 @@
   imports = [
     ../common
     ../common/appsets/media.nix
-    ./hardware-configuration.nix
     ./boot-cfg.nix
-    ./flatpak.nix
-    ./suspendfix.nix
-    ./virtualisation.nix
-    # ./webcam.nix
-    ./samba.nix
     ./sops.nix
-    ./xorg.nix
-    ./sddm.nix
     ./kopatel.nix
-    ./syncthing.nix
+
+    ./hardware
+    ./graphics
     inputs.home-manager.nixosModules.home-manager
   ];
 
