@@ -20,13 +20,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     NixVirt = {
-      # url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
       url = "github:AshleyYakeley/NixVirt";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-    aerothemeplasma-nix = { 
-      url = "github:nyakase/aerothemeplasma-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     bobert = {
@@ -38,6 +32,7 @@
       url = "github:nix-community/nix-on-droid/release-24.05";
       inputs.nixpkgs.follows = "droidpkgs";
     };
+    nixcord.url = "github:4evy/nixcord";
   };
   nixConfig = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -45,7 +40,6 @@
     substituters = [
       "https://mirror.yandex.ru/nixos/" # bcz in Russia cache.nixos.org is blocked
       "https://nix-mirror.freetls.fastly.net"
-      # "https://cache.lantian.pub/lantian"
       "https://cache.xinux.uz"
     ];
     extra-trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
@@ -58,11 +52,10 @@
     plasma-manager,
     freesmlauncher, 
     sops-nix,
-    aerothemeplasma-nix,
     NixVirt,
     bobert,
     nix-on-droid,
-    # nix-cachyos-kernel,
+    nixcord,
     ...
   }@inputs: let
     inherit (self) outputs;

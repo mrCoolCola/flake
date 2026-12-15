@@ -1,7 +1,6 @@
 
 { inputs, lib, config, pkgs, ... }: {
   imports = [  
-    ./vesktop.nix
     ./vscode.nix
     ./remmina.nix
     ./ayugram.nix
@@ -15,6 +14,7 @@
     ./mozilla/thunderbird.nix
     ./mozilla/firefox.nix
     ./kdeconnect.nix
+    ./nixcord.nix
 
     ./cli/git.nix
     ./cli/yazi.nix

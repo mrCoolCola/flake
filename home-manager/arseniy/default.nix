@@ -44,7 +44,7 @@ in
     sessionVariables = variables;
     packages = with pkgs; [
       yandex-disk 
-      teamspeak6-client
+      # teamspeak6-client
       keepassxc feishin
       # desktop things
       xfce4-taskmanager dex 

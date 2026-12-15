@@ -27,7 +27,7 @@
 
   home-manager = {
     backupFileExtension = "back";
-    useGlobalPkgs = true;
+    # useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.arseniy = import ../../home-manager/arseniy;
