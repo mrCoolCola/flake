@@ -8,7 +8,7 @@
     discord.phoenix = {
       enable = true;
       commandLineArgs = [
-        "--proxy-server='socks5://127.0.0.1:9050'"
+        "--proxy-server=socks5://127.0.0.1:9050"
       ];
       sunbird = {
         enable = true;
