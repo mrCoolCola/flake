@@ -3,11 +3,11 @@
     defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
     # Don't mix sshKeyPaths and keyFile
     age.sshKeyPaths = [];
-    age.keyFile = "/data/Backups/keys.txt";
+    age.keyFile = "/data/Backups/cola-desk-pq.txt";
 
     secrets = {
       "password_hash" = {
-        sopsFile = ../../secrets/password-hash.yaml; # <-- Points to your password hash file
+        sopsFile = ../../secrets/cola-desk/password-hash.yaml; # <-- Points to your password hash file
         owner = "root";
         group = "root";
         mode = "0400";
