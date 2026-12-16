@@ -18,10 +18,11 @@ creation_rules:
   # .enc and .yaml directly in secrets/
   - path_regex: ^secrets/[^/]+\.(enc|yaml)$
     key_groups:
-      - age:
-          # all keys cuz it`s common use for all hosts
-          - *cola-desk-pq
-          - *personal_age_key
+    - age:
+        # all keys cuz it`s common use for all hosts
+        - *cola-desk-pq
+        - *cola-ptop-pq
+        - *host-pq
   # .enc and .yaml in secrets/cola-desk
   - path_regex: ^secrets/cola-desk/.*\.(enc|yaml)$
     key_groups:
