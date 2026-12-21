@@ -7,16 +7,14 @@
     discord.enable = false;
     discord.phoenix = {
       enable = true;
-      commandLineArgs = [
-        "--proxy-server=socks5://127.0.0.1:9050"
-      ];
-      sunbird = {
-        enable = true;
-        config.plugins = {
-          call-timer.enable = true;
-          # ctrl-enter-send.enable = true;
-        };
-      };
+      clientMod = "sunbird";
+      commandLineArgs = ["--proxy-server=socks5://127.0.0.1:9050"];
+    };
+    config.plugins.sunbird = {
+      call-timer.enable = true;
+      copy-user-urls.enable = true;
+      native-titlebar.enable = true;
+      role-color-everywhere.enable = true;
     };
   };
 }
