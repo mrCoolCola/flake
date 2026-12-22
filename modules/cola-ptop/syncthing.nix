@@ -39,7 +39,7 @@
         };
         obshak = {
           id = "9zvri-migs6";
-          path = "~/Документы/obshak";
+          path = "~/Documents/obshak";
           devices = [ "phone" "host" "warcat67" "dark"];
           ignorePerms = true;
           versioning = {
