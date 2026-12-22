@@ -11,6 +11,7 @@
     ./flatpak.nix
     ./sops.nix
     ./avatar.nix
+    ./syncthing.nix
     ../common
   ];
 
