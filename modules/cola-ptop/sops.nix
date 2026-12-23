@@ -7,7 +7,7 @@
 
     secrets = {
       "password_hash" = {
-        sopsFile = ../../secrets/password-hash.yaml; # <-- Points to your password hash file
+        sopsFile = ../../secrets/cola-ptop/password-hash.yaml; # <-- Points to your password hash file
         owner = "root";
         group = "root";
         mode = "0400";

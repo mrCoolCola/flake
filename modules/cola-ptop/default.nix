@@ -11,6 +11,7 @@
     ./flatpak.nix
     ./sops.nix
     ./avatar.nix
+    ./syncthing.nix
     ../common
   ];
 
@@ -18,7 +19,7 @@
 
   home-manager = {
     backupFileExtension = "back";
-    useGlobalPkgs = true;
+    useGlobalPkgs = false;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
     users.mrcoolcola = import ../../home-manager/mrcoolcola;
