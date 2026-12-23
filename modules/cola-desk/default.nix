@@ -29,13 +29,11 @@
     sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
   };
 
-  networking.hostName = "cola-desk"; # Define your hostname.
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-
-  networking.firewall = {
-   enable = false;
+  networking = {
+    hostName = "cola-desk"; # Define your hostname.
+    networkmanager.enable = true;
+    firewall.enable = false;
+    wireless.enable = true;
   };
 
   # Set your time zone.

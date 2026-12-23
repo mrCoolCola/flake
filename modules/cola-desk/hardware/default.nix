@@ -6,6 +6,7 @@
   ];
 
   hardware = {
+    enableAllFirmware = true; # needed for my Intel AC-7265 wifi+bt card to work
     cpu.amd.updateMicrocode = true;
     xpadneo.enable = true;
     xone.enable = true;
