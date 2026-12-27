@@ -50,7 +50,7 @@
       "photoprism_passwd" = {
         sopsFile = ../../secrets/host/photoprism_passwd.yaml;
         owner = "nobody";
-        group = "nobody";
+        group = "nogroup";
         mode = "0644";
       };
       "sync_uipasswd" = {
