@@ -48,7 +48,7 @@
       };
       "photoprism_passwd" = {
         sopsFile = ../../secrets/host/photoprism_passwd.yaml;
-        owner = "photoprism";
+        owner = "nobody";
         group = "photoprism";
         mode = "0644";
       };
