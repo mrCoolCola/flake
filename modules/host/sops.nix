@@ -1,5 +1,6 @@
 {config, ...}: {
   sops = {
+    useSystemdActivation = true;
     defaultSopsFile = ../../.sops.yaml; # Or the correct path to your .sops.yaml
     # Don't mix sshKeyPaths and keyFile
     age.sshKeyPaths = [];
