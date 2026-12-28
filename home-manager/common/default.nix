@@ -1,14 +1,14 @@
 
 { inputs, lib, config, pkgs, ... }: {
   imports = [  
-    ./vscode.nix
+    ./vscode.nix # plugins and configuration
     ./remmina.nix
     ./ayugram.nix
-    ./freesm.nix
+    ./freesm.nix # OreUI theme
     ./retroshare.nix
-    ./qbittorrent.nix
+    ./qbittorrent.nix # custom I2P profile
     ./xdg.nix
-    ./redshift.nix
+    ./gammastep.nix # night light
     ./qtox.nix
     ./fastfetch.nix
     ./mozilla/thunderbird.nix

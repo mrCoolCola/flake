@@ -1,5 +1,5 @@
-{ lib, ... }: {
-  services.redshift = {
+{ ... }: {
+  services.gammastep = {
     enable = true;
     temperature = {
       day = 6500;
