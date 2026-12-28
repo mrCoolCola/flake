@@ -40,14 +40,14 @@
       # vertical offset 2
       font-0 = "Monofur Nerd Font;2";
       modules-left = "xworkspaces systray";
-      modules-right = "xwindow redshift xkeyboard date";
+      modules-right = "xwindow gammastep xkeyboard date";
       cursor-click = "pointer";
       cursor-scroll = "ns-resize";
       enable-ipc = "true";
     };
-    "module/redshift" = {
+    "module/gammastep" = {
       type = "custom/script";
-      exec = "redshift -p | grep 'temperature' | cut -f3 -d' '";
+      exec = "gammastep -p | grep 'temperature' | cut -f3 -d' '";
       format-prefix = "\" \"";
       interval = 0.5;
     };
