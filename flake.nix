@@ -33,6 +33,7 @@
       inputs.nixpkgs.follows = "droidpkgs";
     };
     nixcord.url = "github:4evy/nixcord";
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
   nixConfig = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -40,54 +41,36 @@
     substituters = [
       "https://mirror.yandex.ru/nixos/" # bcz in Russia cache.nixos.org is blocked
       "https://nix-mirror.freetls.fastly.net"
+      # "https://cache.lantian.pub/lantian"
       "https://cache.xinux.uz"
     ];
-    extra-trusted-public-keys = [ "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" ];
+    extra-trusted-public-keys = [
+      "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0=" 
+      # "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="   
+    ];
   };
   outputs = { 
-    self,
-    nixpkgs,
-    droidpkgs,
-    home-manager,
-    plasma-manager,
-    freesmlauncher, 
-    sops-nix,
-    NixVirt,
-    bobert,
-    nix-on-droid,
-    nixcord,
+    self, nixpkgs, droidpkgs,
+    home-manager, plasma-manager,
+    freesmlauncher, sops-nix,
+    NixVirt, bobert, nix-on-droid,
+    nixcord, nix-cachyos-kernel,
     ...
   }@inputs: let
     inherit (self) outputs;
   in {
     nixosConfigurations = {
       cola-desk = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs outputs;
-          pkgs = import inputs.nixpkgs { 
-            system = "x86_64-linux";
-            # overlays = [ nix-cachyos-kernel.overlays.pinned ];
-            config = {
-              allowUnfree = true;
-              nvidia.acceptLicense = true;
-              permittedInsecurePackages = [
-                "electron-36.9.5"
-              ];
-            };
-          };
-        };
-        modules = [
-          ./modules/cola-desk
-          sops-nix.nixosModules.sops
-          NixVirt.nixosModules.default
-        ];
+        specialArgs = { inherit inputs outputs; };
+        modules = [ ./modules/cola-desk sops-nix.nixosModules.sops NixVirt.nixosModules.default ];
+      };
+      vm = nixpkgs.lib.nixosSystem {
+        specialArgs = {inherit inputs outputs;};
+        modules = [ ./modules/vm ];
       };
       cola-ptop = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs outputs;};
-        modules = [
-          ./modules/cola-ptop
-          sops-nix.nixosModules.sops  
-        ];
+        modules = [ ./modules/cola-ptop sops-nix.nixosModules.sops ];
       };
       host = nixpkgs.lib.nixosSystem {
         specialArgs = {
