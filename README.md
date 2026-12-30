@@ -1,10 +1,36 @@
-This is my NixOS flake for my desktop, laptop and home server.
+# My NixOS flake
 
-It includes:
+A multi-host flake for declarative management of my desktop, laptop and a homelab.
+It uses:
+- [home-manager](https://github.com/nix-community/home-manager) for managing the environment of users
+- [sops-nix](https://github.com/Mic92/sops-nix) + [age](https://github.com/FiloSottile/age) for post-quantum secrets
+- [nixcord](https://github.com/4evy/nixcord) for declarative installation of Discord Phoenix
 
-1. Home-manager configuration
-    - nixcord
-    - firefox
-    - zsh
-2. Post-quantum secrets management with [sops-nix](https://github.com/Mic92/sops-nix)
-3. Many other things
+## Outputs
+
+| Name | |
+| --- | --- |
+| `nixosConfigurations.cola-desk` | My desktop PC with i3 |
+| `nixosConfigurations.cola-ptop` | My laptop with XFCE |
+| `nixosConfigurations.host` | My homelab with my [Telegram bot](https://github.com/bobert),<br>my [website](https://github.com/mrCoolCola/http), Jellyfin and many others |
+| `nixosConfigurations.htpc` | My home-theater PC |
+
+## File structure
+
+```
+├── home-manager    # Folder for home-manager configuration of users
+│   ├── arseniy     # cola-desk main user
+│   ├── common
+│   ├── htpc
+│   └── mrcoolcola  # cola-ptop main user
+├── modules         # Folder for NixOS configuration for each host
+│   ├── cola-desk
+│   ├── cola-ptop
+│   ├── common
+│   ├── host
+│   └── htpc
+└── secrets         # Folder for machine-specific age-encrypted secrets
+    ├── cola-desk
+    ├── cola-ptop
+    └── host
+```
