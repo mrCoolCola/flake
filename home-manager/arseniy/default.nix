@@ -80,6 +80,11 @@ in
         "x-scheme-handler/http" = [ "firefox.desktop" ];
         "x-scheme-handler/https" = [ "firefox.desktop" ];
         "x-scheme-handler/about" = [ "firefox.desktop" ];
+        "image/*" = [ "qimgv.desktop" ];
+      };
+      associations.removed = {
+        "application/zip" = [ "freesmlauncher.desktop" ];
+        "application/x-modrinth-modpack+zip" = [ "freesmlauncher.desktop" ];
       };
     };
     autostart = {
