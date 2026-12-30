@@ -16,9 +16,6 @@
     ./kdeconnect.nix
     ./nixcord.nix
 
-    ./cli/git.nix
-    ./cli/yazi.nix
-    ./cli/yt-dlp.nix
-    ./cli/zsh.nix
+    ./cli
   ];
 }    
